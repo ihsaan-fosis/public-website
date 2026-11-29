@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { EVENTS_LINK, GET_INVOLVED, LEGAL_LINKS, NAV_LINKS, PROFESSIONALS_LINK, SOCIAL_LINKS, TAGLINE } from "@/content/site";
+import { EVENTS_LINK, GET_INVOLVED, LEGAL_LINKS, NAV_LINKS, SOCIAL_LINKS, TAGLINE } from "@/content/site";
 import { ThemeToggle } from "./motion";
 import { Wordmark } from "./site-header";
 import { Container, Eyebrow } from "./ui";
@@ -14,12 +14,12 @@ function FooterColumn({ title, children }: { title: string; children: ReactNode 
   );
 }
 
-const FOOTER_LINKS = new Map([...NAV_LINKS, EVENTS_LINK, GET_INVOLVED, PROFESSIONALS_LINK].map((link) => [link.label, link]));
+const FOOTER_LINKS = new Map([...NAV_LINKS, EVENTS_LINK, GET_INVOLVED].map((link) => [link.label, link]));
 
 const LINK_GROUPS = [
   { title: "About", labels: ["About", "Impact", "Blog", "Gallery"] },
   { title: "Students", labels: ["Programmes", "Events", "Get started"] },
-  { title: "Get involved", labels: ["Volunteer", "Professionals", "Contact"] },
+  { title: "Get involved", labels: ["Support us", "Contact"] },
 ];
 
 const linkClass =

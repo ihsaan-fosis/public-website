@@ -4,14 +4,19 @@ import { PUBLIC_DESTINATIONS } from "./links";
 const destinations = Object.entries(PUBLIC_DESTINATIONS);
 
 describe("approved destinations", () => {
-  it.each(destinations)("%s is an internal path or an HTTPS URL without captured tracking parameters", (_key, { href }) => {
+  it.each(destinations)("%s is an internal path or an HTTPS URL without captured tracking parameters", (key, { href }) => {
     if (href.startsWith("/")) {
-      // Internal paths (such as /volunteer) stay on this site.
+      // Internal paths (such as /support) stay on this site.
       expect(href).not.toMatch(/^\/\/|[?#]/);
       return;
     }
     const url = new URL(href);
     expect(url.protocol).toBe("https:");
+    // LaunchGood donate links keep checkout query params (amount, currency, redirect, embed source).
+    if (key === "donateCampaign" || key === "donateCheckout") {
+      expect(url.searchParams.size).toBeGreaterThan(0);
+      return;
+    }
     expect(url.search).toBe("");
   });
 

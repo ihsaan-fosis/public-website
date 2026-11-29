@@ -14,7 +14,7 @@ const BOARD_ROW = "lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1f
 
 function RowDetail({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <span className="flex gap-3 text-[15px] leading-6 text-ink/75">
+    <span className="flex gap-3 text-[15px] leading-6 text-ink/75 lg:justify-center lg:text-center">
       <span className="w-28 shrink-0 text-ink/65 lg:sr-only">{label}</span>
       <span>{children}</span>
     </span>
@@ -124,13 +124,13 @@ function OpeningRow({ opening, index }: { opening: VolunteerOpening; index: numb
   return (
     <li data-reveal style={revealDelay(index % 3)} className="border-b border-ink/10">
       <div className={cn("grid w-full gap-5 py-8", BOARD_ROW)}>
-        <span className="min-w-0">
+        <span className="min-w-0 lg:text-center">
           <span className="block text-2xl leading-tight font-medium tracking-[-0.03em] text-ink sm:text-3xl">{opening.title}</span>
           <span className="mt-2 block text-sm text-ink/65">{opening.team}</span>
         </span>
         <RowDetail label="Commitment">{opening.availability}</RowDetail>
         <RowDetail label="Location">{opening.location}</RowDetail>
-        <span className="flex items-center gap-3 text-[15px] leading-6 text-ink/75">
+        <span className="flex items-center gap-3 text-[15px] leading-6 text-ink/75 lg:justify-center">
           <span className="w-28 shrink-0 text-ink/65 lg:sr-only">Type</span>
           <span className="rounded-full border border-ink/25 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.12em] whitespace-nowrap text-ink uppercase">
             {ROLE_TYPE}
@@ -209,10 +209,10 @@ export function VolunteerOpenings({ openings }: { openings: readonly VolunteerOp
           BOARD_ROW,
         )}
       >
-        <span>Role</span>
-        <span>Commitment</span>
-        <span>Location</span>
-        <span>Type</span>
+        <span className="text-center">Role</span>
+        <span className="text-center">Commitment</span>
+        <span className="text-center">Location</span>
+        <span className="text-center">Type</span>
         <span />
       </div>
 

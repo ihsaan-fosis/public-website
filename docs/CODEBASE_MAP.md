@@ -31,8 +31,7 @@ Public routes have these entry points:
 | `/blog/[slug]` | `src/app/blog/[slug]/page.tsx` |
 | `/contact` | `src/app/contact/page.tsx` |
 | `/start` | `src/app/start/page.tsx` |
-| `/professionals` | `src/app/professionals/page.tsx` |
-| `/volunteer` | `src/app/volunteer/page.tsx` |
+| `/support` | `src/app/support/page.tsx` |
 | `/tech-team` | `src/app/tech-team/page.tsx` |
 | `/privacy`, `/terms` | `src/app/privacy/page.tsx`, `src/app/terms/page.tsx` |
 | `/404` | `src/app/404/page.tsx` |

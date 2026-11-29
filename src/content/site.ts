@@ -38,13 +38,13 @@ export const NAV_LINKS: readonly NavItem[] = [
   { href: "/impact", label: "Impact" },
   { href: "/blog", label: "Blog" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/volunteer", label: "Volunteer" },
+  { href: "/support", label: "Support us" },
   { href: "/contact", label: "Contact" },
 ];
 
 export const GET_INVOLVED: NavLink = { href: "/start", label: "Get started" };
 
-export const PROFESSIONALS_LINK: NavLink = { href: "/professionals", label: "Professionals" };
+export const PROFESSIONALS_LINK: NavLink = { href: "/support#professionals", label: "Professionals" };
 
 export const MEMBER_PORTAL: NavLink = { href: "https://portal.ihsaan.network/sign-in", label: "Member portal" };
 
@@ -172,7 +172,7 @@ export const INVOLVEMENT_ROUTES: readonly InvolvementRoute[] = [
     points: [],
     links: [
       { href: PUBLIC_DESTINATIONS.myMuslimMentorSignup.href, label: "Become a mentor on MMM", external: true },
-      { href: `${PROFESSIONALS_LINK.href}#alumni`, label: "Join the alumni network" },
+      { href: "/support#alumni", label: "Join the alumni network" },
       { href: PUBLIC_DESTINATIONS.whatsappCommunityForm.href, label: "Join the WhatsApp community", external: true },
     ],
     cta: { href: PUBLIC_DESTINATIONS.professionalNetworkForm.href, label: "Offer your time", external: true },
@@ -188,7 +188,7 @@ export const INVOLVEMENT_ROUTES: readonly InvolvementRoute[] = [
 ];
 
 export type InvolvementAction = {
-  id: "professional" | "mentor" | "community" | "alumni" | "volunteer" | "partner";
+  id: "professional" | "mentor" | "community" | "alumni" | "partner";
   title: string;
   body: string;
   cta: ActionLink;
@@ -221,12 +221,6 @@ const INVOLVEMENT_ACTIONS: readonly InvolvementAction[] = [
     cta: { href: "/contact", label: "Ask about the alumni network" },
   },
   {
-    id: "volunteer",
-    title: "Volunteer for IHSAAN",
-    body: "Volunteer roles with IHSAAN are unpaid. Browse open roles, read each description, and apply on this website.",
-    cta: { href: "/volunteer", label: "View volunteer openings" },
-  },
-  {
     id: "partner",
     title: "Partner with IHSAAN",
     body: "Organisations can host or sponsor programmes, share opportunities and meet Muslim students and graduates through a partnership conversation with the team.",
@@ -254,7 +248,7 @@ export const FAQS: readonly FaqItem[] = [
   {
     question: "Who can get involved?",
     answer:
-      "Whatever your stage, there is a place for you. Students can join our career conferences, hackathons and internship programme. Professionals can mentor students or volunteer their time, and organisations can partner with us to host, sponsor or share opportunities. Students start on our Get started page, and professionals and organisations have a page of their own.",
+      "Whatever your stage, there is a place for you. Students can join our career conferences, hackathons and internship programme. Professionals can mentor students or volunteer their time, and organisations can partner with us to host, sponsor or share opportunities. Students start on our Get started page, and professionals and organisations start on our Support us page.",
     cta: { label: "Get started", href: GET_INVOLVED.href },
   },
   {

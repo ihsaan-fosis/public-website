@@ -54,7 +54,7 @@ Otherwise `/blog` is empty and that URL answers 404.
 The row was created in production by a create-only import after confirming the
 table was empty, and read back with `blogPosts:getPublished`. It has no
 `publishedAt`. A `General Application` volunteer role was created the same way,
-so `/volunteer` kept its card when `CONVEX_URL` switched it to live data.
+so `/support` kept its card when `CONVEX_URL` switched it to live data.
 
 Do not script this migration. Do not add a mutable migration that upserts,
 deletes, or rewrites rows. A one-off manual entry in the admin workspace is the
@@ -82,10 +82,10 @@ whole procedure, so a mistake is a visible edit rather than a silent data change
    cannot read posts that are not deployed. Afterwards check
    `/blog/civil-service-summer-internship` on the live site: title, body, author,
    date, cover, contents list and JSON-LD.
-6. **Check the neighbouring reader.** `CONVEX_URL` is shared: `/volunteer`
+6. **Check the neighbouring reader.** `CONVEX_URL` is shared: `/support`
    already reads `volunteerRoles:listOpen` with the same variable. Setting it for
    the blog therefore also switches volunteer openings from the checked-in
-   fallback in `src/content/volunteer.ts` to live portal data. Verify `/volunteer`
+   fallback in `src/content/volunteer.ts` to live portal data. Verify `/support`
    after the change, and expect that page to fall back to its checked-in roles
    only when unset or failing.
 
