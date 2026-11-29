@@ -15,6 +15,7 @@ const rolesSchema = z.array(
     team: z.string(),
     availability: z.string(),
     location: z.string(),
+    description: z.string().optional(),
   }),
 );
 
