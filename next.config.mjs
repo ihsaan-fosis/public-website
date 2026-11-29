@@ -15,6 +15,8 @@ const FRAME_ANCESTORS = [
 ].join(" ");
 // The Hackathons recap can be reached through client navigation from any page.
 const YOUTUBE_ORIGIN = "https://www.youtube-nocookie.com";
+// The Donate page embeds the LaunchGood checkout.
+const LAUNCHGOOD_ORIGIN = "https://www.launchgood.com";
 
 const nextConfig = {
   reactStrictMode: true,
@@ -91,7 +93,7 @@ const nextConfig = {
               "font-src 'self' data:",
               "media-src 'self'",
               `connect-src 'self' ${TURNSTILE_ORIGIN} ${CONVEX_ORIGIN}`,
-              `frame-src ${TURNSTILE_ORIGIN} ${YOUTUBE_ORIGIN}`,
+              `frame-src ${TURNSTILE_ORIGIN} ${YOUTUBE_ORIGIN} ${LAUNCHGOOD_ORIGIN}`,
               "object-src 'none'",
               "base-uri 'none'",
               "form-action 'self'",

@@ -23,7 +23,14 @@ export const PUBLIC_DESTINATIONS = {
     href: "https://docs.google.com/forms/d/e/1FAIpQLSdrT7sgjnP6aqgL6qLwcEQZWr_qHHlf9AWa6Qr8ZEr77I9gTQ/viewform",
     label: "Sector-Specific Chats for Professionals form",
   },
-  volunteerOpenings: { href: "/volunteer", label: "IHSAAN volunteer openings" },
+  donateCampaign: {
+    href: "https://www.launchgood.com/v4/campaign/empower_muslim_students_to_unlock_their_dream_careers?src=7018101",
+    label: "Empower Muslim students to unlock their dream careers on LaunchGood",
+  },
+  donateCheckout: {
+    href: "https://www.launchgood.com/v4/checkout/empower_muslim_students_to_unlock_their_dream_careers?redirectURL=https%3A%2F%2Fwww.launchgood.com%2Fv4%2Fthankyou%2Fempower_muslim_students_to_unlock_their_dream_careers&type=rebuild&src=7018101&currency=GBP&amount=5",
+    label: "IHSAAN donation checkout on LaunchGood",
+  },
   instagram: { href: "https://www.instagram.com/ihsaan.network/", label: "Instagram" },
   linkedin: { href: "https://www.linkedin.com/company/ihsaan-network/", label: "LinkedIn" },
   tiktok: { href: "https://www.tiktok.com/@ihsaan.network", label: "TikTok" },

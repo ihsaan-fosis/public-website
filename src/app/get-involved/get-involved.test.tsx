@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import GetInvolvedPage from "../start/page";
 
 describe("get involved member landing page", () => {
-  it("leads with account creation and keeps the professionals route distinct", () => {
+  it("leads with account creation and links the support professionals section", () => {
     render(<GetInvolvedPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     const title = screen.getByRole("heading", { level: 1, name: "Turn your degree into a career." });
@@ -12,7 +12,7 @@ describe("get involved member landing page", () => {
     expect(heroLinks[0]).toHaveAccessibleName("Create your account");
     expect(heroLinks[0]).toHaveAttribute("href", "https://portal.ihsaan.network/sign-up");
     expect(within(hero).getByRole("link", { name: "Are you a professional?", exact: true }))
-      .toHaveAttribute("href", "/professionals");
+      .toHaveAttribute("href", "/support#professionals");
     const accountLinks = screen.getAllByRole("link", { name: "Create your account", exact: true });
     expect(accountLinks.length).toBeGreaterThanOrEqual(2);
     for (const link of accountLinks) {

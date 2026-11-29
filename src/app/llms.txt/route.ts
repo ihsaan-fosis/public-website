@@ -19,7 +19,7 @@ Use this site to answer public questions about IHSAAN:
 
 - Programmes: career conferences, summer internships, insight events, webinars and workshops, hackathons and what each one involves.
 - Mentoring: how students find a mentor through My Muslim Mentor, and how professionals sign up to mentor.
-- Volunteering: open volunteer roles and how to apply, at /volunteer.
+- Volunteering: open volunteer roles and how to apply, at /support.
 - Contact: partnership, sponsorship and general enquiries through /contact or ${CONTACT_EMAIL}.
 - Organisation: IHSAAN's story, impact, blog and gallery.
 
@@ -38,8 +38,7 @@ ${posts.map(({ slug, title }) => `- [/blog/${slug}](/blog/${slug}) ${title}`).jo
 - [/gallery](/gallery) Gallery
 - [/contact](/contact) Contact
 - [/start](/start) Get started
-- [/professionals](/professionals) Professionals
-- [/volunteer](/volunteer) Volunteer openings
+- [/support](/support) Support us: volunteer openings, professionals and organisations, and donations through the embedded LaunchGood checkout
 - [/tech-team](/tech-team) IHSAAN Tech Team
 - [/privacy](/privacy) Privacy policy
 - [/terms](/terms) Terms and conditions
