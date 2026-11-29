@@ -42,7 +42,7 @@ declare global {
 }
 
 /** Renders the Cloudflare Turnstile check and reports its single-use token. Remount to get a fresh one. */
-function TurnstileField({ onToken }: { onToken: (token: string) => void }) {
+export function TurnstileField({ onToken }: { onToken: (token: string) => void }) {
   const container = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
 
@@ -74,10 +74,10 @@ function TurnstileField({ onToken }: { onToken: (token: string) => void }) {
   );
 }
 
-const FIELD =
+export const FIELD =
   "mt-2 block w-full rounded-xl bg-white px-4 py-3 text-[15px] text-black ring-1 ring-ink/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-const LABEL = "block text-[13px] font-bold text-ink";
-const FIELD_ERROR = "mt-1.5 text-[13px] text-ink/80";
+export const LABEL = "block text-[13px] font-bold text-ink";
+export const FIELD_ERROR = "mt-1.5 text-[13px] text-ink/80";
 
 export function ContactForm({ defaultQueryType }: { defaultQueryType?: string } = {}) {
   const [status, setStatus] = useState<Status>({ state: "idle" });
