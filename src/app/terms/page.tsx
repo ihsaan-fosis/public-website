@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms and conditions" updated="12 October 2026">
+    <LegalPage title="Terms and conditions" updated="29 November 2026">
       <section>
         <h2>Who we are</h2>
         <p>These terms apply to the IHSAAN website at ihsaan.network. By using this website you agree to these terms. If you do not agree, please do not use it.</p>
@@ -41,6 +41,10 @@ export default function TermsPage() {
       <section>
         <h2>Links to other services</h2>
         <p>This website links to services we do not control, such as event booking, social media and partner websites. We do not endorse and are not responsible for their content or availability, and their own terms and privacy policies apply when you use them.</p>
+      </section>
+      <section>
+        <h2>Donations</h2>
+        <p>Donations are made through LaunchGood and are subject to <a href="https://www.launchgood.com/terms-of-use" rel="noopener noreferrer">LaunchGood&apos;s terms of use</a>. IHSAAN does not process donation payments. Contact LaunchGood first with questions about payments, refunds or receipts.</p>
       </section>
       <section>
         <h2>Privacy</h2>

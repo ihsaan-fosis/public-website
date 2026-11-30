@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -10,11 +11,11 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="14 October 2026">
+    <LegalPage title="Privacy policy" updated="29 November 2026">
       <section>
         <h2>Who we are</h2>
         <p>IHSAAN provides career programmes and opportunities for Muslim students and graduates across the UK and Ireland. For any privacy question or request, email <a href="mailto:ihsaan@fosis.org.uk">ihsaan@fosis.org.uk</a>.</p>
-        <p>This policy covers the IHSAAN website at ihsaan.network, the contact form, emails you send us and photographs from our events shown here. Services we link to, such as Instagram, LinkedIn, TikTok, YouTube, Luma, Google Forms, Notion and My Muslim Mentor, have their own privacy policies.</p>
+        <p>This policy covers the IHSAAN website at ihsaan.network, including the donation page and contact form, emails you send us and photographs from our events shown here. Services we link to or embed, such as Instagram, LinkedIn, TikTok, YouTube, Luma, Google Forms, Notion, My Muslim Mentor and LaunchGood, have their own privacy policies.</p>
       </section>
       <section>
         <h2>Information we receive</h2>
@@ -23,7 +24,7 @@ export default function PrivacyPage() {
           <li><strong>Technical information.</strong> Like any website, the servers that deliver this site receive your IP address, browser details, the page requested and the time of the request.</li>
           <li><strong>Event photographs.</strong> This website shows photographs taken at IHSAAN events, which may show people who attended.</li>
         </ul>
-        <p>This website has no accounts, analytics or advertising.</p>
+        <p>This website has no accounts. We do not run our own analytics or advertising.</p>
       </section>
       <section>
         <h2>Contact form</h2>
@@ -36,8 +37,15 @@ export default function PrivacyPage() {
         <p>Those forms can ask for personal information such as your name and contact details. Read what each form asks for and the service&apos;s privacy policy before you submit it.</p>
       </section>
       <section>
+        <h2>Donations</h2>
+        <p>On our <Link href="/support#donate">donation page</Link>, a cookie banner lets you accept or decline, and the LaunchGood form loads only if you accept. Until then, the page shows a notice and a link to the campaign. If you decline, you can still donate by following that link and donating directly on LaunchGood. You can withdraw your consent at any time with the link under the form.</p>
+        <p>LaunchGood handles your donation and payment. The payment and contact details you enter in the form go to LaunchGood, not to IHSAAN. We do not see your card details. When the form loads, LaunchGood sets its own cookies and uses similar tracking technologies. See <a href="https://www.launchgood.com/privacy" rel="noopener noreferrer">LaunchGood&apos;s privacy policy</a> for details.</p>
+      </section>
+      <section>
         <h2>Cookies and local storage</h2>
-        <p>This website does not set cookies of its own. The Cloudflare Turnstile check on the contact form is run by Cloudflare, which may use cookies or similar technologies to do it. If you use the light or dark mode switch, your choice is saved in your browser&apos;s local storage under the name &ldquo;theme&rdquo; so the site remembers it on your next visit. It stays on your device and is not sent to us. You can remove it at any time by clearing your browser&apos;s site data.</p>
+        <p>Your choice on the support page is saved in your browser&apos;s local storage under the name &ldquo;cookie-consent&rdquo; as &ldquo;accepted&rdquo; or &ldquo;declined&rdquo;. Withdrawing consent changes it to &ldquo;declined&rdquo;. The banner appears only on the support page.</p>
+        <p>If you use the light or dark mode switch, your choice is saved in local storage under the name &ldquo;theme&rdquo; so the site remembers it on your next visit. Both choices stay on your device and are not sent to us. You can remove them by clearing your browser&apos;s site data.</p>
+        <p>We do not set our own cookies. Cloudflare runs the Turnstile check on the contact form and may use cookies or similar technologies to do it. We use YouTube&apos;s privacy-enhanced mode for embedded videos. LaunchGood uses its own cookies and similar technologies when its donation form loads, as described above.</p>
       </section>
       <section>
         <h2>How we use it</h2>

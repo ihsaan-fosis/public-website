@@ -11,8 +11,9 @@ CSS 4, Bun, Vitest, and Oxlint.
 The member portal is separate. Its repository is `ihsaan-fosis/member-platform`.
 This repository has no member authentication, Clerk, or Convex browser runtime.
 It reads published blog posts and open volunteer roles from the member
-platform's Convex deployment through server-only, read-only calls. See
-[blog publishing](BLOG-PUBLISHING.md).
+platform's Convex deployment through server-only, read-only calls, and it writes
+volunteer applications there through two server routes. See
+[blog publishing](BLOG-PUBLISHING.md) and the [product context](context.md).
 
 ## Routes
 
@@ -30,13 +31,13 @@ Public routes have these entry points:
 | `/blog/[slug]` | `src/app/blog/[slug]/page.tsx` |
 | `/contact` | `src/app/contact/page.tsx` |
 | `/start` | `src/app/start/page.tsx` |
-| `/professionals` | `src/app/professionals/page.tsx` |
-| `/volunteer` | `src/app/volunteer/page.tsx` |
+| `/support` | `src/app/support/page.tsx` |
 | `/tech-team` | `src/app/tech-team/page.tsx` |
 | `/privacy`, `/terms` | `src/app/privacy/page.tsx`, `src/app/terms/page.tsx` |
 | `/404` | `src/app/404/page.tsx` |
 | Unmatched routes | `src/app/not-found.tsx` |
 | `/api/contact` | `src/app/api/contact/route.ts` |
+| `/api/volunteer-application`, `/api/volunteer-application/upload-urls` | `src/app/api/volunteer-application/route.ts`, `src/app/api/volunteer-application/upload-urls/route.ts` |
 | `/sitemap.xml`, `/robots.txt`, `/llms.txt` | `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/llms.txt/route.ts` |
 
 `PROGRAMME_PAGES` supplies the programme slugs: `career-conferences`,
@@ -93,7 +94,8 @@ The main shared components have these responsibilities:
 | `src/components/challenge-answer.tsx` | About page path and bridge scene, with answer copy in `src/content/challenge-answer.ts`. |
 | `src/components/contact-form.tsx` | Client contact form and Turnstile widget. |
 | `src/components/event-list.tsx` | Event list. |
-| `src/components/volunteer-openings.tsx` | Volunteer role list and Tally application dialog. |
+| `src/components/volunteer-application-form.tsx` | Client volunteer application form: validation, challenge, file uploads, and submission. |
+| `src/components/volunteer-openings.tsx` | Volunteer role list and application dialog. |
 | `src/components/route-switcher.tsx`, `src/components/involvement-actions.tsx` | Member and professional next steps. |
 | `src/components/site-header.tsx`, `src/components/site-footer.tsx` | Floating navigation, mobile menu, and footer. |
 | `src/components/motion.tsx` | `RevealObserver`, `CountUp`, `ScrollWords`, `ThemeToggle`, `HeroVideo`, and `MarqueeGroup`. |
@@ -117,6 +119,8 @@ These files define shared behavior and deployment settings:
 | `src/lib/blog-catalog.ts` | Server-only reading of published blog posts from Convex, with response validation. There is no checked-in fallback. |
 | `src/lib/metadata.ts` | `pageMetadata()` and `DEFAULT_TITLE` for page, Open Graph, and Twitter metadata. |
 | `src/lib/contact.ts`, `src/lib/turnstile.ts` | Contact schema, plain-text email construction, challenge verification, and hostname checks. |
+| `src/lib/volunteer-application.ts`, `src/lib/volunteer-application-server.ts` | Volunteer form schema shared by browser and server, and the server-only Convex calls. |
+| `src/lib/read-json-body.ts` | Size-limited JSON body reader for the API routes. |
 | `src/lib/events.ts`, `src/lib/guide-markdown.tsx` | Event dates and guide markdown rendering. |
 | `src/lib/utils.ts` | The `cn` class helper and `keyWordFlags`, which marks the key-phrase words of the vision. |
 | `next.config.mjs` | Redirects, image patterns, security headers, Content Security Policy, and OpenNext development initialization. |
@@ -168,7 +172,7 @@ and the E2E-first policy for new coverage.
 These constraints affect changes and verification:
 
 - The Content Security Policy allows Turnstile scripts, connections, and frames,
-  plus Tally frames. Images may load over `https:` from any host so that portal
+  plus connections to `*.convex.cloud` for volunteer file uploads. Images may load over `https:` from any host so that portal
   covers render; other third-party embeds need an explicit review.
 - `images.localPatterns` permits optimization only under `/media/**`.
   Partner logos under `/partners/` are outside that pattern.

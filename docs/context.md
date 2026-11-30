@@ -27,10 +27,11 @@ tools, Clerk runtime, or Convex browser runtime.
 The applications share brand guidance, not authentication or private data.
 This separation keeps public content changes independent of member workflows.
 
-Two recorded exceptions exist, and both are server-side, read-only calls to the
-member platform's Convex deployment configured by `CONVEX_URL`.
+Three recorded exceptions exist. Two are server-side, read-only calls to the
+member platform's Convex deployment configured by `CONVEX_URL`. The third is the
+volunteer application, described below.
 
-`/volunteer` reads open volunteer roles with the public query
+`/support` reads open volunteer roles with the public query
 `volunteerRoles:listOpen`. The query returns open roles and public fields only.
 If `CONVEX_URL` is unset or the call fails, the page falls back to the roles in
 `src/content/volunteer.ts`. Roles are managed in the member portal repository,
@@ -42,6 +43,15 @@ the public queries `blogPosts:listPublished` and `blogPosts:getPublished`. The
 portal is the only source. When `CONVEX_URL` is unset, or the catalogue is empty
 or failing, no post is served. The one-time migration that must happen before
 deploying is recorded in [blog publishing](BLOG-PUBLISHING.md).
+
+The volunteer application form in the `/support` modal writes to the portal so
+staff can read applications in the admin workspace. `/api/volunteer-application/upload-urls`
+checks a Turnstile challenge, then calls `volunteerApplications:generateUploadUrls`.
+The browser sends the CV and portfolio straight to those Convex storage URLs.
+`/api/volunteer-application` then calls `volunteerApplications:submit` with the
+answers and the file IDs. Both mutations require the shared secret
+`VOLUNTEER_SUBMIT_SECRET`, which exists as a Worker secret here and a Convex
+environment value in the portal. The portal owns the table and the admin view.
 
 ## Public content
 

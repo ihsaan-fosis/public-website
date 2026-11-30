@@ -16,24 +16,29 @@ export const GAP_STATEMENT =
 
 export const GAP_STATS: readonly GapStat[] = [
   {
-    value: "20.8%",
-    label: "of Muslims aged 16 to 24 hold degrees",
-    note: "Attainment has nearly doubled since 2001 and now exceeds the national average.",
-    source: "Muslim Council of Britain, Census analysis",
+    value: "7.2%",
+    label: "higher degree attainment for young Muslims",
+    note: "20.8% of Muslims aged 16 to 24 hold degrees, vs 19.4% overall. Nearly double since 2001 (11.3%).",
+    source: "MCB analysis of ONS Census 2021 data",
   },
   {
     value: "44%",
     label: "higher unemployment for young Muslims",
     note: "13% of Muslims aged 20 to 24 are unemployed, vs 9% of young people overall.",
-    source: "The Guardian, based on ONS Census 2021 analysis",
+    source: "ONS Census 2021 (as reported by The Guardian)",
   },
   {
     value: "40%",
-    label: "less likely to reach senior roles",
-    note: "Only 6% of Muslims reach senior professional roles, vs 10% overall.",
+    label: "less likely for Muslims to hold senior professional roles",
+    note: "Only 6% of Muslims work in higher managerial and professional roles, vs 10% overall.",
     source: "Social Mobility Commission (2017)",
   },
 ];
+
+export const GAP_QUOTE = {
+  text: "Muslims are excluded, discriminated against, or failed, at all stages of their transition from education to employment.",
+  source: "Social Mobility Commission Report (2017)",
+} as const;
 
 export type PathwayStep = { title: string; body: string };
 

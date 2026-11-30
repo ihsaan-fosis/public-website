@@ -16,24 +16,23 @@ describe("SiteFooter", () => {
     expect(link.querySelector("svg") !== null || (link.textContent ?? "").trim() === name).toBe(true);
   });
 
-  it("links Impact, Events, Blog and Professionals from the explore column without Resources", () => {
+  it("links Impact, Events, Blog and Support us from the explore column without Resources", () => {
     render(<SiteFooter />);
     expect(screen.getByRole("link", { name: "Impact" }).getAttribute("href")).toBe("/impact");
     expect(screen.queryByRole("link", { name: "Resources" })).toBeNull();
     expect(screen.getByRole("link", { name: "Events" }).getAttribute("href")).toBe("https://portal.ihsaan.network/sign-in");
     expect(screen.getByRole("link", { name: "Blog" }).getAttribute("href")).toBe("/blog");
-    expect(screen.getByRole("link", { name: "Professionals", exact: true }).getAttribute("href")).toBe("/professionals");
+    expect(screen.getByRole("link", { name: "Support us", exact: true }).getAttribute("href")).toBe("/support");
   });
 
-  it("drops the FOSIS programme line and keeps where IHSAAN is based", () => {
+  it("drops the FOSIS programme line", () => {
     const { container } = render(<SiteFooter />);
     expect(container.textContent).not.toMatch(/national careers programme|FOSIS/);
-    expect(screen.getByText("UK & Ireland")).toBeTruthy();
   });
 
-  it("shows the closing wordmark without waiting for a scroll reveal it can never reach on phones", () => {
+  it("shows the footer wordmark without waiting for a scroll reveal", () => {
     const { container } = render(<SiteFooter />);
-    const logos = container.querySelectorAll("img[src$='-logo-large.webp']");
+    const logos = container.querySelectorAll("img[src$='logo.webp']");
     expect(logos).toHaveLength(2);
     logos.forEach((logo) => expect(logo.closest("[data-reveal]")).toBeNull());
   });

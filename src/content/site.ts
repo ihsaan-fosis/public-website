@@ -7,8 +7,8 @@ export const TAGLINE = "Faith. Excellence. Service.";
 export const VISION =
   "We envision a world where every Muslim has the opportunity to fulfil their potential, unlock their dream career, and help build a more ethical society for all.";
 
-/** The three things the vision promises. They carry the emphasis wherever the vision is set large. */
-export const VISION_KEY_PHRASES = ["opportunity", "dream career", "ethical society"] as const;
+/** The phrases the vision promises. They carry the emphasis wherever the vision is set large. */
+export const VISION_KEY_PHRASES = ["potential", "opportunity", "dream career", "ethical society"] as const;
 
 export const MISSION =
   "We equip Muslim students with the opportunities and networks to build careers rooted in faith, excellence, and service.";
@@ -38,13 +38,13 @@ export const NAV_LINKS: readonly NavItem[] = [
   { href: "/impact", label: "Impact" },
   { href: "/blog", label: "Blog" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/volunteer", label: "Volunteer" },
+  { href: "/support", label: "Support us" },
   { href: "/contact", label: "Contact" },
 ];
 
 export const GET_INVOLVED: NavLink = { href: "/start", label: "Get started" };
 
-export const PROFESSIONALS_LINK: NavLink = { href: "/professionals", label: "Professionals" };
+export const PROFESSIONALS_LINK: NavLink = { href: "/support#professionals", label: "Professionals" };
 
 export const MEMBER_PORTAL: NavLink = { href: "https://portal.ihsaan.network/sign-in", label: "Member portal" };
 
@@ -172,7 +172,7 @@ export const INVOLVEMENT_ROUTES: readonly InvolvementRoute[] = [
     points: [],
     links: [
       { href: PUBLIC_DESTINATIONS.myMuslimMentorSignup.href, label: "Become a mentor on MMM", external: true },
-      { href: `${PROFESSIONALS_LINK.href}#alumni`, label: "Join the alumni network" },
+      { href: "/support#alumni", label: "Join the alumni network" },
       { href: PUBLIC_DESTINATIONS.whatsappCommunityForm.href, label: "Join the WhatsApp community", external: true },
     ],
     cta: { href: PUBLIC_DESTINATIONS.professionalNetworkForm.href, label: "Offer your time", external: true },
@@ -188,7 +188,7 @@ export const INVOLVEMENT_ROUTES: readonly InvolvementRoute[] = [
 ];
 
 export type InvolvementAction = {
-  id: "professional" | "mentor" | "community" | "alumni" | "volunteer" | "partner";
+  id: "professional" | "mentor" | "community" | "alumni" | "partner";
   title: string;
   body: string;
   cta: ActionLink;
@@ -221,12 +221,6 @@ const INVOLVEMENT_ACTIONS: readonly InvolvementAction[] = [
     cta: { href: "/contact", label: "Ask about the alumni network" },
   },
   {
-    id: "volunteer",
-    title: "Volunteer for IHSAAN",
-    body: "Volunteer roles with IHSAAN are unpaid. Browse open roles, read each description, and apply on this website.",
-    cta: { href: "/volunteer", label: "View volunteer openings" },
-  },
-  {
     id: "partner",
     title: "Partner with IHSAAN",
     body: "Organisations can host or sponsor programmes, share opportunities and meet Muslim students and graduates through a partnership conversation with the team.",
@@ -254,7 +248,7 @@ export const FAQS: readonly FaqItem[] = [
   {
     question: "Who can get involved?",
     answer:
-      "Whatever your stage, there is a place for you. Students can join our career conferences, hackathons and internship programme. Professionals can mentor students or volunteer their time, and organisations can partner with us to host, sponsor or share opportunities. Students start on our Get started page, and professionals and organisations have a page of their own.",
+      "Whatever your stage, there is a place for you. Students can join our career conferences, hackathons and internship programme. Professionals can mentor students or volunteer their time, and organisations can partner with us to host, sponsor or share opportunities. Students start on our Get started page, and professionals and organisations start on our Support us page.",
     cta: { label: "Get started", href: GET_INVOLVED.href },
   },
   {
@@ -337,6 +331,11 @@ export const GALLERY: readonly Photo[] = [
   { src: "/media/opp-tracker-hd.webp", alt: "Students working together on a laptop", width: 2741, height: 3713 },
   { src: "/media/mmm-hd.webp", alt: "My Muslim Mentor stickers on a purple table", width: 2206, height: 3713 },
   { src: "/media/career-conferences-hd.webp", alt: "Students at an IHSAAN career conference", width: 3840, height: 3275 },
+  { src: "/media/gallery/conference-hall-networking.webp", alt: "Students and employers mingling in a venue hall at an IHSAAN career conference", width: 2000, height: 1126 },
+  { src: "/media/gallery/conference-stalls-hall.webp", alt: "Students gathered around employer stalls in a venue hall at an IHSAAN career conference", width: 2000, height: 1126 },
+  { src: "/media/gallery/conference-lecture-panel.webp", alt: "A panel of speakers in front of students in a lecture theatre at an IHSAAN career conference", width: 2000, height: 1126 },
+  { src: "/media/gallery/conference-workshop-brief.webp", alt: "A speaker leading a workshop for students at an IHSAAN career conference", width: 1500, height: 2000 },
+  { src: "/media/gallery/conference-workshop-presenter.webp", alt: "A workshop leader talking students through a brief at an IHSAAN career conference", width: 1500, height: 2000 },
   { src: "/media/impact-wide.webp", alt: "A wide view of an IHSAAN programme", width: 2560, height: 900 },
 ];
 

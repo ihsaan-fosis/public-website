@@ -4,12 +4,19 @@ import { LEGACY_PAGES } from "./src/content/legacy-routes.mjs";
 const isDev = process.env.NODE_ENV !== "production";
 // Cloudflare Turnstile (contact form) loads a script, an iframe and verifies over XHR from this origin.
 const TURNSTILE_ORIGIN = "https://challenges.cloudflare.com";
-// The volunteer application modal embeds a Tally form in an iframe.
-const TALLY_ORIGIN = "https://tally.so";
-// The portfolio site shows a live preview of this site in an iframe. No other origin may frame it.
-const FRAME_ANCESTORS = "https://mikhailwijanarko.com https://www.mikhailwijanarko.com";
+// The volunteer application form uploads its CV and portfolio straight to Convex file storage.
+const CONVEX_ORIGIN = "https://*.convex.cloud";
+// Portfolio sites show a live preview of this site in an iframe. No other origin may frame it.
+const FRAME_ANCESTORS = [
+  "https://mikhailwijanarko.com",
+  "https://www.mikhailwijanarko.com",
+  "https://meitechnologies.co.uk",
+  "https://www.meitechnologies.co.uk",
+].join(" ");
 // The Hackathons recap can be reached through client navigation from any page.
-const YOUTUBE_ORIGIN = "https://www.youtube.com";
+const YOUTUBE_ORIGIN = "https://www.youtube-nocookie.com";
+// The Donate page embeds the LaunchGood checkout.
+const LAUNCHGOOD_ORIGIN = "https://www.launchgood.com";
 
 const nextConfig = {
   reactStrictMode: true,
@@ -85,8 +92,8 @@ const nextConfig = {
               "img-src 'self' data: blob: https:",
               "font-src 'self' data:",
               "media-src 'self'",
-              `connect-src 'self' ${TURNSTILE_ORIGIN}`,
-              `frame-src ${TURNSTILE_ORIGIN} ${TALLY_ORIGIN} ${YOUTUBE_ORIGIN}`,
+              `connect-src 'self' ${TURNSTILE_ORIGIN} ${CONVEX_ORIGIN}`,
+              `frame-src ${TURNSTILE_ORIGIN} ${YOUTUBE_ORIGIN} ${LAUNCHGOOD_ORIGIN}`,
               "object-src 'none'",
               "base-uri 'none'",
               "form-action 'self'",
