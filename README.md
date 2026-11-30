@@ -10,7 +10,7 @@ you start. Contributors do not deploy or use the maintainer account.
 
 ## Set up the site
 
-Use Bun, not npm or Yarn. `package.json` specifies Bun 1.3.14.
+Use Bun, not npm or Yarn. `package.json` specifies Bun 1.4.5.
 Run these commands from the repository root after you clone the repository.
 The site needs no member-platform credentials, database, or production secrets.
 
