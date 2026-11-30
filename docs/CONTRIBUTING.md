@@ -83,6 +83,9 @@ Report failed or skipped checks and their reasons.
 Claim a pass only for checks you ran.
 Before you commit, run `git diff --check` and review the full diff.
 
+Pull requests run lint, the contact security suite and the OpenNext build in GitHub Actions.
+For pull requests from forks, GitHub may require a maintainer to approve the workflow run first.
+
 ## Write focused commits
 
 Keep each commit complete and limited to one problem.
