@@ -169,6 +169,6 @@ export const EXECUTIVE_TEAM: readonly Executive[] = [
   { name: "Eyad Abdelhady", role: "Co-Chief Operating Officer", portrait: "/media/team/eyad.webp" },
   { name: "Musaddiq Iqbal", role: "Co-Chief Operating Officer", portrait: "/media/team/musaddiq.webp" },
   { name: "Muhammad Islam", role: "Chief Financial Officer", portrait: "/media/team/muhammad.webp" },
-  { name: "Bushra Abdullah", role: "Chief People Officer" },
+  { name: "Bushra Abdullah", role: "Chief People Officer", portrait: "/media/team/bushra.webp" },
   { name: "Yusuf Shamsi", role: "Chief Information Officer", portrait: "/media/team/yusuf.webp" },
 ];
