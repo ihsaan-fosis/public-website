@@ -6,6 +6,18 @@ time. The portal is the only source: the site serves no checked-in article. The 
 document records how that works, and the steps that must happen before a build
 without the old fallback is deployed. The steps were done on 2 November 2026.
 
+## Articles and blogs
+
+Each post has a type, chosen in the portal blog editor: Article or Blog. Posts
+without one are blogs. The home page and `/blog` list the two separately, and the
+post page names its type. Both keep `/blog/<slug>` addresses.
+
+The portal's Resources articles also appear under Articles, after any Article
+posts, in portal order. Every Resources article with a body is public. A post
+wins over a Resources article with the same slug. They have no author or date,
+and their category shows as a tag. The portal must serve `resources:listPublic`
+before the website deploys, or the blog routes fail.
+
 ## How the public site reads posts
 
 `src/lib/blog-catalog.ts` is the only place the site talks to the portal. It is

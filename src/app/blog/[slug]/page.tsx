@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     image: post.cover ? { src: post.cover.src, alt: post.cover.alt || post.title } : undefined,
     type: "article",
     publishedTime: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
-    authors: [post.authorName],
+    authors: post.authorName ? [post.authorName] : undefined,
     tags: post.tags,
   });
 }
@@ -49,9 +49,11 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
   const path = `/blog/${post.slug}`;
   const contents = markdownHeadings(post.bodyMd);
+  const isArticle = post.kind === "article";
+  const kindName = isArticle ? "Article" : "Blog post";
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": isArticle ? "Article" : "BlogPosting",
     headline: post.title,
     description: post.summary,
     // Absolute already when the cover came from the portal; site-relative when it is ours.
@@ -60,10 +62,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
       "@type": "WebPage",
       "@id": `${SITE_ORIGIN}${path}`,
     },
-    author: {
-      "@type": "Person",
-      name: post.authorName,
-    },
+    author: post.authorName ? { "@type": "Person", name: post.authorName } : { "@id": ORGANIZATION_ID },
     publisher: {
       "@type": "Organization",
       "@id": ORGANIZATION_ID,
@@ -79,7 +78,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
     keywords: post.tags.join(", "),
   };
   const breadcrumb = breadcrumbJsonLd(SITE_ORIGIN, [
-    { name: "Blog", path: "/blog" },
+    { name: "Resources", path: "/blog" },
     { name: post.title, path },
   ]);
 
@@ -91,88 +90,94 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         <PhotoHero image="/media/faithful-talent-hd.webp" title={post.title} intro={post.summary} />
       )}
 
-      <Section labelledBy="article-body-title">
-        <h2 id="article-body-title" className="sr-only">
-          Article
-        </h2>
-        <article className="mx-auto max-w-3xl lg:max-w-5xl">
-          <div className="lg:grid lg:grid-cols-[14rem_minmax(0,48rem)] lg:items-start lg:gap-x-12 xl:grid-cols-[15rem_minmax(0,48rem)] xl:gap-x-16">
-            <div className="lg:col-start-2">
-              <p className="text-sm font-medium text-ink/65">
-                <Link href="/blog" className="hover:text-ink hover:underline">
-                  Blog
-                </Link>
-                <span aria-hidden className="mx-2 text-ink/30">
-                  /
-                </span>
-                <span>Article</span>
-              </p>
-              <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink/65">
-                <div>
-                  <dt className="sr-only">Author</dt>
-                  <dd className="font-medium text-ink">By {post.authorName}</dd>
-                </div>
-                {post.publishedAt ? (
-                  <div>
-                    <dt className="sr-only">Published</dt>
-                    <dd>
-                      <time dateTime={new Date(post.publishedAt).toISOString()}>
-                        {dateFormat.format(post.publishedAt)}
-                      </time>
-                    </dd>
-                  </div>
-                ) : null}
-                {post.tags.length > 0 ? (
-                  <div>
-                    <dt className="sr-only">Tags</dt>
-                    <dd>{post.tags.join(" · ")}</dd>
-                  </div>
-                ) : null}
-              </dl>
-            </div>
-
-            {contents.length > 0 ? (
-              <nav
-                aria-label="Article sections"
-                className="mt-12 border-t border-ink/10 pt-8 lg:col-start-1 lg:row-span-2 lg:mt-0 lg:border-t-0 lg:pt-0 lg:sticky lg:top-24 lg:self-start"
-              >
-                <p className="text-sm font-medium text-ink">In this article</p>
-                <ol className="mt-4 space-y-2.5 text-sm text-ink/80">
-                  {contents.map((section, index) => (
-                    <li key={section.id}>
-                      <a href={`#${section.id}`} className="font-medium hover:text-ink hover:underline">
-                        <span className="mr-2 text-ink/65">{String(index + 1).padStart(2, "0")}</span>
-                        {section.text}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            ) : null}
-
-            <div className="lg:col-start-2">
-              <div className="mt-4 border-t border-ink/10 pt-10 lg:mt-12">
-                <MarkdownBody source={post.bodyMd} />
+      <div className="page-flow">
+        <Section labelledBy="article-body-title">
+          <h2 id="article-body-title" className="sr-only">
+            {kindName}
+          </h2>
+          <article className="mx-auto max-w-3xl lg:max-w-5xl">
+            <div className="lg:grid lg:grid-cols-[14rem_minmax(0,48rem)] lg:items-start lg:gap-x-12 xl:grid-cols-[15rem_minmax(0,48rem)] xl:gap-x-16">
+              <div className="lg:col-start-2">
+                <p className="text-sm font-medium text-ink/65">
+                  <Link href="/blog" className="hover:text-ink hover:underline">
+                    Resources
+                  </Link>
+                  <span aria-hidden className="mx-2 text-ink/30">
+                    /
+                  </span>
+                  <span>{kindName}</span>
+                </p>
+                <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink/65">
+                  {post.authorName ? (
+                    <div>
+                      <dt className="sr-only">Author</dt>
+                      <dd className="font-medium text-ink">By {post.authorName}</dd>
+                    </div>
+                  ) : null}
+                  {post.publishedAt ? (
+                    <div>
+                      <dt className="sr-only">Published</dt>
+                      <dd>
+                        <time dateTime={new Date(post.publishedAt).toISOString()}>
+                          {dateFormat.format(post.publishedAt)}
+                        </time>
+                      </dd>
+                    </div>
+                  ) : null}
+                  {post.tags.length > 0 ? (
+                    <div>
+                      <dt className="sr-only">Tags</dt>
+                      <dd>{post.tags.join(" · ")}</dd>
+                    </div>
+                  ) : null}
+                </dl>
               </div>
 
-              <aside className="mt-12 border-t border-ink/10 pt-10">
-                <p className="text-sm text-ink/65">Author</p>
-                <p className="mt-3 text-2xl leading-tight font-medium tracking-[-0.03em] text-ink sm:text-3xl">
-                  {post.authorName}
+              {contents.length > 0 ? (
+                <nav
+                  aria-label={`${kindName} sections`}
+                  className="mt-12 border-t border-ink/10 pt-8 lg:col-start-1 lg:row-span-2 lg:mt-0 lg:border-t-0 lg:pt-0 lg:sticky lg:top-24 lg:self-start"
+                >
+                  <p className="text-sm font-medium text-ink">In this {kindName.toLowerCase()}</p>
+                  <ol className="mt-4 space-y-2.5 text-sm text-ink/80">
+                    {contents.map((section, index) => (
+                      <li key={section.id}>
+                        <a href={`#${section.id}`} className="font-medium hover:text-ink hover:underline">
+                          <span className="mr-2 text-ink/65">{String(index + 1).padStart(2, "0")}</span>
+                          {section.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              ) : null}
+
+              <div className="lg:col-start-2">
+                <div className="mt-4 border-t border-ink/10 pt-10 lg:mt-12">
+                  <MarkdownBody source={post.bodyMd} />
+                </div>
+
+                {post.authorName ? (
+                  <aside className="mt-12 border-t border-ink/10 pt-10">
+                    <p className="text-sm text-ink/65">Author</p>
+                    <p className="mt-3 text-2xl leading-tight font-medium tracking-[-0.03em] text-ink sm:text-3xl">
+                      {post.authorName}
+                    </p>
+                  </aside>
+                ) : null}
+
+                <p className="mt-10 text-[13px] leading-6 text-ink/65">
+                  <Link href="/blog" className="font-medium text-ink underline underline-offset-4">
+                    Back to all writing
+                  </Link>
                 </p>
-              </aside>
-
-              <p className="mt-10 text-[13px] leading-6 text-ink/65">
-                <Link href="/blog" className="font-medium text-ink underline underline-offset-4">
-                  Back to all writing
-                </Link>
-              </p>
+              </div>
             </div>
-          </div>
-        </article>
-      </Section>
+          </article>
+        </Section>
+      </div>
 
-      <ClosingCta image="/media/gallery/students-at-work.webp" />
+      <ClosingCta title="Take your next career step." />
 
       {[jsonLd, breadcrumb].map((data) => (
         <script
