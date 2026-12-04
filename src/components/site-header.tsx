@@ -31,8 +31,10 @@ export function Wordmark({ className }: { className?: string }) {
   );
 }
 
-const navLinkClass =
-  "relative rounded-xl px-2.5 py-2 text-sm whitespace-nowrap font-semibold tracking-[0.08em] uppercase transition-colors";
+/** One type style for the desktop bar and its dropdowns. */
+const navTextClass = "text-sm font-semibold tracking-[0.08em] whitespace-nowrap uppercase";
+
+const navLinkClass = cn("relative rounded-xl px-2.5 py-2 transition-colors", navTextClass);
 
 /** `open` lives in the header so opening one dropdown closes the other instead of stacking them. */
 function DesktopNavItem({
@@ -142,7 +144,8 @@ function DesktopNavItem({
                   scroll={false}
                   aria-current={childActive ? "page" : undefined}
                   className={cn(
-                    "block rounded-xl px-3.5 py-2.5 text-sm font-semibold tracking-[-0.01em] transition-colors",
+                    "block rounded-xl px-3.5 py-2.5 transition-colors",
+                    navTextClass,
                     childActive ? "bg-ink/10 text-ink" : "text-ink/75 hover:bg-ink/5 hover:text-ink",
                   )}
                   onClick={() => setOpen(false)}
