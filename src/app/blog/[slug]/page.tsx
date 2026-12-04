@@ -177,7 +177,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         </Section>
       </div>
 
-      <ClosingCta title="Take your next career step." />
+      <ClosingCta title="Take your next career step" />
 
       {[jsonLd, breadcrumb].map((data) => (
         <script

@@ -200,5 +200,5 @@ export function StoriesChapter() {
 
 /** The close, built like the home closing call to action. */
 export function ImpactClosing() {
-  return <ClosingCta title="Let's close the gap together." />;
+  return <ClosingCta title="Let's close the gap together" />;
 }

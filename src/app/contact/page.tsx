@@ -24,7 +24,7 @@ export default async function ContactPage({
     <>
       <PhotoHero
         image="/media/gallery/manchester-foyer.webp"
-        title={"We would love\nto hear from you."}
+        title={"We would love\nto hear from you"}
         intro="Ask us about programmes, mentoring, volunteering and partnerships across the UK and Ireland."
       />
 
@@ -32,7 +32,7 @@ export default async function ContactPage({
         <ContactSection defaultQueryType={topic} />
       </div>
 
-      <ClosingCta title="Find your place at IHSAAN." />
+      <ClosingCta title="Find your place at IHSAAN" />
     </>
   );
 }

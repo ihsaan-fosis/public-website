@@ -87,7 +87,7 @@ export default async function Home() {
         <ContactSection id="contact" title="Still have questions?" stickyTitle className="scroll-mt-24" />
       </div>
 
-      <ClosingCta title="Start your career journey." />
+      <ClosingCta title="Start your career journey" />
 
       <script
         type="application/ld+json"

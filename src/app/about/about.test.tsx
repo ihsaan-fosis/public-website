@@ -5,7 +5,7 @@ import AboutPage from "./page";
 describe("our story page", () => {
   it("opens with the shared page hero", () => {
     render(<AboutPage />);
-    expect(screen.getByRole("heading", { level: 1, name: "Our story." })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "About IHSAAN" })).toBeTruthy();
   });
 
   it("states the vision, mission and three values in the supplied wording", () => {

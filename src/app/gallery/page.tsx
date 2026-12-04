@@ -18,7 +18,7 @@ export default function GalleryPage() {
     <>
       <PhotoHero
         image="/media/gallery-hero.webp"
-        title="Programme gallery."
+        title="Programme gallery"
         intro="Moments from our career conferences, hackathons, internships and mentoring programmes."
       />
       <div className="page-flow">
@@ -47,7 +47,7 @@ export default function GalleryPage() {
         </Section>
       </div>
 
-      <ClosingCta title="Be in the next photo." />
+      <ClosingCta title="Be in the next photo" />
     </>
   );
 }

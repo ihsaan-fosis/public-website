@@ -24,7 +24,7 @@ export default function ImpactPage() {
     <>
       <PhotoHero
         image={IMPACT_HERO_IMAGE}
-        title="Our impact."
+        title="Our impact"
         intro="Student engagement tripled in a year. About 4,000 Muslim students engaged in two years, and a model built to compound."
       >
         <div className="flex flex-wrap gap-3">

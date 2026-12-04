@@ -35,7 +35,7 @@ describe("programme pages", () => {
 
   it("renders a detail page with its headline and call to action", async () => {
     render(await ProgrammePage({ params: Promise.resolve({ slug: "career-conferences" }) }));
-    expect(screen.getByRole("heading", { level: 1 }).getAttribute("aria-label")).toBe("Meet the employers who want you.");
+    expect(screen.getByRole("heading", { level: 1 }).getAttribute("aria-label")).toBe("Meet the employers who want you");
     expect(screen.getByRole("link", { name: /View upcoming events/ })).toBeTruthy();
   });
 

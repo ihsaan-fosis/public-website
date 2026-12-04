@@ -348,5 +348,5 @@ export function MapChapter() {
 }
 
 export function StoryContinues() {
-  return <ClosingCta title="Be part of the next chapter." />;
+  return <ClosingCta title="Be part of the next chapter" />;
 }

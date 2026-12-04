@@ -25,7 +25,7 @@ export default async function BlogPage() {
     <>
       <PhotoHero
         image="/media/gallery/students-collaborating.webp"
-        title="Resources."
+        title="Resources"
         intro="Articles and blogs from the IHSAAN community for Muslim students building faith-conscious careers."
       />
 
@@ -42,7 +42,7 @@ export default async function BlogPage() {
         )}
       </div>
 
-      <ClosingCta title="Put your reading into practice." />
+      <ClosingCta title="Put your reading into practice" />
     </>
   );
 }

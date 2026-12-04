@@ -145,7 +145,7 @@ export default async function EventPage({ params }: { params: Promise<Params> })
           </div>
         )}
       </Container>
-      <ClosingCta title="Find your next opportunity." />
+      <ClosingCta title="Find your next opportunity" />
     </>
   );
 }

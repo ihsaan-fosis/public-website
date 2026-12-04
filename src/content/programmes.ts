@@ -67,8 +67,8 @@ export const PROGRAMME_PAGES: readonly ProgrammePage[] = [
     slug: "career-conferences",
     title: "Career Conferences",
     summary: "Large-scale events connecting Muslim students with leading employers, role models and career pathways.",
-    headline: "Meet the employers who want you.",
-    closingTitle: "Meet your next employer.",
+    headline: "Meet the employers who want you",
+    closingTitle: "Meet your next employer",
     intro: "Connecting Muslim students with leading employers, role models and career pathways across the UK and Ireland.",
     image: { src: "/media/career-conferences-hd.webp", alt: "Students at an IHSAAN career conference", width: 3840, height: 3275 },
     photo: { src: "/media/gallery/conference-hall-wide.webp", alt: "A lecture theatre of students at an IHSAAN career conference", width: 1928, height: 2560 },
@@ -126,8 +126,8 @@ export const PROGRAMME_PAGES: readonly ProgrammePage[] = [
     summary: "Exclusive summer internships sourced by IHSAAN for Muslim students.",
     description:
       "IHSAAN's Summer Internship Programme connects Muslim students with faith-aligned internships. For 2026 it secured 100+ internships across 30+ companies.",
-    headline: "Internships built with you in mind.",
-    closingTitle: "Make your summer count.",
+    headline: "Internships built with you in mind",
+    closingTitle: "Make your summer count",
     intro:
       "Not every opportunity is built with Muslim students in mind. That is why we built the IHSAAN Summer Internship Programme for 2026.",
     image: { src: "/media/gallery/employer-stands.webp", alt: "Employer stands and students at an IHSAAN careers fair", width: 2000, height: 1126 },
@@ -169,8 +169,8 @@ export const PROGRAMME_PAGES: readonly ProgrammePage[] = [
     slug: "insight-events",
     title: "Insight Events",
     summary: "Skills workshops, panels and networking that put Muslim students in the room with leading employers.",
-    headline: "Get in the room.",
-    closingTitle: "See employers up close.",
+    headline: "Get in the room",
+    closingTitle: "See employers up close",
     intro: "Insight events put Muslim students in front of leading employers for skills workshops, panels and networking.",
     image: { src: "/media/gallery/insight-event-presenting.webp", alt: "An IHSAAN speaker presenting to students seated at round tables at an employer insight event", width: 2000, height: 1125 },
     photo: {
@@ -216,8 +216,8 @@ export const PROGRAMME_PAGES: readonly ProgrammePage[] = [
     slug: "webinars-workshops",
     title: "Webinars & Workshops",
     summary: "Online panels, speaker events, bootcamps and the Roast My series for CVs, interviews and assessment centres.",
-    headline: "Practise before it counts.",
-    closingTitle: "Sharpen your next application.",
+    headline: "Practise before it counts",
+    closingTitle: "Sharpen your next application",
     intro: "Online and in-person sessions that build the skills students need for applications, interviews and assessment centres.",
     image: { src: "/media/gallery/workshop-tables.webp", alt: "Professionals and students working together at tables", width: 2560, height: 1707 },
     photo: {
@@ -265,8 +265,8 @@ export const PROGRAMME_PAGES: readonly ProgrammePage[] = [
     summary: "Weekend hackathons where students build solutions to real community problems.",
     description:
       "Weekend hackathons where Muslim students form teams, learn from mentors, prototype solutions to real community problems and pitch them to partners.",
-    headline: "Build with purpose.",
-    closingTitle: "Build your next idea with us.",
+    headline: "Build with purpose",
+    closingTitle: "Build your next idea with us",
     intro: "Weekend hackathons for students who want their skills to solve real community problems.",
     image: { src: "/media/gallery/hackathon-coding-focus.webp", alt: "A student coding on a laptop with teammates working beside him at an IHSAAN hackathon", width: 2000, height: 1333 },
     photo: {
@@ -329,8 +329,8 @@ export const PROGRAMME_PAGES: readonly ProgrammePage[] = [
     summary: "My Muslim Mentor pairs students with professionals in their field for 1:1 mentorship.",
     description:
       "My Muslim Mentor pairs Muslim students with professionals in their field for 1:1 mentorship, with 150+ verified mentors across 15+ industries.",
-    headline: "A mentor who understands your journey.",
-    closingTitle: "Find a mentor for your path.",
+    headline: "A mentor who understands your journey",
+    closingTitle: "Find a mentor for your path",
     intro: "My Muslim Mentor offers 1:1 mentorship with professionals in your field, tailored to your goals.",
     image: { src: "/media/mmm-hd.webp", alt: "My Muslim Mentor stickers on a purple table", width: 2206, height: 3713 },
     photo: { src: "/media/gallery/employer-pitch.webp", alt: "A Redwood Founders representative talking one to one with a student", width: 2000, height: 1500 },

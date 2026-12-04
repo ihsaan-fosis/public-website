@@ -51,7 +51,7 @@ export default function TechTeamPage() {
     <>
       <PhotoHero
         image="/media/gallery/hackathon-laptop.webp"
-        title="IHSAAN Tech Team."
+        title="IHSAAN Tech Team"
         intro="The people who design, build and look after IHSAAN's websites and digital tools."
       />
 
@@ -68,7 +68,7 @@ export default function TechTeamPage() {
         </Section>
       </div>
 
-      <ClosingCta title="Built for students like you." />
+      <ClosingCta title="Built for students like you" />
     </>
   );
 }

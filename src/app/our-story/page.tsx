@@ -24,7 +24,7 @@ export default function OurStoryPage() {
     <>
       <PhotoHero
         image="/media/gallery/networking-hall.webp"
-        title="Our story."
+        title="Our story"
         intro="Talent is everywhere. Opportunity should be too. Here is who stands behind IHSAAN, and what we stand for."
       />
       <div className="page-flow">

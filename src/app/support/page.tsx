@@ -32,7 +32,7 @@ export default async function SupportPage() {
     <>
       <PhotoHero
         image="/media/gallery/conference-audience.webp"
-        title="Support IHSAAN."
+        title="Support IHSAAN"
         intro="Give your time, your experience or your sadaqah to help Muslim students move from the classroom to a career."
       />
 
@@ -100,7 +100,7 @@ export default async function SupportPage() {
         </Section>
       </div>
 
-      <ClosingCta title="Help the next student get started." />
+      <ClosingCta title="Help the next student get started" />
     </>
   );
 }

@@ -95,7 +95,7 @@ export default function GetStartedPage() {
     <div>
       <PhotoHero
         image="/media/gallery/hackathon-team.webp"
-        title={"Turn your degree\ninto a career."}
+        title={"Turn your degree\ninto a career"}
         intro="Join IHSAAN's community of Muslim students and graduates."
       >
         <div className="flex flex-wrap gap-3">

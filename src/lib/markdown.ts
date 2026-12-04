@@ -40,7 +40,7 @@ export function homeMarkdown(): string {
     ),
     section("Still have questions?", link("Contact the team", "/contact")),
     section(
-      "Start your career journey.",
+      "Start your career journey",
       "Programmes, mentors and opportunities for Muslim students across the UK and Ireland.",
       `- ${link("Contact us", "/contact")}\n- ${link("Apply now", GET_INVOLVED.href)}`,
     ),

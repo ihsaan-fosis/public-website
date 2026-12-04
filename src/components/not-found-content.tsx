@@ -8,7 +8,7 @@ export function NotFoundContent() {
         image="/media/hackathon-manchester-wide.webp"
         // Next ships the not-found boundary with every page, so its hero must not compete with the real page's LCP.
         lcp={false}
-        title="This page could not be found."
+        title="This page could not be found"
         intro="The link may be out of date, or the page may have moved."
       >
         <div className="flex flex-wrap gap-3">
@@ -20,7 +20,7 @@ export function NotFoundContent() {
       </PhotoHero>
       {/* The section gap, less the gutter of the photo frame above. */}
       <div className="pt-[calc(var(--section-gap)-0.5rem)] sm:pt-[calc(var(--section-gap)-0.75rem)]">
-        <ClosingCta title="Find your way back in." />
+        <ClosingCta title="Find your way back in" />
       </div>
     </>
   );

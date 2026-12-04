@@ -18,7 +18,7 @@ export default function AboutPage() {
     <>
       <PhotoHero
         image="/media/gallery/conference-lecture-panel.webp"
-        title="About IHSAAN."
+        title="About IHSAAN"
         intro="Who we are, what we have achieved so far, and moments from our programmes."
       />
 
@@ -31,7 +31,7 @@ export default function AboutPage() {
         <PartnersSection />
       </div>
 
-      <ClosingCta title="Become part of IHSAAN." />
+      <ClosingCta title="Become part of IHSAAN" />
     </>
   );
 }

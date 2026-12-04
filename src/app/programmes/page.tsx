@@ -18,7 +18,7 @@ export default function ProgrammesPage() {
     <>
       <PhotoHero
         image="/media/impact-wide.webp"
-        title="Explore what we offer."
+        title="Explore what we offer"
         intro="Six ways IHSAAN connects Muslim students and young professionals with employers, mentors and opportunities."
       />
 
@@ -33,7 +33,7 @@ export default function ProgrammesPage() {
         <PartnersSection />
       </div>
 
-      <ClosingCta title="Find your next opportunity." />
+      <ClosingCta title="Find your next opportunity" />
     </>
   );
 }
