@@ -123,7 +123,13 @@ function OpeningRow({ opening, index, large, active }: { opening: VolunteerOpeni
   const hasDescription = Boolean(opening.description?.trim());
 
   return (
-    <li data-reveal style={revealDelay(index % 3)} className={cn("border-ink/10", large ? cn(CAROUSEL_SLIDE, !active && "max-md:invisible") : "border-b")}>
+    // `className` must not change with `active`: React would drop the `is-visible` class that RevealObserver adds.
+    <li
+      data-reveal
+      data-active={active}
+      style={revealDelay(index % 3)}
+      className={cn("border-ink/10", large ? cn(CAROUSEL_SLIDE, "max-md:data-[active=false]:invisible") : "border-b")}
+    >
       {large ? (
         <div className="grid gap-6 py-6 max-md:flex max-md:h-full max-md:flex-col max-md:justify-between max-md:p-5 sm:py-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12">
           <div className="min-w-0">
