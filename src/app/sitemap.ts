@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/programmes"),
     ...PROGRAMME_PAGES.map(({ slug }) => page(`/programmes/${slug}`)),
     page("/about"),
+    page("/our-story"),
     page("/contact"),
     page("/impact"),
     page("/blog"),
