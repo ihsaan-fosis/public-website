@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { PUBLIC_DESTINATIONS } from "@/content/links";
 import { MISSION, VISION, VISION_KEY_PHRASES } from "@/content/site";
 import {
   CONFERENCE_CITIES,
@@ -15,9 +14,8 @@ import {
 } from "@/content/story";
 import { cn, keyWordFlags } from "@/lib/utils";
 import { CountUp } from "./motion";
-import { BAND_ACTIONS, BAND_INTRO, BAND_ROW, BAND_TITLE, PhotoBand } from "./sections";
+import { ClosingCta, PhotoBand } from "./sections";
 import {
-  ButtonLink,
   Container,
   displayClass,
   revealDelay,
@@ -72,7 +70,7 @@ function RisingWords({ text, brightFrom = 0 }: { text: string; brightFrom?: numb
 export function PurposeChapter() {
   return (
     <>
-      <Section labelledBy="vision-title" className="pt-6 pb-16 sm:pt-10 sm:pb-28">
+      <Section labelledBy="vision-title">
         <h2 id="vision-title" className="text-sm text-ink/65">
           Our vision
         </h2>
@@ -85,7 +83,7 @@ export function PurposeChapter() {
           <FocusWords text={VISION} keyPhrases={VISION_KEY_PHRASES} />
         </p>
       </Section>
-      <div className="story-mission">
+      <div className="story-mission flow-frame">
         <PhotoBand image="/media/gallery/employer-conversations.webp" labelledBy="mission-title">
           <h2 id="mission-title" className="text-sm text-cream/75">
             Our mission
@@ -208,7 +206,7 @@ export function WhoChapter() {
   return (
     <Section labelledBy="who-title">
       <SectionHeading id="who-title" title="We are IHSAAN" />
-      <ul className="mt-12 border-t border-ink/10">
+      <ul className="mt-10 border-t border-ink/10">
         {WHO_WE_ARE.map((beat, index) => (
           <li
             key={beat.title}
@@ -257,12 +255,9 @@ export function MapChapter() {
   return (
     <section aria-labelledby="map-title" className="story-map relative">
       <div className="story-map-stage">
-        <Container className="grid items-center gap-10 py-14 sm:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-10">
+        <Container className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
             <SectionTitle id="map-title">From one campus to the next</SectionTitle>
-            <p className="mt-6 max-w-md text-sm leading-6 text-ink/65">
-              Every stop is a new room of students and employers, and several cities have hosted us more than once.
-            </p>
             <dl className="mt-10 grid max-w-md grid-cols-3 border-t border-ink/15">
               <div className="border-r border-ink/15 py-5 pr-4">
                 <dt className="text-xs text-ink/65">Signups</dt>
@@ -294,7 +289,7 @@ export function MapChapter() {
               viewBox={`0 0 ${MAP_SIZE.width} ${MAP_SIZE.height}`}
               role="img"
               aria-labelledby="map-caption"
-              className="mx-auto h-auto max-h-[calc(100svh-64px-6rem)] w-full overflow-visible"
+              className="mx-auto h-auto max-h-[calc(100svh-64px-2*var(--pinned-gap))] w-full overflow-visible"
             >
               <g className="fill-ink/15">
                 {MAP_DOTS.map(({ x, y }) => (
@@ -352,37 +347,6 @@ export function MapChapter() {
   );
 }
 
-const CONTINUES_LINES = ["Help the", "next generation", "in."] as const;
-
-/** The close speaks to employers and professionals, who are who this page is written for. */
 export function StoryContinues() {
-  return (
-    <PhotoBand image="/media/gallery/startup-talk.webp" labelledBy="continues-title">
-      <h2
-        id="continues-title"
-        className={BAND_TITLE}
-      >
-        {CONTINUES_LINES.map((line, index) => (
-          <span key={line} className="block">
-            {line}
-            {index < CONTINUES_LINES.length - 1 ? " " : null}
-          </span>
-        ))}
-      </h2>
-      <div className={BAND_ROW}>
-        <p className={BAND_INTRO}>
-          Mentor a Muslim student, speak at an event, or open doors at your organisation. Professionals and employers
-          are how this work reaches further.
-        </p>
-        <div className={BAND_ACTIONS}>
-          <ButtonLink href="/contact?topic=partnerships" tone="white">
-            Partner with us
-          </ButtonLink>
-          <ButtonLink href={PUBLIC_DESTINATIONS.myMuslimMentorSignup.href} external tone="light-outline">
-            Become a mentor
-          </ButtonLink>
-        </div>
-      </div>
-    </PhotoBand>
-  );
+  return <ClosingCta title="Be part of the next chapter." />;
 }
