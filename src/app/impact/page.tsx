@@ -34,11 +34,14 @@ export default function ImpactPage() {
           </ButtonLink>
         </div>
       </PhotoHero>
-      <TractionChapter />
-      <GapChapter />
-      <PathwayChapter />
-      <FlywheelChapter />
-      <StoriesChapter />
+      <div className="page-flow">
+        <TractionChapter />
+        <GapChapter />
+        <PathwayChapter />
+        <FlywheelChapter />
+        <StoriesChapter />
+      </div>
+
       <ImpactClosing />
     </>
   );

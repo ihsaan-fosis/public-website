@@ -154,5 +154,4 @@ export const VOICES_SUMMARY =
 export const IMPACT_PHOTOS = {
   pathway: galleryPhoto("/media/gallery/careers-fair-hall.webp"),
   stories: galleryPhoto("/media/gallery/conference-selfie.webp"),
-  closing: galleryPhoto("/media/gallery/conference-panel.webp"),
 } as const;

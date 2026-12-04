@@ -74,6 +74,11 @@
   }
 }
 
+/* The one gap between sections, on every page. `section` is its spacing utility, as in `pb-section`. */
+@theme inline {
+  --spacing-section: var(--section-gap);
+}
+
 /* Theme-aware surfaces. `ink` is the foreground; opacity modifiers derive muted text and lines. */
 @theme inline {
   --color-page: var(--page);
@@ -85,6 +90,9 @@
 }
 
 :root {
+  --section-gap: 4.5rem;
+  /* Pinned sequences give some of the gap back on short screens, where the content needs the height. */
+  --pinned-gap: min(var(--section-gap), 12svh);
   --page: #f6f4f0;
   --surface: #ffffff;
   --surface-2: #ece7f2;
@@ -92,6 +100,12 @@
   --accent: #65408a;
   --accent-ink: #ffffff;
   color-scheme: light;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --section-gap: 6.5rem;
+  }
 }
 
 [data-theme="dark"] {
@@ -121,6 +135,13 @@
   [data-theme="dark"] .partner-tile:hover .partner-logo:not([data-opaque]) {
     filter: brightness(0) invert(1);
   }
+}
+
+/* The professional backgrounds wall stays in colour in dark mode. Dark-inked marks swap to a lightened file (`darkSrc`). `:any-link` outranks the hover rule above. */
+[data-theme="dark"] .partner-colour .partner-tile:any-link .partner-logo {
+  opacity: 1;
+  filter: none;
+  mix-blend-mode: normal;
 }
 
 @layer components {
@@ -274,6 +295,35 @@
 }
 
 /*
+ * Page rhythm, taken from the home page: one gap between every section on every page, set here so no section brings
+ * its own. Unlayered, so it beats padding utilities.
+ */
+.page-flow {
+  --frame-gutter: 0.5rem;
+  /* Cancels the gutter of the photo frame above, so that gap matches the rest. */
+  margin-top: calc(-1 * var(--frame-gutter));
+}
+
+:where(.page-flow) > section {
+  padding-block: var(--section-gap) 0;
+}
+
+:where(.page-flow) > section:last-of-type {
+  padding-bottom: var(--section-gap);
+}
+
+/* A photo frame inside the flow already has a gutter, so the gaps on both sides give it back. */
+.page-flow > .flow-frame {
+  margin-block: calc(var(--section-gap) - var(--frame-gutter)) calc(-1 * var(--frame-gutter));
+}
+
+@media (width >= 40rem) {
+  .page-flow {
+    --frame-gutter: 0.75rem;
+  }
+}
+
+/*
  * Scroll-driven motion. Without support (or with reduced motion) every block renders static,
  * and the programme rail falls back to a native horizontal swipe.
  */
@@ -385,17 +435,17 @@
     @media (min-width: 48rem) and (min-height: 40rem) {
       .hscroll {
         view-timeline-name: --hscroll;
-        /* Match the sticky viewport edges without inheriting the page's scroll padding. */
-        view-timeline-inset: 0;
+        /* Match the sticky viewport edges (below the 4.75rem header) without inheriting the page's scroll padding. */
+        view-timeline-inset: 4.75rem 0;
         height: var(--hscroll-length, 320svh);
         padding-block: 0;
       }
 
       .hscroll-sticky {
         position: sticky;
-        top: 0;
-        height: 100dvh;
-        padding-block: 7rem;
+        top: 4.75rem;
+        height: calc(100dvh - 4.75rem);
+        padding-block: var(--pinned-gap);
         overflow: clip;
         display: flex;
         flex-direction: column;
@@ -403,7 +453,8 @@
       }
 
       .hscroll-viewport {
-        flex: 0 1 clamp(24rem, 62svh, 40rem);
+        flex: 1 1 clamp(24rem, 62svh, 40rem);
+        max-height: 44rem;
         min-height: 0;
         overflow: visible;
         scroll-snap-type: none;
@@ -420,6 +471,11 @@
       .hscroll-track li > a {
         height: 100%;
         min-height: 0;
+      }
+
+      /* The pinned rail already ends with the section gap. */
+      .hscroll + section {
+        padding-top: 0;
       }
 
       .hscroll-progress {
@@ -636,7 +692,7 @@
 }
 
 /*
- * Story page (/about). Static by default: the panorama is open and the route is drawn. Scroll-driven browsers
+ * Story page (/our-story). Static by default: the panorama is open and the route is drawn. Scroll-driven browsers
  * without reduced motion get the reveals and the pinned map.
  */
 @media (prefers-reduced-motion: no-preference) {
@@ -723,6 +779,16 @@
       .story-map {
         view-timeline-name: --map;
         height: 240svh;
+        padding-block: 0;
+      }
+
+      /* Like the pinned programme rail: the stage carries the section gap, and the next section adds none. */
+      .story-map-stage > div {
+        padding-block: var(--pinned-gap);
+      }
+
+      .story-map + section {
+        padding-top: 0;
       }
 
       .story-map-figure {

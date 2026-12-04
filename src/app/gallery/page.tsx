@@ -21,30 +21,33 @@ export default function GalleryPage() {
         title="Programme gallery."
         intro="Moments from our career conferences, hackathons, internships and mentoring programmes."
       />
-      <Section>
-        <h2 className="sr-only">Photos</h2>
-        <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-          {GALLERY.map((photo, index) => (
-            <li
-              key={photo.src}
-              data-reveal
-              style={revealDelay(index % 3)}
-              className="group mb-4 break-inside-avoid overflow-hidden rounded-[22px]"
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                quality={85}
-                sizes="(min-width: 1280px) 384px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw"
-                className="h-auto w-full transition-transform duration-[1200ms] ease-out group-hover:scale-105"
-              />
-            </li>
-          ))}
-        </ul>
-      </Section>
-      <ClosingCta image="/media/gallery/hackathon-coding.webp" />
+      <div className="page-flow">
+        <Section>
+          <h2 className="sr-only">Photos</h2>
+          <ul className="-mb-4 columns-1 gap-4 sm:columns-2 lg:columns-3">
+            {GALLERY.map((photo, index) => (
+              <li
+                key={photo.src}
+                data-reveal
+                style={revealDelay(index % 3)}
+                className="group mb-4 break-inside-avoid overflow-hidden rounded-[22px]"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  quality={85}
+                  sizes="(min-width: 1280px) 384px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw"
+                  className="h-auto w-full transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+                />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </div>
+
+      <ClosingCta title="Be in the next photo." />
     </>
   );
 }

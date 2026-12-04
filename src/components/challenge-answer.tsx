@@ -26,10 +26,7 @@ function GapFigure({ value }: { value: string }) {
  */
 function StudentChallenges() {
   return (
-    <section
-      aria-labelledby="challenges-title"
-      className="relative py-20 sm:py-28"
-    >
+    <section aria-labelledby="challenges-title" className="relative">
       <Container>
         <h2
           id="challenges-title"
@@ -38,7 +35,7 @@ function StudentChallenges() {
         >
           {GAP_STATEMENT}
         </h2>
-        <ol className="mt-14 grid gap-x-12 gap-y-14 sm:mt-20 lg:grid-cols-3 lg:gap-y-0">
+        <ol className="mt-10 grid gap-x-12 gap-y-14 lg:grid-cols-3 lg:gap-y-0">
           {GAP_STATS.map((stat, index) => (
             <li key={stat.value} data-reveal style={revealDelay(index)} className="lg:row-span-4 lg:grid lg:grid-rows-subgrid">
               {/* Subgrid rows keep the figure, claim, comparison and source on shared lines across the three columns. */}
@@ -51,7 +48,7 @@ function StudentChallenges() {
             </li>
           ))}
         </ol>
-        <figure className="mt-20 sm:mt-32">
+        <figure className="mt-section">
           <blockquote
             className={`text-[clamp(2.1rem,5.4vw,5.25rem)] leading-[1.06] tracking-[-0.04em] ${displayClass}`}
           >
@@ -70,7 +67,7 @@ function StudentChallenges() {
  */
 function IhsaanAnswer() {
   return (
-    <section aria-labelledby="answer-title" className="relative overflow-clip pb-20 sm:pb-28">
+    <section aria-labelledby="answer-title" className="relative overflow-clip">
       <Container>
         <h2
           id="answer-title"
@@ -80,7 +77,7 @@ function IhsaanAnswer() {
           IHSAAN closes the gap
         </h2>
 
-        <ol className="tiles mt-12 grid gap-3 sm:mt-16 lg:grid-cols-3">
+        <ol className="tiles mt-10 grid gap-3 lg:grid-cols-3">
           {ANSWERS.map((answer, index) => (
             <li
               key={answer.title}

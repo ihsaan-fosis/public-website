@@ -26,7 +26,7 @@ export function ConferenceIntro({ title, about }: { title: string; about: readon
   return (
     <section
       aria-labelledby="about-title"
-      className="relative [container-type:inline-size] py-14 sm:py-28"
+      className="relative [container-type:inline-size]"
       style={{ "--edge": "max(1.25rem, calc((100cqw - 80rem) / 2 + 2.5rem))" } as CSSProperties}
     >
       <h2 id="about-title" className="sr-only">
@@ -100,14 +100,14 @@ export function ConferenceOutcome() {
             <span className="block">It starts with</span>
             <span className="block">a conversation.</span>
           </SectionTitle>
-          <p className="mt-6 max-w-xs text-sm leading-6 text-ink/65">
-            {story.outcome}. {story.attribution}, {story.programme}.
-          </p>
         </div>
         <figure>
           <blockquote className="text-2xl leading-[1.4] font-semibold tracking-[-0.02em] text-ink/60 sm:text-4xl sm:leading-[1.35] lg:text-[2.5rem]">
             &ldquo;{markUp(TESTIMONIALS.glasgowLaw.text)}&rdquo;
           </blockquote>
+          <figcaption className="mt-6 text-sm leading-6 text-ink/65">
+            {story.outcome}. {story.attribution}, {story.programme}.
+          </figcaption>
         </figure>
       </div>
     </Section>
@@ -130,7 +130,7 @@ const PRINTS: readonly Print[] = [
 /** A tangle of prints that tidies itself into a mosaic as it scrolls into view. */
 export function ConferenceWall() {
   return (
-    <section aria-labelledby="wall-title" className="relative overflow-x-clip py-14 sm:py-28">
+    <section aria-labelledby="wall-title" className="relative overflow-x-clip">
       <h2 id="wall-title" className="sr-only">
         Inside our career conferences
       </h2>

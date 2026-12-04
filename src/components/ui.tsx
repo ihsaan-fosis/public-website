@@ -32,7 +32,7 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cn("relative py-14 sm:py-28", className)}>
+    <section id={id} aria-labelledby={labelledBy} className={cn("relative", className)}>
       <Container>{children}</Container>
     </section>
   );
@@ -68,49 +68,49 @@ export const displayClass = "font-extrabold tracking-[-0.035em] text-ink";
 
 const TITLE_SIZE = "max-w-3xl text-[2rem] leading-[1.05] sm:text-5xl";
 
-/** `compact` is for titles in a narrow column beside other content. */
 export function SectionTitle({
   id,
   children,
-  compact = false,
   className,
 }: {
   id: string;
   children: ReactNode;
-  compact?: boolean;
   className?: string;
 }) {
   return (
     <div className={className}>
-      <h2 id={id} className={cn(compact ? "text-[1.75rem] leading-[1.1] sm:text-4xl" : TITLE_SIZE, displayClass)}>
+      <h2 id={id} className={cn(TITLE_SIZE, displayClass)}>
         {children}
       </h2>
     </div>
   );
 }
 
+/** A section header is its title and, when there is one, its call to action. No subtitles. */
 export function SectionHeading({
   id,
   title,
-  aside,
   action,
   reveal = true,
 }: {
   id: string;
   title: ReactNode;
-  aside?: ReactNode;
   action?: ReactNode;
   reveal?: boolean;
 }) {
   return (
-    <div data-reveal={reveal ? "" : undefined} className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <h2 id={id} className={cn(TITLE_SIZE, displayClass)}>
+    <div data-reveal={reveal ? "" : undefined} className="flex flex-wrap items-center justify-between gap-3 md:flex-nowrap md:items-end md:gap-6">
+      <h2 id={id} className={cn("max-md:flex-1", TITLE_SIZE, displayClass)}>
         {title}
       </h2>
-      {aside ? <p className="max-w-xs text-sm leading-6 text-ink/65">{aside}</p> : null}
-      {action}
+      {action ? <div className="flex flex-wrap gap-3 max-md:contents max-md:[&_a]:hidden">{action}</div> : null}
     </div>
   );
+}
+
+/** Below `md` a section's call to action sits under its content as a full-width button. `SectionHeading` hides its copy there. */
+export function SectionFooterAction({ children }: { children: ReactNode }) {
+  return <div className="mt-8 flex flex-col gap-3 md:hidden [&_a]:w-full">{children}</div>;
 }
 
 /** The tall photo beside an editorial list. `sticky` keeps it in view while a long list scrolls past on large screens. */
@@ -137,7 +137,7 @@ type ButtonTone = "accent" | "light-outline" | "ghost" | "solid" | "white";
 
 /** Flat rounded-rectangle buttons (rounded-xl, a step down from the 22px panels): no gradients, glass, glow or arrows (docs/IHSAAN-DESIGN.md). */
 const BUTTON_TONES: Record<ButtonTone, string> = {
-  accent: "bg-ihsaan-blue text-white ring-ihsaan-blue dark:bg-ihsaan-light-blue dark:text-black dark:ring-ihsaan-light-blue",
+  accent: "bg-ihsaan-blue text-white ring-ihsaan-blue dark:bg-white dark:text-night dark:ring-white",
   "light-outline": "text-cream ring-cream/50",
   ghost: "text-ink ring-ink/25",
   solid: "bg-ink text-page ring-ink",
@@ -221,7 +221,10 @@ export function PhotoHero({
   /** Optional section id. Defaults to `hero` so in-page anchors can target the page top. */
   id?: string;
 }) {
-  const words = title.split(" ");
+  // A full stop or a "\n" in the title ends the line.
+  const words = title.split("\n").flatMap((line) =>
+    line.split(" ").map((word, index, all) => ({ word, endsLine: word.endsWith(".") || index === all.length - 1 })),
+  );
   return (
     <section id={id} className="p-2 sm:p-3">
       <div
@@ -256,8 +259,8 @@ export function PhotoHero({
             tall && "home-hero-copy",
           )}
         >
-          <h1 aria-label={title} className="hero-title-editorial hero-title-photo lg:max-w-6xl lg:text-balance leading-[1.08] font-extrabold tracking-[-0.03em] text-cream">
-            {words.map((word, index) => {
+          <h1 aria-label={title.replace(/\n/g, " ")} className="hero-title-editorial hero-title-photo lg:max-w-6xl lg:text-balance leading-[1.08] font-extrabold tracking-[-0.03em] text-cream">
+            {words.map(({ word, endsLine }, index) => {
               const endsSentence = word.endsWith(".");
               return (
                 <Fragment key={`${word}-${index}`}>
@@ -273,7 +276,7 @@ export function PhotoHero({
                       )}
                     </span>
                   </span>
-                  {index === words.length - 1 ? null : endsSentence ? <br aria-hidden /> : " "}
+                  {index === words.length - 1 ? null : endsLine ? <br aria-hidden /> : " "}
                 </Fragment>
               );
             })}
