@@ -27,9 +27,18 @@ tools, Clerk runtime, or Convex browser runtime.
 The applications share brand guidance, not authentication or private data.
 This separation keeps public content changes independent of member workflows.
 
-Three recorded exceptions exist. Two are server-side, read-only calls to the
-member platform's Convex deployment configured by `CONVEX_URL`. The third is the
+Four recorded exceptions exist. Three are server-side, read-only calls to the
+member platform's Convex deployment configured by `CONVEX_URL`. The fourth is the
 volunteer application, described below.
+
+`/` reads events with the public query `events:listPublic`, and `/events/[key]`
+reads one event with `events:getPublic`. Both return public events and public
+fields only, with hidden locations masked. The sign-up button on an event page
+opens portal sign-in, which returns the visitor to the same event in the portal,
+where registration happens. If `CONVEX_URL` is unset or the call fails, the page
+says events could not be loaded. There is no checked-in fallback. `/` also shows the open
+volunteer roles, then up to three articles and three blogs, and omits either block
+when it has nothing to show.
 
 `/support` reads open volunteer roles with the public query
 `volunteerRoles:listOpen`. The query returns open roles and public fields only.
@@ -39,8 +48,10 @@ tracked in
 [ihsaan-fosis/member-platform#8](https://github.com/ihsaan-fosis/member-platform/issues/8).
 
 `/blog`, `/blog/[slug]`, `sitemap.xml` and `llms.txt` read published posts with
-the public queries `blogPosts:listPublished` and `blogPosts:getPublished`. The
-portal is the only source. When `CONVEX_URL` is unset, or the catalogue is empty
+the public queries `blogPosts:listPublished` and `blogPosts:getPublished`. They
+also list the portal's Resources articles under Articles, with the public
+queries `resources:listPublic` and `resources:getBySlug`. The portal is the only
+source. When `CONVEX_URL` is unset, or the catalogue is empty
 or failing, no post is served. The one-time migration that must happen before
 deploying is recorded in [blog publishing](BLOG-PUBLISHING.md).
 

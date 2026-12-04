@@ -23,12 +23,14 @@ Public routes have these entry points:
 | --- | --- |
 | `/` | `src/app/page.tsx` |
 | `/about` | `src/app/about/page.tsx` |
+| `/our-story` | `src/app/our-story/page.tsx` |
 | `/programmes` | `src/app/programmes/page.tsx` |
 | `/programmes/[slug]` | `src/app/programmes/[slug]/page.tsx` |
 | `/gallery` | `src/app/gallery/page.tsx` |
 | `/impact` | `src/app/impact/page.tsx` |
 | `/blog` | `src/app/blog/page.tsx` |
 | `/blog/[slug]` | `src/app/blog/[slug]/page.tsx` |
+| `/events/[key]` | `src/app/events/[key]/page.tsx` |
 | `/contact` | `src/app/contact/page.tsx` |
 | `/start` | `src/app/start/page.tsx` |
 | `/support` | `src/app/support/page.tsx` |
@@ -86,7 +88,7 @@ The main shared components have these responsibilities:
 | Path | Responsibility |
 | --- | --- |
 | `src/app/layout.tsx` | Poppins, metadata base, theme initialization, skip link, header, footer, `RevealObserver`, and Organization JSON-LD. |
-| `src/app/page.tsx` | The video hero, `ScrollWords`, impact story, programmes, involvement links, partners, gallery, FAQ, closing action, and `LegacyHashRedirect`. |
+| `src/app/page.tsx` | The video hero, events, volunteer roles, latest articles and blogs, FAQ, contact form, closing action, and `LegacyHashRedirect`. |
 | `src/components/ui.tsx` | `Container`, `Section`, `SectionTitle`, `SectionHeading`, `Eyebrow`, `ButtonLink`, `PhotoHero`, `PhotoFrame`, `displayClass`, and `revealDelay`. |
 | `src/components/ui/` | Radix-based dialog and select components. |
 | `src/components/sections.tsx` | Shared programme, impact, involvement, partner, gallery, FAQ, and photo sections. |
@@ -94,6 +96,8 @@ The main shared components have these responsibilities:
 | `src/components/challenge-answer.tsx` | About page path and bridge scene, with answer copy in `src/content/challenge-answer.ts`. |
 | `src/components/contact-form.tsx` | Client contact form and Turnstile widget. |
 | `src/components/event-list.tsx` | Event list. |
+| `src/components/events-section.tsx` | Home page events list and month calendar. |
+| `src/components/contact-section.tsx`, `src/components/blog-posts.tsx` | Contact form section, and the article and blog blocks shared by the home and blog pages. |
 | `src/components/volunteer-application-form.tsx` | Client volunteer application form: validation, challenge, file uploads, and submission. |
 | `src/components/volunteer-openings.tsx` | Volunteer role list and application dialog. |
 | `src/components/route-switcher.tsx`, `src/components/involvement-actions.tsx` | Member and professional next steps. |
@@ -116,6 +120,7 @@ These files define shared behavior and deployment settings:
 | Path | Responsibility |
 | --- | --- |
 | `src/lib/site.ts` | `SITE_ORIGIN` and `INDEXABLE`. Production canonicals use the apex domain. `VERCEL_ENV` controls indexing. |
+| `src/lib/portal-events.ts` | Server-only reading and date formatting of public portal events. |
 | `src/lib/blog-catalog.ts` | Server-only reading of published blog posts from Convex, with response validation. There is no checked-in fallback. |
 | `src/lib/metadata.ts` | `pageMetadata()` and `DEFAULT_TITLE` for page, Open Graph, and Twitter metadata. |
 | `src/lib/contact.ts`, `src/lib/turnstile.ts` | Contact schema, plain-text email construction, challenge verification, and hostname checks. |

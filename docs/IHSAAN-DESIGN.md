@@ -252,6 +252,11 @@ carries the section. The `Eyebrow` uses already in the footer and
 `EventList` are legacy. Remove them when you next change those surfaces.
 The member portal's purple, white, and sky motif panels do not belong here.
 
+Sections have no subtitles. A section header is the title and, when the section
+has one, its call to action. Do not add a lead, aside, or description to a
+header. Photo heroes and photo bands keep their intro line. Every photo hero
+has both a title and an intro line.
+
 Text lists sit directly on the page background under thin rules.
 An item without its own photograph can share a section with one `PhotoFrame`.
 
@@ -294,7 +299,7 @@ Opacity classes derive muted tones from `ink` on the page or `cream` on photos:
 | `text-ink` | Titles, labels, and links. |
 | `text-ink/75` | Articles and legal copy. |
 | `text-ink/70` | Leads and card copy. |
-| `text-ink/65` | Asides, metadata, and fine print. The lowest readable-text step. |
+| `text-ink/65` | Metadata and fine print. The lowest readable-text step. |
 | `text-ink/45` and lower | Decoration, including list numerals. |
 | `border-ink/10` | Row dividers. |
 | `bg-ink/15` | Thin dividers. |
@@ -313,15 +318,16 @@ Labels are small, bold, uppercase, and widely spaced. Body copy is Regular.
 
 | Role | Classes or size | Component or use |
 | --- | --- | --- |
-| Frame title | `.hero-title-editorial`, `font-extrabold`, `leading-[1.08]`, `tracking-[-0.03em]`, `text-cream`, `clamp(2.25rem, 4.4vw, 4rem)` | `PhotoHero`, `ClosingCta`. |
+| Frame title | `.hero-title-editorial`, `font-extrabold`, `leading-[1.08]`, `tracking-[-0.03em]`, `text-cream`, `clamp(2.25rem, 4.4vw, 4rem)` | `PhotoHero`. |
 | Statement | `text-[2rem] sm:text-6xl lg:text-[4.5rem]` with `displayClass` | Home and About vision. |
+| Closing title | `text-[2.4rem] leading-[1.05] sm:text-6xl lg:text-[4.5rem]` with `displayClass` | `ClosingCta`. |
 | Text-hero title | `text-[2.4rem] leading-[1.05] sm:text-6xl` with `displayClass` | A page without a photo hero. |
 | Section title | `text-[2rem] leading-[1.05] sm:text-5xl` with `displayClass` | `SectionHeading`, `SectionTitle`. |
-| Compact section title | `text-[1.75rem] leading-[1.1] sm:text-4xl` with `displayClass` | `SectionTitle compact`, article subheadings. |
+| Subheading | `text-[1.75rem] leading-[1.1] sm:text-4xl` with `displayClass` | Titles under a section title: past events, calendar month, volunteer role rows, blog rows, a lone featured event or article, and article subheadings. |
 | Photo-card title | `text-3xl sm:text-4xl font-extrabold tracking-[-0.035em] text-cream` | Photo cards. |
 | Editorial-list title | `text-2xl sm:text-3xl leading-tight font-medium tracking-[-0.03em] text-ink`, up to `sm:text-[2.6rem]` for short names | Text list rows. |
 | Reading copy | `text-[15px] leading-7` | Paragraphs and card bodies. |
-| Short copy | `text-sm leading-6` | Hero intros, asides, and photo-card copy. |
+| Short copy | `text-sm leading-6` | Hero intros and photo-card copy. |
 | Fine print | `text-[13px] leading-6 text-ink/65` | Notes and disclaimers. |
 | Label above a heading (legacy) | `text-[11px] font-bold tracking-[0.18em] uppercase` | `Eyebrow`. Do not use in new work (section 9.1). |
 | Button label | `text-[12px] font-bold tracking-[0.14em] uppercase` | `ButtonLink`. |
@@ -337,6 +343,7 @@ Its intro also differs from the short-copy row: 15px by default, `text-sm` at
 `sm`, and 17px with `lg:leading-7` at `lg`.
 Titles use sentence case. Short frame titles end with a full stop.
 `PhotoHero` colours each full stop lavender and breaks the line after it.
+A `\n` in its title also breaks the line.
 
 ### 9.4 Layout and spacing
 
@@ -347,17 +354,19 @@ Their copy uses `px-5 sm:px-10 lg:px-12` and sits at the bottom left.
 On `lg` screens, the intro and actions share a row below the title.
 The intro stays left, and the actions sit right.
 
-Blocks use these spacing values:
+The home page sets the spacing for every page. Wrap the sections between the
+hero and the closing action in `<div className="page-flow">`. `globals.css` then
+sets one gap between sections, `--section-gap`: 72px on phones and 104px from 40rem. Sections add
+no vertical padding of their own.
 
-| Block | Padding |
+| Block | Spacing |
 | --- | --- |
-| Default `Section` | `py-20 sm:py-28` |
-| Statement | `py-20 sm:py-40` |
-| Text hero | `pt-16 pb-10 sm:pt-24 sm:pb-14` |
-| Continuation of the previous section | `className="pt-0 sm:pt-0"` |
+| Section, statement, or media wall in `.page-flow` | The one section gap. |
+| Photo frame inside `.page-flow` | Add `.flow-frame` to its wrapper. |
+| Pinned sequence | The pinned stage carries the gap. |
+| Page without a photo hero | `py-section`. The event page keeps a shorter top for its back link. |
+| Heading to content | `mt-10`. |
 
-Heading-to-content gaps are `mt-12` for grids, `mt-10` for lists, and `mt-14`
-for media walls.
 The radius scale is:
 
 | Radius | Use |
@@ -376,7 +385,7 @@ They start at one column, become `sm:grid-cols-2` or `md:grid-cols-2`, and reach
 - `lg:grid-cols-[1.2fr_1fr]` when the right column contains unboxed statistics.
 - `lg:grid-cols-[0.8fr_1fr]` for a photograph beside an editorial list.
 
-Text and blocks are left aligned. Frame actions and section-heading asides can
+Text and blocks are left aligned, except the centred closing action. Frame actions and section-header actions can
 move right on wide screens.
 
 ### 9.5 Components and patterns
@@ -388,18 +397,20 @@ These components and source patterns define the public pages:
 | Photo hero | `PhotoHero` in `src/components/ui.tsx` | Opens most pages. `tall` is for home only. A short title, optional one- or two-sentence `intro`, and at most two action children. |
 | Text hero | `LegalPage` | Opens a page without its own photo. Left-aligned `h1`, a 15px lead at `text-ink/70`, and at most one action. Breadcrumbs, `Eyebrow`, and metadata are optional. |
 | Statement | `ScrollWords` in `src/components/motion.tsx` | One promise sentence inside an `h2`, at most once per page. `keyPhrases` keep their words at full strength with a `ihsaan-light-blue` underline (`.vision-key`) and settle the rest at 80%. |
-| Section heading | `SectionHeading` in `src/components/ui.tsx` | Full-width title with optional one-sentence `aside` and button `action`. |
-| Section title | `SectionTitle` in `src/components/ui.tsx` | Narrow-column title or title inside a `data-reveal` wrapper. `compact` applies beside other content. |
+| Section heading | `SectionHeading` in `src/components/ui.tsx` | Full-width title with an optional call to action in `action`. No subtitle. Section-level links such as All events sit here, not under the content. Below `md` the action moves under the section's content as a full-width button (`SectionFooterAction`), and the events view tabs take the row under the title. |
+| Section title | `SectionTitle` in `src/components/ui.tsx` | Narrow-column title or title inside a `data-reveal` wrapper. Only a call to action may sit under it as part of the header. |
 | Photo card | `InvolvementPanels`, `OfferSlide`, programme cards | An item with its own photo. Filled image, `from-night/95 via-night/60 to-night/10` shade, top-right numeral, cream title, and `white` button. |
-| Editorial list | `TeamChapter`, programme highlights, `/start`, the `/blog` lead story and post rows, `EventList` in `src/components/event-list.tsx` | Unboxed rows with `border-t` on the list, `border-b` on each row, `border-ink/10`, and staggered `data-reveal`. Optional `text-ink/45` numerals. |
+| Editorial list | `TeamChapter`, programme highlights, `/start`, blog rows, `EventList` in `src/components/event-list.tsx` | Unboxed rows with `border-t` on the list, `border-b` on each row, `border-ink/10`, and staggered `data-reveal`. Optional `text-ink/45` numerals. |
 | Photo frame | `PhotoFrame` in `src/components/ui.tsx` | A tall photo beside an editorial list in a `lg:grid-cols-[0.8fr_1fr]` split. `sticky` keeps the photo visible beside a long list. |
 | Statement with opening frame | `PurposeChapter` in `src/components/story.tsx` | A statement followed by a full-width `.story-slit` photo frame with cream copy. The vision's key phrases (`VISION_KEY_PHRASES`) keep full strength and draw a `.vision-key` underline after they come into focus. |
+| Volunteer carousel | `VolunteerOpenings large` | The home page roles. Below `md`, one outlined `rounded-[22px]` role at a time, changed by previous and next buttons with a position count. No swiping. From `md`, ruled rows. |
 | FAQ | `FaqSection` in `src/components/sections.tsx` | Expandable `details` rows under thin rules. |
 | Pinned sequence | `ProgrammesCarousel`, `MapChapter` | A section whose content changes while it stays in view during scroll. At most one per page. |
 | Ring chart | `RingChart` in `src/components/challenge-answer.tsx` | A share out of 100 as a ring from 12 o'clock. Used only where the figure is a share of a whole. The arc uses `ihsaan-light-blue` and the track uses `stroke-ink/10`. The centre shows the figure, and `aria-label` carries every value. Arcs sweep in once the item reveals and show complete without motion. |
 | Path and answer | `ChallengeAnswer` in `src/components/challenge-answer.tsx` | Three plain `text-8xl` figures in `ihsaan-light-blue` (`GapFigure`), each with its claim, comparison note, and source, then the Social Mobility Commission quote in display type. Then the answer as a closing gap: three programme photo tiles (conferences, internships, mentorship) in `rounded-[22px]` frames with the photo-card shade, a cream title and a proof figure each. On wide screens the photo windows start small and spread apart, then open out into one tight row as you scroll, so the gap between them closes. Only the window changes size, never the text, so type stays crisp. Stacked on phones. The row is already closed without motion. No framing band, line or action button. |
-| Media wall | `GalleryParallax`, `PartnersSection`, `HackathonPartners` | Photo or logo groups. Partner logos keep their colour in light mode. In dark mode, they rest at 65% opacity in grayscale and reach full opacity on hover. Logos with transparent backgrounds turn white on hover. |
-| Photo band | `PhotoBand`, `ClosingCta` in `src/components/sections.tsx` | A photo frame within the page or a closing action. |
+| Media wall | `GalleryParallax`, `PartnersSection`, `HackathonPartners` | Photo or logo groups. Partner logos keep their colour in light mode. In dark mode, they rest at 65% opacity in grayscale and reach full opacity on hover. Logos with transparent backgrounds turn white on hover. `PartnersSection` is the exception: in dark mode its logos stay in colour on the page background, and each dark-inked mark swaps to a file in `public/partners/dark/` (`darkSrc`) that lightens only the dark ink. |
+| Photo band | `PhotoBand` in `src/components/sections.tsx` | A photo frame within the page. Not for closing actions. |
+| Closing action | `ClosingCta` in `src/components/sections.tsx` | The last section of a page, on the page background with no divider above it: a big title in the closing-title size, written for that page's content, then the same two centred buttons on every page: Explore programmes (`ghost`) on the left and Get started (`accent`) on the right. On `/start`, Get started opens portal sign-up. No photo, subtitle or other copy. |
 
 Photo-backed content uses a photo hero when an image is available.
 Components keep their shared styling rather than receiving a page-specific design.
@@ -413,11 +424,11 @@ Non-link controls share `buttonClassName` from `src/components/ui.tsx`.
 
 | Tone | Use |
 | --- | --- |
-| `accent` | Default primary action on the page background. Blue in light mode, light blue with black text in dark mode. |
+| `accent` | Default primary action on the page background. Dark blue in light mode, white with navy text in dark mode. |
 | `light-outline` | Secondary action in a photo frame or band. |
 | `white` | Primary action in a photo hero, dark photo card, or photo band. |
 | `ghost` | Secondary action on the page background. |
-| `solid` | Standalone action in a text column, such as the FAQ contact link. |
+| `solid` | Standalone action in a text column. |
 
 Action groups contain at most two buttons, primary first, in a
 `flex flex-wrap gap-3` row. Every button, including the header and FAQ buttons, uses the default size. `size="compact"` exists but no page uses it.
@@ -450,23 +461,25 @@ The motion contract has these constraints:
 The layout's pre-paint script selects the stored or system theme.
 `ThemeToggle` in the footer changes it.
 Theme tokens update page colours. Frames and photo copy keep their fixed tones.
-Brand-coloured elements have dark variants, including the light-blue `accent`
+Brand-coloured elements have dark variants, including the white `accent`
 button. Public pages support both themes.
 
 ### 9.9 Page patterns
 
 Pages combine the components in section 9.5.
-A photo frame normally opens and closes a page, with text sections between them.
+A photo frame normally opens a page. Text sections follow, then the closing action.
 Reading pages and conversion pages have the exceptions below.
 
 | Page type | Examples | Pattern |
 | --- | --- | --- |
-| Landing | `/` | Tall photo hero with two actions, statement, `ProgrammesCarousel`, photo cards, media walls, FAQ, closing action. |
-| Index | `/programmes`, `/blog`, `/gallery` | Photo hero, section heading, photo cards or an editorial list beside a sticky photo, optional supporting section, closing action. |
+| Landing | `/` | Tall photo hero with two actions, `ProgrammesCarousel`, events (large posters on the page background, or a poster calendar), wide volunteer role rows, articles as large cover cards, blogs as wide ruled rows, FAQ, contact form, closing action. |
+| Writing | `/blog` | Photo hero, then articles as large cover cards and blogs as wide ruled rows, each under a section title, closing action. A kind with nothing published is left out. |
+| Index | `/about`, `/programmes`, `/gallery` | Photo hero, section heading, photo cards or an editorial list beside a sticky photo, optional supporting section, closing action. |
 | Detail | `/programmes/[slug]` | Photo hero, split introduction with optional unboxed statistics, highlights beside a photo, optional events, optional named examples as an unboxed list, optional quotes with an optional round portrait, related links, closing action. A programme page owns its quotes: `/impact` links to the page instead of repeating them. |
-| Story | `/about` | Photo hero, challenge figures and quote then answer steps, "We are IHSAAN", vision statement, mission over an opening photo frame, photo cards, values photo band, pinned map, team list beside a photo, closing frame. |
-| Conversion | `/start`, `/contact` | Photo hero, unboxed contact columns or next steps beside a photo, short closing line. No repeated home audience switcher, FAQ, partners, or closing photo band. |
+| Story | `/our-story` | Photo hero, challenge figures and quote then answer steps, "We are IHSAAN", vision statement, mission over an opening photo frame, photo cards, values photo band, partner logo wall, pinned map, team list beside a photo, gallery media wall, closing action. |
+| Conversion | `/start`, `/contact` | Photo hero, unboxed contact columns or next steps beside a photo, short closing line or closing action. No repeated home audience switcher, FAQ, partners, or closing photo band. |
 | Article | `/blog/[slug]` | Photo hero when a photo exists, otherwise text hero. A `max-w-3xl` column with 15px `text-ink/75` copy, breadcrumb, optional `Eyebrow`, metadata, lead, contents, author sections, and closing action. Rules use `border-ink/10`. |
+| Event | `/events/[key]` | Back link, whole square poster beside the title, date, place and price rows, a ruled registration block with one portal sign-up action, the description, and the presenter line. No photo hero or closing action. |
 | Utility | `/privacy`, `/terms` | `LegalPage`, text hero with date, and `max-w-3xl` ruled sections. No closing action. |
 | Error | 404 | `PhotoHero` with `lcp={false}` and two actions. No extra sections. |
 
@@ -481,11 +494,12 @@ Public pages meet these criteria:
 - Radii from section 9.4.
 - Button-styled links from `ButtonLink`, with tones from section 9.6.
 - Content reveals and new motion that meet section 9.7.
-- A `ClosingCta` or page-specific `PhotoBand` on pages that direct visitors onward,
-  except the conversion-page pattern's short closing line.
+- A `ClosingCta` with a page-specific title on pages that direct visitors onward.
+  A conversion page can use its short closing line instead.
 - No horizontal scroll at 390px or 1440px, in either theme or with reduced motion.
 - No member-portal motif panels, raised text cards, or boxed lists.
-- No eyebrows above headings (section 9.1).
+- No eyebrows above headings and no section subtitles (section 9.1).
+- The owner preferences in section 9.13.
 
 ### 9.11 Departures from the brand guide
 
@@ -502,3 +516,22 @@ These website choices require brand-owner sign-off before becoming core standard
 
 As recorded in October 2026, `LegalPage` is the only text hero. A shared
 text-hero component does not yet define it.
+
+### 9.13 Owner preferences
+
+The owner set these on 4 December 2026. Keep them unless the owner changes them.
+
+| Topic | Preference |
+| --- | --- |
+| Audience | The home page is a hub for Muslim students who want career advice and opportunities. Order it by what a student needs. |
+| Hero transition | The page must not jump from the hero straight into events. "Explore what we offer" comes between them. |
+| Programme section | Titled "Explore what we offer", with "All programmes" as its only action. No "View events" button. |
+| Naming | Section titles are clear and concise. Use "Events", not "What's on". The home contact form follows the FAQ and is titled "Still have questions?". |
+| Title sizes | One section title size on every section: 32px on phones, 48px from 40rem. The closing action title is the exception (section 9.3). Subheadings are 28px and 36px (section 9.3). |
+| Density | Pages must not feel empty. Tighten spacing first. Do not add decoration or filler text, or enlarge headings, to fill space. Keep list rows compact and a lone featured event modest (24rem poster on wide screens). |
+| Section spacing | The gap between sections is consistent: 72px on phones, 104px from 40rem (section 9.4). 40px to 80px felt cramped. |
+| Section headers | Title and call to action only. Section subtitles are banned (section 9.1). |
+| FAQ | The section header is the title only, with no call to action. Individual answers can keep their own links. |
+| Volunteer rows | "View description" sits on the left and "Apply" on the right. |
+| Sticky titles | On large screens, the FAQ title and the home "Still have questions?" title stay in view beside their content. |
+| Focus boxes | Focus outlines and focus rings are banned. Do not add them. Tabs show the selected view with the underline only. Older focus styles elsewhere remain until removed. |
