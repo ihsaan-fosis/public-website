@@ -5,7 +5,7 @@ describe("get involved member landing page", () => {
   it("leads with account creation and links the support professionals section", () => {
     render(<GetInvolvedPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    const title = screen.getByRole("heading", { level: 1, name: "Turn your degree into a career." });
+    const title = screen.getByRole("heading", { level: 1, name: "Turn your degree into a career" });
     const hero = title.closest("section");
     if (!hero) throw new Error("The member hero is missing");
     const heroLinks = within(hero).getAllByRole("link");

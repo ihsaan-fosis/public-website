@@ -40,7 +40,10 @@ function flattenBoldSpans(block: string): string {
       .replace(/\n+/g, " ")
       .replace(/\s+/g, " ")
       .trim();
-    return flat ? `**${flat}**` : "";
+    // Spaces inside the markers move outside them, so the neighbouring words stay apart.
+    const before = /^\s/.test(inner) ? " " : "";
+    const after = /\s$/.test(inner) ? " " : "";
+    return flat ? `${before}**${flat}**${after}` : " ";
   });
 
   // Drop leftover orphan ** markers (Notion often leaves unclosed openers).

@@ -34,7 +34,7 @@ export function ConferenceBanners({
   };
   useEffect(() => () => window.clearTimeout(intent.current), []);
   return (
-    <Section labelledBy="day-title" className="pt-0 sm:pt-0">
+    <Section labelledBy="day-title">
       <SectionTitle id="day-title">{title}</SectionTitle>
       <div data-reveal>
         <ul

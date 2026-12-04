@@ -28,16 +28,36 @@ export const PROGRAMME_NAV_LINKS: readonly NavLink[] = [
   { href: "/programmes/webinars-workshops", label: "Webinars & Workshops" },
 ];
 
+/** Pages in the About dropdown, each also a card on the `/about` overview. */
+export const ABOUT_PAGES: readonly (NavLink & { summary: string; photo: { src: string; alt: string } })[] = [
+  {
+    href: "/our-story",
+    label: "Our story",
+    summary: "Why IHSAAN exists, what we stand for and the people behind it.",
+    photo: { src: "/media/gallery/networking-hall.webp", alt: "Students networking in the hall at an IHSAAN career conference" },
+  },
+  {
+    href: "/impact",
+    label: "Impact",
+    summary: "Our reach, our results, how we measure success and where the work is headed.",
+    photo: { src: "/media/impact-hd.webp", alt: "Students networking at an IHSAAN event" },
+  },
+  {
+    href: "/gallery",
+    label: "Gallery",
+    summary: "Moments from our career conferences, hackathons, internships and mentoring programmes.",
+    photo: { src: "/media/gallery/hackathon-team.webp", alt: "A hackathon team smiling beside their project on a laptop" },
+  },
+];
+
 export const NAV_LINKS: readonly NavItem[] = [
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About", children: ABOUT_PAGES },
   {
     href: "/programmes",
     label: "Programmes",
     children: PROGRAMME_NAV_LINKS,
   },
-  { href: "/impact", label: "Impact" },
-  { href: "/blog", label: "Blog" },
-  { href: "/gallery", label: "Gallery" },
+  { href: "/resources", label: "Resources" },
   { href: "/support", label: "Support us" },
   { href: "/contact", label: "Contact" },
 ];
@@ -47,6 +67,21 @@ export const GET_INVOLVED: NavLink = { href: "/start", label: "Get started" };
 export const PROFESSIONALS_LINK: NavLink = { href: "/support#professionals", label: "Professionals" };
 
 export const MEMBER_PORTAL: NavLink = { href: "https://portal.ihsaan.network/sign-in", label: "Member portal" };
+
+export const MEMBER_PORTAL_EVENTS_URL = "https://portal.ihsaan.network/events";
+
+/** Portal sign-in that returns the visitor to this event, where they can register. */
+export const memberPortalEventSignInUrl = (key: string) =>
+  `https://portal.ihsaan.network/sign-in?${new URLSearchParams({ redirect_url: `/events/${encodeURIComponent(key)}` })}`;
+
+/** Portal sign-up and sign-in that both return the visitor to the article they were reading. */
+export const memberPortalArticleUrls = (path: string) => {
+  const query = new URLSearchParams({ redirect_url: path });
+  return {
+    signUp: `https://portal.ihsaan.network/sign-up?${query}`,
+    signIn: `https://portal.ihsaan.network/sign-in?${query}`,
+  };
+};
 
 /** Events live in the member portal. Kept out of `NAV_LINKS` so the primary row stays readable. */
 export const EVENTS_LINK: NavLink = { href: MEMBER_PORTAL.href, label: "Events" };
@@ -117,7 +152,7 @@ export const OFFERS: readonly Offer[] = [
   },
 ];
 
-export type CarouselPartner = { name: string; href: string; src: string; width: number; height: number; opaque?: boolean };
+export type CarouselPartner = { name: string; href: string; src: string; width: number; height: number; opaque?: boolean; darkSrc?: string };
 
 export type PartnerTier = { name: string; partners: readonly CarouselPartner[] };
 
@@ -125,24 +160,24 @@ export const PARTNER_TIERS: readonly PartnerTier[] = [
   {
     name: "Diamond partners",
     partners: [
-      { name: "Accenture", href: "https://www.accenture.com/", src: "/partners/accenture.png", width: 960, height: 253 },
-      { name: "PwC", href: "https://www.pwc.com/", src: "/partners/pwc.png", width: 500, height: 245 },
+      { name: "Accenture", href: "https://www.accenture.com/", src: "/partners/accenture.png", darkSrc: "/partners/dark/accenture.png", width: 960, height: 253 },
+      { name: "PwC", href: "https://www.pwc.com/", src: "/partners/pwc.png", darkSrc: "/partners/dark/pwc.png", width: 500, height: 245 },
       { name: "Cube Network", href: "https://bio.site/cubenetwork", src: "/partners/cube_network.png", width: 173, height: 168 },
       { name: "Wahed", href: "https://www.wahed.com/", src: "/partners/wahed.png", width: 770, height: 133 },
-      { name: "Deen Developers", href: "https://www.deendevelopers.com/", src: "/partners/deen_developers.png", width: 683, height: 340 },
-      { name: "My Fridays", href: "https://myfridays.com/", src: "/partners/my_fridays.png", width: 552, height: 64 },
-      { name: "Greentech", href: "https://gtaf.org/", src: "/partners/greentech.png", width: 842, height: 209 },
+      { name: "Deen Developers", href: "https://www.deendevelopers.com/", src: "/partners/deen_developers.png", darkSrc: "/partners/dark/deen_developers.png", width: 683, height: 340 },
+      { name: "My Fridays", href: "https://myfridays.com/", src: "/partners/my_fridays.png", darkSrc: "/partners/dark/my_fridays.png", width: 552, height: 64 },
+      { name: "Greentech", href: "https://gtaf.org/", src: "/partners/greentech.png", darkSrc: "/partners/dark/greentech.png", width: 842, height: 209 },
     ],
   },
   {
     name: "Gold partners",
     partners: [
-      { name: "SMBF", href: "https://smbf.global/", src: "/partners/smbf.png", width: 552, height: 154 },
-      { name: "MIPP", href: "https://www.muslimsinpp.org/", src: "/partners/mipp.png", width: 395, height: 168 },
-      { name: "MIRE", href: "https://muslimsinrealestate.co.uk/", src: "/partners/mire.png", width: 1524, height: 398 },
-      { name: "Muslims at Amazon", href: "https://www.aboutamazon.co.uk/", src: "/partners/muslims_at_amazon.png", width: 418, height: 361 },
-      { name: "MTF Finance", href: "https://www.mtf.co.nz/", src: "/partners/mtf_finance.png", width: 738, height: 312 },
-      { name: "National Rail", href: "https://www.nationalrail.co.uk/", src: "/partners/national_rail.png", width: 450, height: 85 },
+      { name: "SMBF", href: "https://smbf.global/", src: "/partners/smbf.png", darkSrc: "/partners/dark/smbf.png", width: 552, height: 154 },
+      { name: "MIPP", href: "https://www.muslimsinpp.org/", src: "/partners/mipp.png", darkSrc: "/partners/dark/mipp.png", width: 395, height: 168 },
+      { name: "MIRE", href: "https://muslimsinrealestate.co.uk/", src: "/partners/mire.png", darkSrc: "/partners/dark/mire.png", width: 1524, height: 398 },
+      { name: "Muslims at Amazon", href: "https://www.aboutamazon.co.uk/", src: "/partners/muslims_at_amazon.png", darkSrc: "/partners/dark/muslims_at_amazon.png", width: 418, height: 361 },
+      { name: "MTF Finance", href: "https://www.mtf.co.nz/", src: "/partners/mtf_finance.png", darkSrc: "/partners/dark/mtf_finance.png", width: 738, height: 312 },
+      { name: "National Rail", href: "https://www.nationalrail.co.uk/", src: "/partners/national_rail.png", darkSrc: "/partners/dark/national_rail.png", width: 450, height: 85 },
       { name: "Wharf Sisters", href: "https://www.instagram.com/wharfsistersnetwork/", src: "/partners/wharf_sisters_network.png", width: 459, height: 138 },
     ],
   },

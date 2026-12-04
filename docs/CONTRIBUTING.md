@@ -60,6 +60,10 @@ Run the suite against that server:
 BASE_URL=http://localhost:3000 bun run test:integration
 ```
 
+The volunteer carousel suite drives a real Chromium browser and needs at least
+two open volunteer roles. It uses Helium on macOS by default. Elsewhere, set
+`CHROMIUM_EXECUTABLE` to the path of a Chromium-based browser.
+
 The focused contact security suite needs no running server:
 
 ```bash

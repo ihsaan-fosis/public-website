@@ -9,7 +9,7 @@ export function InvolvementActions({
   photo: { src: string; alt: string };
 }) {
   return (
-    <div className="mt-12 grid gap-10 lg:grid-cols-[0.8fr_1fr] lg:gap-16">
+    <div className="mt-10 grid gap-10 lg:grid-cols-[0.8fr_1fr] lg:gap-16">
       <PhotoFrame src={photo.src} alt={photo.alt} sticky />
       <ul className="border-t border-ink/10">
         {actions.map((action, index) => (

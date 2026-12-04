@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { CountUp } from "@/components/motion";
-import { BAND_ACTIONS, BAND_INTRO, BAND_ROW, BAND_TITLE, GalleryParallax, PhotoBand } from "@/components/sections";
+import { ClosingCta, GalleryParallax } from "@/components/sections";
 import { ButtonLink, PhotoFrame, PhotoHero, Section, SectionHeading, SectionTitle, revealDelay } from "@/components/ui";
 import { TRACTION } from "@/content/impact";
 import { GET_INVOLVED, MEMBER_PORTAL_SIGNUP, PROFESSIONALS_LINK, PROGRAMMES, type Photo } from "@/content/site";
@@ -95,7 +95,7 @@ export default function GetStartedPage() {
     <div>
       <PhotoHero
         image="/media/gallery/hackathon-team.webp"
-        title="Turn your degree into a career."
+        title={"Turn your degree\ninto a career"}
         intro="Join IHSAAN's community of Muslim students and graduates."
       >
         <div className="flex flex-wrap gap-3">
@@ -108,84 +108,74 @@ export default function GetStartedPage() {
         </div>
       </PhotoHero>
 
-      <Section labelledBy="proof-title" className="py-12 sm:py-16">
-        <h2 id="proof-title" className="sr-only">
-          IHSAAN in numbers
-        </h2>
-        <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {PROOF.map((stat, index) => (
-            <div key={stat.label} data-reveal style={revealDelay(index)} className="stat-rule flex flex-col pt-5">
-              <dt className="order-2 mt-3 text-[13px] leading-6 text-ink/65">{stat.label}</dt>
-              <dd className="order-1 text-5xl font-extrabold tracking-[-0.045em] text-ink sm:text-7xl">
-                <CountUp value={stat.value} />
-              </dd>
+      <div className="page-flow">
+        <Section labelledBy="proof-title">
+          <h2 id="proof-title" className="sr-only">
+            IHSAAN in numbers
+          </h2>
+          <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {PROOF.map((stat, index) => (
+              <div key={stat.label} data-reveal style={revealDelay(index)} className="stat-rule flex flex-col pt-5">
+                <dt className="order-2 mt-3 text-[13px] leading-6 text-ink/65">{stat.label}</dt>
+                <dd className="order-1 text-5xl font-extrabold tracking-[-0.045em] text-ink sm:text-7xl">
+                  <CountUp value={stat.value} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section labelledBy="benefits-title">
+          <SectionHeading id="benefits-title" title="What you get" />
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PROGRAMMES.map((programme, index) => (
+              <PhotoTile key={programme.slug} photo={programme.photo} index={index}>
+                <h3 className="text-3xl font-extrabold tracking-[-0.035em] text-cream sm:text-4xl">{programme.title}</h3>
+              </PhotoTile>
+            ))}
+          </ul>
+        </Section>
+
+        <Section labelledBy="portal-title">
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1fr] lg:gap-16">
+            <PhotoFrame
+              src="/media/gallery/students-studying.webp"
+              alt="Two students working through something together on a laptop"
+              sticky
+            />
+            <div className="flex flex-col justify-center">
+              <SectionTitle id="portal-title">Inside the member portal</SectionTitle>
+              <ol className="mt-10 border-t border-ink/10">
+                {PORTAL_AREAS.map((area, index) => (
+                  <li
+                    key={area.title}
+                    data-reveal
+                    style={revealDelay(index % 3)}
+                    className="flex items-baseline gap-6 border-b border-ink/10 py-6"
+                  >
+                    <span aria-hidden className="w-6 shrink-0 text-xs text-ink/45">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="text-2xl leading-tight font-medium tracking-[-0.03em] text-ink sm:text-3xl">
+                        {area.title}
+                      </h3>
+                      <p className="mt-2 max-w-lg text-[15px] leading-7 text-ink/70">{area.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
-          ))}
-        </dl>
-      </Section>
-
-      <Section labelledBy="benefits-title" className="pt-0 sm:pt-0">
-        <SectionHeading id="benefits-title" title="What you get" />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {PROGRAMMES.map((programme, index) => (
-            <PhotoTile key={programme.slug} photo={programme.photo} index={index}>
-              <h3 className="text-3xl font-extrabold tracking-[-0.035em] text-cream sm:text-4xl">{programme.title}</h3>
-            </PhotoTile>
-          ))}
-        </ul>
-      </Section>
-
-      <Section labelledBy="portal-title" className="pt-0 sm:pt-0">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1fr] lg:gap-16">
-          <PhotoFrame
-            src="/media/gallery/students-studying.webp"
-            alt="Two students working through something together on a laptop"
-            sticky
-          />
-          <div className="flex flex-col justify-center">
-            <SectionTitle id="portal-title">Inside the member portal</SectionTitle>
-            <ol className="mt-10 border-t border-ink/10">
-              {PORTAL_AREAS.map((area, index) => (
-                <li
-                  key={area.title}
-                  data-reveal
-                  style={revealDelay(index % 3)}
-                  className="flex items-baseline gap-6 border-b border-ink/10 py-6"
-                >
-                  <span aria-hidden className="w-6 shrink-0 text-xs text-ink/45">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="text-2xl leading-tight font-medium tracking-[-0.03em] text-ink sm:text-3xl">
-                      {area.title}
-                    </h3>
-                    <p className="mt-2 max-w-lg text-[15px] leading-7 text-ink/70">{area.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
           </div>
-        </div>
-      </Section>
+        </Section>
 
-      <GalleryParallax showHeading={false} />
+        <GalleryParallax showHeading={false} />
+      </div>
 
-      <PhotoBand image="/media/gallery/conference-audience.webp" labelledBy="join-cta-title">
-        <h2 id="join-cta-title" className={BAND_TITLE}>
-          <span className="block">Ready to start?</span>
-        </h2>
-        <div className={BAND_ROW}>
-          <p className={BAND_INTRO}>Create your account and choose where to begin.</p>
-          <div className={BAND_ACTIONS}>
-            <ButtonLink href={MEMBER_PORTAL_SIGNUP.href} external tone="white">
-              {SIGN_UP_LABEL}
-            </ButtonLink>
-            <ButtonLink href={PROFESSIONALS_LINK.href} tone="light-outline">
-              Are you a professional?
-            </ButtonLink>
-          </div>
-        </div>
-      </PhotoBand>
+      <ClosingCta
+        title="Ready to start?"
+        getStarted={{ href: MEMBER_PORTAL_SIGNUP.href, external: true }}
+      />
     </div>
   );
 }

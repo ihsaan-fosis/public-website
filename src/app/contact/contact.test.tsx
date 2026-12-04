@@ -8,7 +8,7 @@ async function renderContactPage() {
 describe("contact page", () => {
   it("leads with the contact form card", async () => {
     await renderContactPage();
-    expect(screen.getByRole("heading", { level: 1, name: "We would love to hear from you." })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "We would love to hear from you" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Start a conversation" })).toBeTruthy();
     expect(screen.getByRole("form", { name: "Start a conversation" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Send message" })).toBeTruthy();

@@ -73,7 +73,7 @@ function StatementLine({ text, caret = false }: { text: string; caret?: boolean 
 /** The promise as three giant lines on the page, with a terminal caret at the end. */
 export function HackathonStatement() {
   return (
-    <section aria-labelledby="sprint-statement" className="relative pt-14 pb-16 sm:pt-28 sm:pb-36 lg:pt-29">
+    <section aria-labelledby="sprint-statement" className="relative">
       <Container>
         <h2
           id="sprint-statement"
@@ -112,7 +112,7 @@ function wallLabel(number: number) {
  */
 export function HackathonWall() {
   return (
-    <section aria-labelledby="wall-title" className="relative overflow-clip py-14 sm:py-28">
+    <section aria-labelledby="wall-title" className="relative overflow-clip">
       <h2 id="wall-title" className="sr-only">
         Inside our hackathons
       </h2>
@@ -157,7 +157,7 @@ export function HackathonWall() {
 /** Past events as a build log, opened by any recap in `children`. Each event's headline number is set large on the right. */
 export function HackathonEvents({ title, events, children }: { title: string; events: readonly ProgrammeEvent[]; children?: ReactNode }) {
   return (
-    <Section labelledBy="events-title" className="pt-0 sm:pt-0">
+    <Section labelledBy="events-title">
       <PyHeading id="events-title" title={title} />
       {children ? (
         <div id="haqqathon-recap-video" className="mt-10 scroll-mt-24">
@@ -200,7 +200,7 @@ export function HackathonEvents({ title, events, children }: { title: string; ev
 /** Partners as a slow marquee of logos with one pause control, the same treatment as the home page. */
 export function HackathonPartners({ title, partners }: { title: string; partners: readonly CarouselPartner[] }) {
   return (
-    <section aria-labelledby="partners-title" className="relative pb-14 sm:pb-28">
+    <section aria-labelledby="partners-title" className="relative">
       <MarqueeGroup
         title={
           <div data-reveal>

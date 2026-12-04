@@ -386,7 +386,7 @@ export function MarqueeGroup({
 
   return (
     <div data-paused={paused || undefined} className={cn("group/marquee", className)} onFocus={revealFocusedLogo}>
-      <div className="mx-auto mb-12 flex w-full max-w-7xl flex-col items-center justify-center gap-5 px-5 sm:flex-row sm:gap-6 sm:px-10">
+      <div className="mx-auto mb-10 flex w-full max-w-7xl flex-col items-center justify-center gap-5 px-5 sm:flex-row sm:gap-6 sm:px-10">
         {title}
         {control}
       </div>

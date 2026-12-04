@@ -6,7 +6,7 @@ describe("impact page", () => {
   it("opens with one page title and routes visitors to partner or explore", () => {
     render(<ImpactPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1, name: "Our impact." })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Our impact" })).toBeTruthy();
     expect(screen.getAllByRole("link", { name: "Partner with us" }).map((link) => link.getAttribute("href"))).toEqual([
       "/contact",
       "/contact",

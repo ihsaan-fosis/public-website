@@ -56,7 +56,7 @@ function sectionForHeading(root: HTMLElement, name: string) {
   return section;
 }
 
-const heroTitle = "Turn your degree into a career.";
+const heroTitle = "Turn your degree into a career";
 const retiredRoutes = ["/volunteer", "/donate", "/professionals"];
 
 describe("member landing page over HTTP", () => {
@@ -145,7 +145,7 @@ describe("support page over HTTP", () => {
   it("serves one support heading, its own title and the production canonical", async () => {
     const root = await page("/support");
     expect(within(root).getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(within(root).getByRole("heading", { level: 1, name: "Support IHSAAN." })).toHaveAccessibleName("Support IHSAAN.");
+    expect(within(root).getByRole("heading", { level: 1, name: "Support IHSAAN" })).toHaveAccessibleName("Support IHSAAN");
     expect(root.querySelector("title")?.textContent).toBe("Support us | IHSAAN");
     expect(root.querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://ihsaan.network/support");
   });
@@ -218,7 +218,7 @@ describe("support page over HTTP", () => {
   it("does not offer portal signup, an audience filter or held destinations", async () => {
     const root = await page("/support");
     const main = within(root).getByRole("main");
-    expect(within(main).getByRole("heading", { level: 1, name: "Support IHSAAN." })).toHaveAccessibleName("Support IHSAAN.");
+    expect(within(main).getByRole("heading", { level: 1, name: "Support IHSAAN" })).toHaveAccessibleName("Support IHSAAN");
     expect(within(root).queryByRole("combobox", { hidden: true })).toBeNull();
     expect(visibleText(root)).not.toMatch(/membership|filter by audience|show steps for/i);
     for (const link of main.querySelectorAll("a[href]")) {

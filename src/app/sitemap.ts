@@ -21,11 +21,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/programmes"),
     ...PROGRAMME_PAGES.map(({ slug }) => page(`/programmes/${slug}`)),
     page("/about"),
+    page("/our-story"),
     page("/contact"),
     page("/impact"),
-    page("/blog"),
-    ...posts.map(({ slug, publishedAt }) => ({
-      ...page(`/blog/${slug}`),
+    page("/resources"),
+    // A locked article's address shows only the list, so it is not offered for indexing.
+    ...posts.filter(({ locked }) => !locked).map(({ slug, publishedAt }) => ({
+      ...page(`/resources/${slug}`),
       ...(publishedAt ? { lastModified: new Date(publishedAt) } : {}),
     })),
     page("/gallery"),
