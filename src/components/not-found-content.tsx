@@ -8,7 +8,7 @@ export function NotFoundContent() {
         image="/media/hackathon-manchester-wide.webp"
         // Next ships the not-found boundary with every page, so its hero must not compete with the real page's LCP.
         lcp={false}
-        title="This page could not be found"
+        title={"This page\ncould not be found"}
         intro="The link may be out of date, or the page may have moved."
       >
         <div className="flex flex-wrap gap-3">

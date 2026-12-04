@@ -34,8 +34,8 @@ The homepage is also available as Markdown: request / with \`Accept: text/markdo
 - [/our-story](/our-story) Our story
 - [/programmes](/programmes) Programmes: career conferences, summer internships, insight events, webinars and workshops, hackathons, mentorship
 - [/impact](/impact) Impact: reach, results, how success is measured and the 2045 vision
-- [/blog](/blog) Resources: community articles and blogs
-${posts.map(({ slug, title }) => `- [/blog/${slug}](/blog/${slug}) ${title}`).join("\n")}
+- [/resources](/resources) Resources: community articles and blogs
+${posts.map(({ slug, title, locked }) => `- [/resources/${slug}](/resources/${slug}) ${title}${locked ? " (members only)" : ""}`).join("\n")}
 - [/gallery](/gallery) Gallery
 - [/contact](/contact) Contact
 - [/start](/start) Get started

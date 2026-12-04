@@ -65,6 +65,8 @@ const summarySchema = z.object({
   imageUrl: httpsUrl.nullish(),
   imageAlt: z.string().nullish(),
   publishedAt: publishedAtSchema,
+  // Members only. A portal that does not send it locks nothing.
+  locked: z.boolean().default(false),
 });
 
 const articleSchema = summarySchema.extend({ bodyMd: z.string() });
@@ -78,6 +80,7 @@ const resourceSchema = z.object({
   categoryTitle: z.string(),
   // A bad cover address costs that article its picture, not the whole list.
   thumbnailUrl: httpsUrl.optional().catch(undefined),
+  locked: z.boolean().default(false),
 });
 
 const resourceArticleSchema = resourceSchema.extend({ bodyMd: z.string() });
@@ -98,8 +101,13 @@ export type BlogPostSummary = {
   /** True when the cover is on another host, which is never sent through the image optimiser. */
   coverIsRemote: boolean;
   publishedAt?: number;
+  /** Members only: the site names it but does not show it. */
+  locked: boolean;
+  /** Where a member reads it in the portal. */
+  portalPath: string;
 };
 
+/** `bodyMd` is empty for a locked article. */
 export type BlogPostArticle = BlogPostSummary & { bodyMd: string };
 
 function configuredUrl(): string | undefined {
@@ -152,6 +160,8 @@ function summaryOf(post: z.infer<typeof summarySchema>): BlogPostSummary {
     tags: post.tags,
     ...coverOf(post.imageUrl, post.imageAlt),
     ...(post.publishedAt ? { publishedAt: post.publishedAt } : {}),
+    locked: post.locked,
+    portalPath: `/blog/${post.slug}`,
   };
 }
 
@@ -164,6 +174,8 @@ function resourceSummaryOf(resource: z.infer<typeof resourceSchema>): BlogPostSu
     summary: resource.summary.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
     tags: resource.categoryTitle ? [resource.categoryTitle] : [],
     ...coverOf(resource.thumbnailUrl, ""),
+    locked: resource.locked,
+    portalPath: `/resources/${resource.slug}`,
   };
 }
 
@@ -192,7 +204,7 @@ async function getResourceArticle(url: string, slug: string): Promise<BlogPostAr
   if (response === null || response === undefined) return null;
   const resource = parse(resourceArticleSchema, response, "Portal article");
   const bodyMd = normalizeMarkdown(resource.bodyMd);
-  return bodyMd ? { ...resourceSummaryOf(resource), bodyMd } : null;
+  return bodyMd || resource.locked ? { ...resourceSummaryOf(resource), bodyMd } : null;
 }
 
 /**

@@ -57,7 +57,7 @@ export const NAV_LINKS: readonly NavItem[] = [
     label: "Programmes",
     children: PROGRAMME_NAV_LINKS,
   },
-  { href: "/blog", label: "Resources" },
+  { href: "/resources", label: "Resources" },
   { href: "/support", label: "Support us" },
   { href: "/contact", label: "Contact" },
 ];
@@ -73,6 +73,15 @@ export const MEMBER_PORTAL_EVENTS_URL = "https://portal.ihsaan.network/events";
 /** Portal sign-in that returns the visitor to this event, where they can register. */
 export const memberPortalEventSignInUrl = (key: string) =>
   `https://portal.ihsaan.network/sign-in?${new URLSearchParams({ redirect_url: `/events/${encodeURIComponent(key)}` })}`;
+
+/** Portal sign-up and sign-in that both return the visitor to the article they were reading. */
+export const memberPortalArticleUrls = (path: string) => {
+  const query = new URLSearchParams({ redirect_url: path });
+  return {
+    signUp: `https://portal.ihsaan.network/sign-up?${query}`,
+    signIn: `https://portal.ihsaan.network/sign-in?${query}`,
+  };
+};
 
 /** Events live in the member portal. Kept out of `NAV_LINKS` so the primary row stays readable. */
 export const EVENTS_LINK: NavLink = { href: MEMBER_PORTAL.href, label: "Events" };

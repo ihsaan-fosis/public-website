@@ -1,12 +1,24 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { CoverImage } from "@/components/blog-cover";
+import { MembersOnlyGate } from "@/components/members-only";
 import { ButtonLink, Container, revealDelay, SectionFooterAction, SectionHeading } from "@/components/ui";
 import type { BlogPostSummary } from "@/lib/blog-catalog";
 import { cn } from "@/lib/utils";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-const href = (post: BlogPostSummary) => `/blog/${post.slug}`;
+const href = (post: BlogPostSummary) => `/resources/${post.slug}`;
+
+/** A locked piece's links open the members-only dialog. */
+function Gate({ post, children }: { post: BlogPostSummary; children: ReactNode }) {
+  if (!post.locked) return children;
+  return (
+    <MembersOnlyGate title={post.title} portalPath={post.portalPath} cover={post.cover} coverIsRemote={post.coverIsRemote}>
+      {children}
+    </MembersOnlyGate>
+  );
+}
 
 /** Author, and date when known. Nothing for a piece with neither. */
 export function Byline({ post }: { post: BlogPostSummary }) {
@@ -30,25 +42,29 @@ export function Byline({ post }: { post: BlogPostSummary }) {
 
 function Cover({ post, sizes, className }: { post: BlogPostSummary; sizes: string; className: string }) {
   return (
-    <Link href={href(post)} tabIndex={-1} aria-hidden className={cn("group relative block overflow-hidden bg-night-2", className)}>
-      {post.cover ? (
-        <CoverImage
-          cover={post.cover}
-          remote={post.coverIsRemote}
-          alt=""
-          sizes={sizes}
-          className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105 motion-reduce:transition-none"
-        />
-      ) : null}
-    </Link>
+    <Gate post={post}>
+      <Link href={href(post)} tabIndex={-1} aria-hidden className={cn("group relative block overflow-hidden bg-night-2", className)}>
+        {post.cover ? (
+          <CoverImage
+            cover={post.cover}
+            remote={post.coverIsRemote}
+            alt=""
+            sizes={sizes}
+            className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105 motion-reduce:transition-none"
+          />
+        ) : null}
+      </Link>
+    </Gate>
   );
 }
 
 function TitleLink({ post }: { post: BlogPostSummary }) {
   return (
-    <Link href={href(post)} className="hover:underline hover:underline-offset-4">
-      {post.title}
-    </Link>
+    <Gate post={post}>
+      <Link href={href(post)} className="hover:underline hover:underline-offset-4">
+        {post.title}
+      </Link>
+    </Gate>
   );
 }
 
@@ -66,20 +82,21 @@ function ArticleSpotlight({ post }: { post: BlogPostSummary }) {
         </div>
         <p className="mt-4 text-[15px] leading-7 text-ink/75">{post.summary}</p>
         <div className="mt-8">
-          <ButtonLink href={href(post)}>
-            Read article<span className="sr-only">: {post.title}</span>
-          </ButtonLink>
+          <Gate post={post}>
+            <ButtonLink href={href(post)}>
+              Read article<span className="sr-only">: {post.title}</span>
+            </ButtonLink>
+          </Gate>
         </div>
       </div>
     </article>
   );
 }
 
-/** Articles lead with their covers: one spotlight, or a grid of large cards. */
-export function ArticleGrid({ posts }: { posts: readonly BlogPostSummary[] }) {
-  if (posts.length === 1) return <ArticleSpotlight post={posts[0]} />;
+/** Large covers with the title, byline and summary beneath. Articles and blogs share it. */
+function CardGrid({ label, posts }: { label: string; posts: readonly BlogPostSummary[] }) {
   return (
-    <ul aria-label="Articles" className="grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+    <ul aria-label={label} className="grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post, index) => (
         <li key={post.slug} data-reveal style={revealDelay(index % 3)} className="min-w-0">
           <article>
@@ -98,45 +115,31 @@ export function ArticleGrid({ posts }: { posts: readonly BlogPostSummary[] }) {
   );
 }
 
-/** Blogs lead with the writing and its author: wide rows with a smaller cover. `ruled` separates them with lines. */
-export function BlogList({ posts, ruled = true }: { posts: readonly BlogPostSummary[]; ruled?: boolean }) {
-  return (
-    <ul aria-label="Blogs" className={ruled ? "border-t border-ink/10" : "grid gap-12 sm:gap-16"}>
-      {posts.map((post, index) => (
-        <li key={post.slug} data-reveal style={revealDelay(index % 3)} className={cn(ruled && "border-b border-ink/10 py-8 sm:py-12")}>
-          <article className={cn("grid gap-6 md:items-center md:gap-12", post.cover && "md:grid-cols-[minmax(0,1fr)_20rem]")}>
-            <div className="min-w-0">
-              <h3 className="text-[1.75rem] leading-[1.1] font-extrabold tracking-[-0.035em] text-balance text-ink sm:text-4xl">
-                <TitleLink post={post} />
-              </h3>
-              <div className="mt-5 empty:hidden">
-                <Byline post={post} />
-              </div>
-              <p className="mt-3 max-w-2xl text-base leading-7 text-ink/75">{post.summary}</p>
-            </div>
-            {post.cover ? <Cover post={post} sizes="(min-width: 768px) 320px, 100vw" className="aspect-[4/3] rounded-[22px] max-md:order-first" /> : null}
-          </article>
-        </li>
-      ))}
-    </ul>
-  );
+/** A lone article is set wide as a spotlight. Any more become cards. */
+export function ArticleGrid({ posts }: { posts: readonly BlogPostSummary[] }) {
+  if (posts.length === 1) return <ArticleSpotlight post={posts[0]} />;
+  return <CardGrid label="Articles" posts={posts} />;
+}
+
+export function BlogGrid({ posts }: { posts: readonly BlogPostSummary[] }) {
+  return <CardGrid label="Blogs" posts={posts} />;
 }
 
 const GROUPS = [
   { kind: "article", id: "articles", title: "Articles", more: "All articles", List: ArticleGrid },
-  { kind: "blog", id: "blogs", title: "Blogs", more: "All blogs", List: BlogList },
+  { kind: "blog", id: "blogs", title: "Blogs", more: "All blogs", List: BlogGrid },
 ] as const;
 
 /**
- * Articles, then blogs, each under its own title and layout. A kind with nothing published is left out.
- * With `limit`, each block shows that many and links to the rest on `/blog`.
+ * Articles, then blogs, each under its own title. A kind with nothing published is left out.
+ * With `limit`, each block shows that many and links to the rest on `/resources`.
  */
 export function PostSections({ posts, limit, className }: { posts: readonly BlogPostSummary[]; limit?: number; className?: string }) {
   return GROUPS.map(({ kind, id, title, more, List }) => {
     const matching = posts.filter((post) => post.kind === kind);
     if (!matching.length) return null;
     const moreLink = limit ? (
-      <ButtonLink href={`/blog#${id}`} tone="accent">
+      <ButtonLink href={`/resources#${id}`} tone="accent">
         {more}
       </ButtonLink>
     ) : null;
@@ -150,8 +153,7 @@ export function PostSections({ posts, limit, className }: { posts: readonly Blog
             action={moreLink}
           />
           <div className="mt-10">
-            {/* The home page, the only place with a limit, shows blogs without lines. */}
-            <List posts={matching.slice(0, limit)} ruled={!limit} />
+            <List posts={matching.slice(0, limit)} />
           </div>
           {moreLink ? <SectionFooterAction>{moreLink}</SectionFooterAction> : null}
         </Container>

@@ -3,11 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleHero } from "@/components/article-hero";
 import { MarkdownBody, markdownHeadings } from "@/components/markdown-body";
+import { MembersOnlyArrival } from "@/components/members-only";
+import { ResourcesIndex } from "@/components/resources-index";
 import { ClosingCta } from "@/components/sections";
 import { PhotoHero, Section } from "@/components/ui";
-import { getPublishedBlogArticle, getPublishedBlogSlugs } from "@/lib/blog-catalog";
+import { getPublishedBlogArticle, getPublishedBlogSlugs, getPublishedBlogSummaries } from "@/lib/blog-catalog";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 import { ORGANIZATION_ID, SITE_ORIGIN } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 type Params = { slug: string };
 
@@ -29,16 +32,18 @@ export async function generateStaticParams(): Promise<Params[]> {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const post = await getPublishedBlogArticle((await params).slug);
   if (!post) return {};
-  return pageMetadata({
+  const metadata = pageMetadata({
     title: post.title,
     description: post.summary,
-    path: `/blog/${post.slug}`,
+    path: `/resources/${post.slug}`,
     image: post.cover ? { src: post.cover.src, alt: post.cover.alt || post.title } : undefined,
     type: "article",
     publishedTime: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
     authors: post.authorName ? [post.authorName] : undefined,
     tags: post.tags,
   });
+  // A locked address keeps its share card but shows the list, which is not worth indexing twice.
+  return post.locked ? { ...metadata, robots: { index: false } } : metadata;
 }
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -46,11 +51,20 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "lo
 export default async function BlogPostPage({ params }: { params: Promise<Params> }) {
   const post = await getPublishedBlogArticle((await params).slug);
   if (!post) notFound();
+  if (post.locked) {
+    return (
+      <>
+        <ResourcesIndex posts={await getPublishedBlogSummaries()} />
+        <MembersOnlyArrival title={post.title} portalPath={post.portalPath} cover={post.cover} coverIsRemote={post.coverIsRemote} />
+      </>
+    );
+  }
 
-  const path = `/blog/${post.slug}`;
+  const path = `/resources/${post.slug}`;
   const contents = markdownHeadings(post.bodyMd);
   const isArticle = post.kind === "article";
   const kindName = isArticle ? "Article" : "Blog post";
+  const hasByline = Boolean(post.authorName || post.publishedAt);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": isArticle ? "Article" : "BlogPosting",
@@ -78,7 +92,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
     keywords: post.tags.join(", "),
   };
   const breadcrumb = breadcrumbJsonLd(SITE_ORIGIN, [
-    { name: "Resources", path: "/blog" },
+    { name: "Resources", path: "/resources" },
     { name: post.title, path },
   ]);
 
@@ -97,17 +111,8 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
           </h2>
           <article className="mx-auto max-w-3xl lg:max-w-5xl">
             <div className="lg:grid lg:grid-cols-[14rem_minmax(0,48rem)] lg:items-start lg:gap-x-12 xl:grid-cols-[15rem_minmax(0,48rem)] xl:gap-x-16">
-              <div className="lg:col-start-2">
-                <p className="text-sm font-medium text-ink/65">
-                  <Link href="/blog" className="hover:text-ink hover:underline">
-                    Resources
-                  </Link>
-                  <span aria-hidden className="mx-2 text-ink/30">
-                    /
-                  </span>
-                  <span>{kindName}</span>
-                </p>
-                <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink/65">
+              {hasByline ? (
+                <dl className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink/65 lg:col-start-2">
                   {post.authorName ? (
                     <div>
                       <dt className="sr-only">Author</dt>
@@ -124,19 +129,16 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                       </dd>
                     </div>
                   ) : null}
-                  {post.tags.length > 0 ? (
-                    <div>
-                      <dt className="sr-only">Tags</dt>
-                      <dd>{post.tags.join(" · ")}</dd>
-                    </div>
-                  ) : null}
                 </dl>
-              </div>
+              ) : null}
 
               {contents.length > 0 ? (
                 <nav
                   aria-label={`${kindName} sections`}
-                  className="mt-12 border-t border-ink/10 pt-8 lg:col-start-1 lg:row-span-2 lg:mt-0 lg:border-t-0 lg:pt-0 lg:sticky lg:top-24 lg:self-start"
+                  className={cn(
+                    "lg:col-start-1 lg:row-span-2 lg:mt-0 lg:border-t-0 lg:pt-0 lg:sticky lg:top-24 lg:self-start",
+                    hasByline && "mt-12 border-t border-ink/10 pt-8",
+                  )}
                 >
                   <p className="text-sm font-medium text-ink">In this {kindName.toLowerCase()}</p>
                   <ol className="mt-4 space-y-2.5 text-sm text-ink/80">
@@ -153,7 +155,13 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               ) : null}
 
               <div className="lg:col-start-2">
-                <div className="mt-4 border-t border-ink/10 pt-10 lg:mt-12">
+                {/* The rule parts the body from whatever sits above it, which on large screens is only the byline. */}
+                <div
+                  className={cn(
+                    (hasByline || contents.length > 0) && "mt-4 border-t border-ink/10 pt-10",
+                    hasByline ? "lg:mt-12" : "lg:mt-0 lg:border-t-0 lg:pt-0",
+                  )}
+                >
                   <MarkdownBody source={post.bodyMd} />
                 </div>
 
@@ -167,7 +175,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                 ) : null}
 
                 <p className="mt-10 text-[13px] leading-6 text-ink/65">
-                  <Link href="/blog" className="font-medium text-ink underline underline-offset-4">
+                  <Link href="/resources" className="font-medium text-ink underline underline-offset-4">
                     Back to all writing
                   </Link>
                 </p>
