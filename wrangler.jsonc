@@ -7,7 +7,8 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // Only the custom domains below serve the site, so no workers.dev copy can be crawled.
   "workers_dev": false,
-  "preview_urls": false,
+  // Preview URLs only. Production stays on custom domains; no workers.dev prod route.
+  "preview_urls": true,
   // Both custom domains are attached to this Worker. Cloudflare manages their DNS rows.
   // Apply route changes with `cf workers triggers deploy --profile techihsaan`.
   "routes": [
@@ -34,6 +35,17 @@
   // The blog and /support read published data from it. See docs/BLOG-PUBLISHING.md.
   "vars": {
     "CONVEX_URL": "https://glad-oyster-29.convex.cloud"
+  },
+  // Preview deployments use this block. Keep production routes and the
+  // WORKER_SELF_REFERENCE service binding out so a Preview cannot write
+  // through the production Worker cache callback.
+  "previews": {
+    "vars": {
+      "CONVEX_URL": "https://glad-oyster-29.convex.cloud"
+    },
+    "images": {
+      "binding": "IMAGES"
+    }
   },
   "observability": {
     "enabled": true
