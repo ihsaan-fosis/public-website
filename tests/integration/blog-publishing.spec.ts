@@ -113,17 +113,24 @@ describe("locked articles through the real public article page", () => {
       expect(calls).toContain(entry.source === "resource" ? "resources:getBySlug" : "blogPosts:getPublished");
     });
 
-    it.each([false, undefined])("renders the full article when locked=%s", async (choice) => {
+    it.each([false, undefined])("honors locked=%s the same way as the portal", async (choice) => {
       locked = choice;
+      // Resources default to locked when the portal omits the field; blog posts stay open.
+      const open = entry.source !== "resource" || choice === false;
       const { default: PostPage } = await import("../../src/app/resources/[slug]/page");
       const html = renderToStaticMarkup(await PostPage({ params: Promise.resolve({ slug: entry.slug }) }));
       const document = new DOMParser().parseFromString(html, "text/html");
       document.querySelectorAll('[aria-hidden]:not([aria-hidden="false"]),script,style').forEach((node) => node.remove());
-      expect(document.body.textContent).toContain("A complete published story.");
-      expect(document.body.textContent).not.toContain("Members only");
-      expect([...document.querySelectorAll("a[href]")].some((link) =>
-        link.getAttribute("href")?.includes(`redirect_url=${encodeURIComponent(entry.portalPath)}`),
-      )).toBe(false);
+      if (open) {
+        expect(document.body.textContent).toContain("A complete published story.");
+        expect(document.body.textContent).not.toContain("Members only");
+        expect([...document.querySelectorAll("a[href]")].some((link) =>
+          link.getAttribute("href")?.includes(`redirect_url=${encodeURIComponent(entry.portalPath)}`),
+        )).toBe(false);
+      } else {
+        expect(document.body.textContent).toContain("Articles and blogs from the IHSAAN community");
+        expect(document.body.textContent).not.toContain("A complete published story.");
+      }
     });
   });
 

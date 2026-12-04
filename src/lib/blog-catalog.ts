@@ -65,7 +65,7 @@ const summarySchema = z.object({
   imageUrl: httpsUrl.nullish(),
   imageAlt: z.string().nullish(),
   publishedAt: publishedAtSchema,
-  // Members only. A portal that does not send it locks nothing.
+  // Blog posts stay open unless the portal locks one.
   locked: z.boolean().default(false),
 });
 
@@ -80,7 +80,8 @@ const resourceSchema = z.object({
   categoryTitle: z.string(),
   // A bad cover address costs that article its picture, not the whole list.
   thumbnailUrl: httpsUrl.optional().catch(undefined),
-  locked: z.boolean().default(false),
+  // Match the portal: Resources are members-only unless staff open one.
+  locked: z.boolean().default(true),
 });
 
 const resourceArticleSchema = resourceSchema.extend({ bodyMd: z.string() });
