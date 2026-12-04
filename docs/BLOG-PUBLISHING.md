@@ -9,14 +9,23 @@ without the old fallback is deployed. The steps were done on 2 November 2026.
 ## Articles and blogs
 
 Each post has a type, chosen in the portal blog editor: Article or Blog. Posts
-without one are blogs. The home page and `/blog` list the two separately, and the
-post page names its type. Both keep `/blog/<slug>` addresses.
+without one are blogs. The home page and `/resources` list the two separately, and the
+post page names its type. Both have `/resources/<slug>` addresses, and old `/blog` addresses redirect.
 
 The portal's Resources articles also appear under Articles, after any Article
 posts, in portal order. Every Resources article with a body is public. A post
 wins over a Resources article with the same slug. They have no author or date,
 and their category shows as a tag. The portal must serve `resources:listPublic`
 before the website deploys, or the blog routes fail.
+
+## Members-only articles
+
+Staff set **Locked** on each item in the portal. Resources articles start locked
+and blog posts start open. The list queries report `locked`, and
+`blogPosts:getPublished` and `resources:getBySlug` give signed-out callers an
+empty body. Following a locked item on the site opens a dialog with portal sign-up
+and sign-in, and both return the reader to the article. Its own address shows the
+list with that dialog open, and is left out of the sitemap.
 
 ## How the public site reads posts
 

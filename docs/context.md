@@ -47,11 +47,12 @@ If `CONVEX_URL` is unset or the call fails, the page falls back to the roles in
 tracked in
 [ihsaan-fosis/member-platform#8](https://github.com/ihsaan-fosis/member-platform/issues/8).
 
-`/blog`, `/blog/[slug]`, `sitemap.xml` and `llms.txt` read published posts with
+`/resources`, `/resources/[slug]`, `sitemap.xml` and `llms.txt` read published posts with
 the public queries `blogPosts:listPublished` and `blogPosts:getPublished`. They
 also list the portal's Resources articles under Articles, with the public
 queries `resources:listPublic` and `resources:getBySlug`. The portal is the only
-source. When `CONVEX_URL` is unset, or the catalogue is empty
+source. Staff can lock an article in the portal. The site lists it, receives no body,
+and asks the visitor to sign up or sign in to read it. When `CONVEX_URL` is unset, or the catalogue is empty
 or failing, no post is served. The one-time migration that must happen before
 deploying is recorded in [blog publishing](BLOG-PUBLISHING.md).
 

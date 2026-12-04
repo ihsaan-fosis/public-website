@@ -323,7 +323,7 @@ Labels are small, bold, uppercase, and widely spaced. Body copy is Regular.
 | Closing title | `text-[2.4rem] leading-[1.05] sm:text-6xl lg:text-[4.5rem]` with `displayClass` | `ClosingCta`. |
 | Text-hero title | `text-[2.4rem] leading-[1.05] sm:text-6xl` with `displayClass` | A page without a photo hero. |
 | Section title | `text-[2rem] leading-[1.05] sm:text-5xl` with `displayClass` | `SectionHeading`, `SectionTitle`. |
-| Subheading | `text-[1.75rem] leading-[1.1] sm:text-4xl` with `displayClass` | Titles under a section title: past events, calendar month, volunteer role rows, blog rows, a lone featured event or article, and article subheadings. |
+| Subheading | `text-[1.75rem] leading-[1.1] sm:text-4xl` with `displayClass` | Titles under a section title: past events, calendar month, volunteer role rows, a lone featured event or article, and article subheadings. |
 | Photo-card title | `text-3xl sm:text-4xl font-extrabold tracking-[-0.035em] text-cream` | Photo cards. |
 | Editorial-list title | `text-2xl sm:text-3xl leading-tight font-medium tracking-[-0.03em] text-ink`, up to `sm:text-[2.6rem]` for short names | Text list rows. |
 | Reading copy | `text-[15px] leading-7` | Paragraphs and card bodies. |
@@ -400,7 +400,7 @@ These components and source patterns define the public pages:
 | Section heading | `SectionHeading` in `src/components/ui.tsx` | Full-width title with an optional call to action in `action`. No subtitle. Section-level links such as All events sit here, not under the content. Below `md` the action moves under the section's content as a full-width button (`SectionFooterAction`), and the events view tabs take the row under the title. |
 | Section title | `SectionTitle` in `src/components/ui.tsx` | Narrow-column title or title inside a `data-reveal` wrapper. Only a call to action may sit under it as part of the header. |
 | Photo card | `InvolvementPanels`, `OfferSlide`, programme cards | An item with its own photo. Filled image, `from-night/95 via-night/60 to-night/10` shade, top-right numeral, cream title, and `white` button. |
-| Editorial list | `TeamChapter`, programme highlights, `/start`, blog rows, `EventList` in `src/components/event-list.tsx` | Unboxed rows with `border-t` on the list, `border-b` on each row, `border-ink/10`, and staggered `data-reveal`. Optional `text-ink/45` numerals. |
+| Editorial list | `TeamChapter`, programme highlights, `/start`, `EventList` in `src/components/event-list.tsx` | Unboxed rows with `border-t` on the list, `border-b` on each row, `border-ink/10`, and staggered `data-reveal`. Optional `text-ink/45` numerals. |
 | Photo frame | `PhotoFrame` in `src/components/ui.tsx` | A tall photo beside an editorial list in a `lg:grid-cols-[0.8fr_1fr]` split. `sticky` keeps the photo visible beside a long list. |
 | Statement with opening frame | `PurposeChapter` in `src/components/story.tsx` | A statement followed by a full-width `.story-slit` photo frame with cream copy. The vision's key phrases (`VISION_KEY_PHRASES`) keep full strength and draw a `.vision-key` underline after they come into focus. |
 | Volunteer carousel | `VolunteerOpenings large` | The home page roles. Below `md`, one outlined `rounded-[22px]` role at a time, changed by previous and next buttons with a position count. No swiping. From `md`, ruled rows. |
@@ -472,13 +472,13 @@ Reading pages and conversion pages have the exceptions below.
 
 | Page type | Examples | Pattern |
 | --- | --- | --- |
-| Landing | `/` | Tall photo hero with two actions, `ProgrammesCarousel`, events (large posters on the page background, or a poster calendar), wide volunteer role rows, articles as large cover cards, blogs as wide ruled rows, FAQ, contact form, closing action. |
-| Writing | `/blog` | Photo hero, then articles as large cover cards and blogs as wide ruled rows, each under a section title, closing action. A kind with nothing published is left out. |
+| Landing | `/` | Tall photo hero with two actions, `ProgrammesCarousel`, events (large posters on the page background, or a poster calendar), wide volunteer role rows, articles and blogs as large cover cards, FAQ, contact form, closing action. |
+| Writing | `/resources` | Photo hero, then articles and blogs as large cover cards, each under a section title, closing action. A kind with nothing published is left out. |
 | Index | `/about`, `/programmes`, `/gallery` | Photo hero, section heading, photo cards or an editorial list beside a sticky photo, optional supporting section, closing action. |
 | Detail | `/programmes/[slug]` | Photo hero, split introduction with optional unboxed statistics, highlights beside a photo, optional events, optional named examples as an unboxed list, optional quotes with an optional round portrait, related links, closing action. A programme page owns its quotes: `/impact` links to the page instead of repeating them. |
 | Story | `/our-story` | Photo hero, challenge figures and quote then answer steps, "We are IHSAAN", vision statement, mission over an opening photo frame, photo cards, values photo band, partner logo wall, pinned map, team list beside a photo, gallery media wall, closing action. |
 | Conversion | `/start`, `/contact` | Photo hero, unboxed contact columns or next steps beside a photo, short closing line or closing action. No repeated home audience switcher, FAQ, partners, or closing photo band. |
-| Article | `/blog/[slug]` | Photo hero when a photo exists, otherwise text hero. A `max-w-3xl` column with 15px `text-ink/75` copy, breadcrumb, optional `Eyebrow`, metadata, lead, contents, author sections, and closing action. Rules use `border-ink/10`. |
+| Article | `/resources/[slug]` | Photo hero when a photo exists, otherwise text hero. A `max-w-3xl` column with 15px `text-ink/75` copy, optional `Eyebrow`, metadata, lead, contents, author sections, and closing action. Rules use `border-ink/10`. |
 | Event | `/events/[key]` | Back link, whole square poster beside the title, date, place and price rows, a ruled registration block with one portal sign-up action, the description, and the presenter line. No photo hero or closing action. |
 | Utility | `/privacy`, `/terms` | `LegalPage`, text hero with date, and `max-w-3xl` ruled sections. No closing action. |
 | Error | 404 | `PhotoHero` with `lcp={false}` and two actions. No extra sections. |

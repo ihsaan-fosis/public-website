@@ -28,8 +28,8 @@ Public routes have these entry points:
 | `/programmes/[slug]` | `src/app/programmes/[slug]/page.tsx` |
 | `/gallery` | `src/app/gallery/page.tsx` |
 | `/impact` | `src/app/impact/page.tsx` |
-| `/blog` | `src/app/blog/page.tsx` |
-| `/blog/[slug]` | `src/app/blog/[slug]/page.tsx` |
+| `/resources` | `src/app/resources/page.tsx` |
+| `/resources/[slug]` | `src/app/resources/[slug]/page.tsx` |
 | `/events/[key]` | `src/app/events/[key]/page.tsx` |
 | `/contact` | `src/app/contact/page.tsx` |
 | `/start` | `src/app/start/page.tsx` |
@@ -57,6 +57,7 @@ Public routes have these entry points:
 | `/programmes/opportunities-tracker` | `/programmes`, temporarily |
 | `/get-involved` | `/start`, temporarily |
 | `/ticket` | `/start` |
+| `/blog`, `/blog/:slug` | `/resources`, `/resources/:slug` |
 | `/programmes/faithful-talent` | `/programmes/summer-internships` |
 | `/haqqathons` | `/programmes/hackathons` |
 | `/mentoring` | `/programmes/mentorship` |
@@ -97,7 +98,8 @@ The main shared components have these responsibilities:
 | `src/components/contact-form.tsx` | Client contact form and Turnstile widget. |
 | `src/components/event-list.tsx` | Event list. |
 | `src/components/events-section.tsx` | Home page events list and month calendar. |
-| `src/components/contact-section.tsx`, `src/components/blog-posts.tsx` | Contact form section, and the article and blog blocks shared by the home and blog pages. |
+| `src/components/contact-section.tsx`, `src/components/blog-posts.tsx` | Contact form section, and the article and blog blocks shared by the home and resources pages. |
+| `src/components/resources-index.tsx`, `src/components/members-only.tsx` | The resources list, and the dialog that stands in for a locked article. |
 | `src/components/volunteer-application-form.tsx` | Client volunteer application form: validation, challenge, file uploads, and submission. |
 | `src/components/volunteer-openings.tsx` | Volunteer role list and application dialog. |
 | `src/components/route-switcher.tsx`, `src/components/involvement-actions.tsx` | Member and professional next steps. |
