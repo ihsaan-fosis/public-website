@@ -20,11 +20,11 @@ export type NavItem = NavLink & { children?: readonly NavLink[] };
 
 /** Programme detail pages in the Programmes dropdown. Overview stays on the parent link. */
 export const PROGRAMME_NAV_LINKS: readonly NavLink[] = [
+  { href: "/programmes/summer-internships", label: "Summer Internship Programme" },
   { href: "/programmes/career-conferences", label: "Career Conferences" },
   { href: "/programmes/hackathons", label: "Hackathons" },
-  { href: "/programmes/insight-events", label: "Insight Events" },
   { href: "/programmes/mentorship", label: "Mentorship" },
-  { href: "/programmes/summer-internships", label: "Summer Internship Programme" },
+  { href: "/programmes/insight-events", label: "Insight Events" },
   { href: "/programmes/webinars-workshops", label: "Webinars & Workshops" },
 ];
 
@@ -134,7 +134,7 @@ export const PROGRAMMES: readonly Programme[] = [
   {
     slug: "summer-internships",
     title: "Summer Internship Programme",
-    photo: { src: "/media/gallery/students-collaborating.webp", alt: "Two students working together on laptops at an IHSAAN programme session", width: 2560, height: 1707 },
+    photo: { src: "/media/gallery/conference-workshop-brief.webp", alt: "A speaker leading a workshop for students at an IHSAAN career conference", width: 1500, height: 2000 },
   },
   {
     slug: "insight-events",
@@ -160,14 +160,20 @@ export const PROGRAMMES: readonly Programme[] = [
 
 export type Offer = { href: string; title: string; photo: Photo };
 
-export const OFFERS: readonly Offer[] = [
-  ...PROGRAMMES.map(({ slug, title, photo }) => ({ href: `/programmes/${slug}`, title, photo })),
-  {
-    href: MEMBER_PORTAL.href,
-    title: "Member Portal",
-    photo: { src: "/media/opp-tracker-hd.webp", alt: "Students working together on a laptop", width: 2741, height: 3713 },
-  },
+/** Home carousel order: the most exciting for a student first. */
+const OFFER_ORDER: readonly Programme["slug"][] = [
+  "summer-internships",
+  "career-conferences",
+  "hackathons",
+  "mentorship",
+  "insight-events",
+  "webinars-workshops",
 ];
+
+export const OFFERS: readonly Offer[] = OFFER_ORDER.map((slug) => {
+  const { title, photo } = PROGRAMMES.find((programme) => programme.slug === slug)!;
+  return { href: `/programmes/${slug}`, title, photo };
+});
 
 export type CarouselPartner = { name: string; href: string; src: string; width: number; height: number; opaque?: boolean; darkSrc?: string };
 

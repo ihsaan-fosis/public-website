@@ -132,6 +132,7 @@ These files define shared behavior and deployment settings:
 | `src/lib/volunteer-application.ts`, `src/lib/volunteer-application-server.ts` | Volunteer form schema shared by browser and server, and the server-only Convex calls. |
 | `src/lib/read-json-body.ts` | Size-limited JSON body reader for the API routes. |
 | `src/lib/events.ts`, `src/lib/guide-markdown.tsx` | Event dates and guide markdown rendering. |
+| `src/lib/theme.ts` | The pre-paint `themeScript` and the 12-hour limit on a manual theme choice. Otherwise the theme follows the system setting. |
 | `src/lib/utils.ts` | The `cn` class helper and `keyWordFlags`, which marks the key-phrase words of the vision. |
 | `next.config.mjs` | Redirects, image patterns, security headers, Content Security Policy, and OpenNext development initialization. |
 | `open-next.config.ts`, `wrangler.jsonc` | Worker build target, prerendered asset cache, runtime bindings, and the apex and `www` custom-domain routes. |

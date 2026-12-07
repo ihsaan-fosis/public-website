@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { CONTACT_EMAIL, MISSION, SOCIAL_LINKS } from "@/content/site";
 import { DEFAULT_TITLE, pageMetadata } from "@/lib/metadata";
+import { themeScript } from "@/lib/theme";
 import { INDEXABLE, ORGANIZATION_ID, SITE_ORIGIN } from "../lib/site";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-poppins" });
@@ -76,9 +77,6 @@ const organizationJsonLd = {
   areaServed: ["United Kingdom", "Ireland"],
   sameAs: SOCIAL_LINKS.map(({ href }) => href),
 };
-
-// Runs before paint so the stored or system theme applies without a flash.
-const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t})()`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

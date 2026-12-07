@@ -3,6 +3,7 @@ import { PhotoCards } from "@/components/photo-cards";
 import { ClosingCta } from "@/components/sections";
 import { PhotoHero, Section, SectionHeading } from "@/components/ui";
 import { PROGRAMME_PAGES } from "@/content/programmes";
+import { PROGRAMMES } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -26,7 +27,13 @@ export default function ProgrammesPage() {
         <Section labelledBy="all-programmes-title">
           <SectionHeading id="all-programmes-title" title="Find your starting point" />
           <PhotoCards
-            cards={PROGRAMME_PAGES.map(({ slug, title, summary, photo }) => ({ href: `/programmes/${slug}`, title, summary, photo }))}
+            cards={PROGRAMME_PAGES.map(({ slug, title, summary }) => ({
+              href: `/programmes/${slug}`,
+              title,
+              summary,
+              // The same photo the home carousel shows for this programme.
+              photo: PROGRAMMES.find((programme) => programme.slug === slug)!.photo,
+            }))}
           />
         </Section>
       </div>

@@ -458,8 +458,9 @@ The motion contract has these constraints:
 
 ### 9.8 Light and dark themes
 
-The layout's pre-paint script selects the stored or system theme.
-`ThemeToggle` in the footer changes it.
+The theme follows the system setting, live. The layout's pre-paint script
+(`src/lib/theme.ts`) sets it. `ThemeToggle` in the footer overrides it for 12
+hours, then the theme follows the system again.
 Theme tokens update page colours. Frames and photo copy keep their fixed tones.
 Brand-coloured elements have dark variants, including the white `accent`
 button. Public pages support both themes.

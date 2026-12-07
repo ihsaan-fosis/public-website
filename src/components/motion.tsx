@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { type CSSProperties, type FocusEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
+import { THEME_OVERRIDE_KEY } from "@/lib/theme";
 import { cn, keyWordFlags } from "@/lib/utils";
 
 function canObserve() {
@@ -156,7 +157,7 @@ export function ScrollWords({
 
 type Theme = "light" | "dark";
 
-/** Flips `data-theme` on <html> and remembers the choice. The initial value is set before paint in the layout. */
+/** Flips `data-theme` on <html> and remembers the choice for a limited time (see `THEME_OVERRIDE_TTL_MS`). The initial value is set before paint in the layout. */
 export function ThemeToggle({ className }: { className?: string }) {
   const [theme, setTheme] = useState<Theme | null>(null);
 
@@ -168,7 +169,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     const next: Theme = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem("theme", next);
+      localStorage.setItem(THEME_OVERRIDE_KEY, JSON.stringify({ theme: next, at: Date.now() }));
     } catch {
       // Private mode or blocked storage: the toggle still works for this visit.
     }
