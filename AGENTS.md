@@ -49,6 +49,31 @@ Merging to `main` counts as approval to deploy. A push to `main`
 runs the workflow checks and, if they pass, deploys
 through `.github/workflows/deploy.yml`.
 
+### Branch preview Worker (`feat/home-events`)
+
+The stable preview for `feat/home-events` is a **separate Worker**, not a
+version alias on production:
+
+- Worker name: `ihsaan-public-website-feat-home-events`
+- URL: https://ihsaan-public-website-feat-home-events.ihsaan-public-website.workers.dev/
+
+When asked to deploy a preview for this branch, update **that Worker only**.
+Do not create new version-preview or alias hostnames, and do not run
+`bun run deploy` against the production Worker name.
+
+Generate a local `wrangler.preview.jsonc` from `wrangler.jsonc` (keep it out of
+Git): set `name` to `ihsaan-public-website-feat-home-events`, enable
+`workers_dev`, drop `routes`, and point `WORKER_SELF_REFERENCE` at the preview
+Worker name. Then:
+
+```bash
+bunx opennextjs-cloudflare build
+bunx opennextjs-cloudflare deploy -- --config wrangler.preview.jsonc
+```
+
+Confirm the printed workers.dev URL matches the URL above before you hand it
+back.
+
 ## Git commit author
 
 Maintainers only. Set the repository-local team identity before maintainer commits:
