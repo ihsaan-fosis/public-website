@@ -8,9 +8,9 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "Get to know IHSAAN: our story, our impact and moments from our programmes for Muslim students across the UK and Ireland.",
+    "Get to know IHSAAN: our story and moments from our programmes for Muslim students across the UK and Ireland.",
   path: "/about",
-  socialDescription: "IHSAAN's story, impact and gallery.",
+  socialDescription: "IHSAAN's story and gallery.",
 });
 
 export default function AboutPage() {
@@ -19,7 +19,7 @@ export default function AboutPage() {
       <PhotoHero
         image="/media/gallery/conference-lecture-panel.webp"
         title="About IHSAAN"
-        intro="Who we are, what we have achieved so far, and moments from our programmes."
+        intro="Who we are and moments from our programmes."
       />
 
       <div className="page-flow">

@@ -42,7 +42,7 @@ to the pages that serve them, and shows the open
 volunteer roles, then up to three articles and three blogs, and omits either block
 when it has nothing to show.
 
-`/support` reads open volunteer roles with the public query
+`/support/volunteer` reads open volunteer roles with the public query
 `volunteerRoles:listOpen`. The query returns open roles and public fields only.
 If `CONVEX_URL` is unset or the call fails, the page falls back to the roles in
 `src/content/volunteer.ts`. Roles are managed in the member portal repository,
@@ -58,7 +58,7 @@ and asks the visitor to sign up or sign in to read it. When `CONVEX_URL` is unse
 or failing, no post is served. The one-time migration that must happen before
 deploying is recorded in [blog publishing](BLOG-PUBLISHING.md).
 
-The volunteer application form in the `/support` modal writes to the portal so
+The volunteer application form in the `/support/volunteer` modal writes to the portal so
 staff can read applications in the admin workspace. `/api/volunteer-application/upload-urls`
 checks a Turnstile challenge, then calls `volunteerApplications:generateUploadUrls`.
 The browser sends the CV and portfolio straight to those Convex storage URLs.

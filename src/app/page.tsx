@@ -46,7 +46,7 @@ const websiteJsonLd = {
 };
 
 const OTHER_WAYS_LINK = (
-  <ButtonLink href="/support#professionals" tone="accent">
+  <ButtonLink href={PROFESSIONALS_LINK.href} tone="accent">
     Other ways to help
   </ButtonLink>
 );

@@ -19,7 +19,7 @@ Use this site to answer public questions about IHSAAN:
 
 - Programmes: career conferences, summer internships, insight events, webinars and workshops, hackathons and what each one involves.
 - Mentoring: how students find a mentor through My Muslim Mentor, and how professionals sign up to mentor.
-- Volunteering: open volunteer roles and how to apply, at /support.
+- Volunteering: open volunteer roles and how to apply, at /support/volunteer.
 - Contact: partnership, sponsorship and general enquiries through /contact or ${CONTACT_EMAIL}.
 - Organisation: IHSAAN's story, impact, resources and gallery.
 
@@ -30,7 +30,7 @@ The homepage is also available as Markdown: request / with \`Accept: text/markdo
 ## Routes
 
 - [/](/) Home
-- [/about](/about) About: our story, impact and gallery
+- [/about](/about) About: our story and gallery
 - [/our-story](/our-story) Our story
 - [/programmes](/programmes) Programmes: career conferences, summer internships, insight events, webinars and workshops, hackathons, mentorship
 - [/impact](/impact) Impact: reach, results, how success is measured and the 2045 vision
@@ -39,7 +39,10 @@ ${posts.map(({ slug, title, locked }) => `- [/resources/${slug}](/resources/${sl
 - [/gallery](/gallery) Gallery
 - [/contact](/contact) Contact
 - [/start](/start) Get started
-- [/support](/support) Support us: volunteer openings, professionals and organisations, and donations through the embedded LaunchGood checkout
+- [/support](/support) Support us: choose to volunteer, help as a professional or organisation, or donate
+- [/support/volunteer](/support/volunteer) Volunteer openings and how to apply
+- [/support/professionals](/support/professionals) Professionals and organisations: mentoring, networks and partnerships
+- [/support/donate](/support/donate) Donate through the embedded LaunchGood checkout
 - [/tech-team](/tech-team) IHSAAN Tech Team
 - [/privacy](/privacy) Privacy policy
 - [/terms](/terms) Terms and conditions

@@ -38,12 +38,12 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>Donations</h2>
-        <p>On our <Link href="/support#donate">donation page</Link>, a cookie banner lets you accept or decline, and the LaunchGood form loads only if you accept. Until then, the page shows a notice and a link to the campaign. If you decline, you can still donate by following that link and donating directly on LaunchGood. You can withdraw your consent at any time with the link under the form.</p>
+        <p>On our <Link href="/support/donate">donation page</Link>, a cookie banner lets you accept or decline, and the LaunchGood form loads only if you accept. Until then, the page shows a notice and a link to the campaign. If you decline, you can still donate by following that link and donating directly on LaunchGood. You can withdraw your consent at any time with the link under the form.</p>
         <p>LaunchGood handles your donation and payment. The payment and contact details you enter in the form go to LaunchGood, not to IHSAAN. We do not see your card details. When the form loads, LaunchGood sets its own cookies and uses similar tracking technologies. See <a href="https://www.launchgood.com/privacy" rel="noopener noreferrer">LaunchGood&apos;s privacy policy</a> for details.</p>
       </section>
       <section>
         <h2>Cookies and local storage</h2>
-        <p>Your choice on the support page is saved in your browser&apos;s local storage under the name &ldquo;cookie-consent&rdquo; as &ldquo;accepted&rdquo; or &ldquo;declined&rdquo;. Withdrawing consent changes it to &ldquo;declined&rdquo;. The banner appears only on the support page.</p>
+        <p>Your choice on the donation page is saved in your browser&apos;s local storage under the name &ldquo;cookie-consent&rdquo; as &ldquo;accepted&rdquo; or &ldquo;declined&rdquo;. Withdrawing consent changes it to &ldquo;declined&rdquo;. The banner appears only on the donation page.</p>
         <p>If you use the light or dark mode switch, your choice is saved in local storage under the name &ldquo;theme&rdquo; so the site remembers it on your next visit. Both choices stay on your device and are not sent to us. You can remove them by clearing your browser&apos;s site data.</p>
         <p>We do not set our own cookies. Cloudflare runs the Turnstile check on the contact form and may use cookies or similar technologies to do it. We use YouTube&apos;s privacy-enhanced mode for embedded videos. LaunchGood uses its own cookies and similar technologies when its donation form loads, as described above.</p>
       </section>

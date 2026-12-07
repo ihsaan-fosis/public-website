@@ -34,6 +34,9 @@ Public routes have these entry points:
 | `/contact` | `src/app/contact/page.tsx` |
 | `/start` | `src/app/start/page.tsx` |
 | `/support` | `src/app/support/page.tsx` |
+| `/support/volunteer` | `src/app/support/volunteer/page.tsx` |
+| `/support/professionals` | `src/app/support/professionals/page.tsx` |
+| `/support/donate` | `src/app/support/donate/page.tsx` |
 | `/tech-team` | `src/app/tech-team/page.tsx` |
 | `/privacy`, `/terms` | `src/app/privacy/page.tsx`, `src/app/terms/page.tsx` |
 | `/404` | `src/app/404/page.tsx` |

@@ -51,7 +51,7 @@ function MembersOnlyDialog({
         </div>
         <div className="relative -mt-8 px-6 pb-6 sm:px-8 sm:pb-8">
           <DialogTitle className={`text-[2.5rem]! leading-[1.05]! font-extrabold! tracking-[-0.035em]! sm:text-5xl! ${rise} [animation-delay:120ms]`}>
-            Members only<span className="text-ihsaan-lavender">.</span>
+            Members only
           </DialogTitle>
           <DialogDescription className={`mt-4 text-cream/75! ${rise} [animation-delay:200ms]`}>
             <strong className="font-semibold text-cream">{title}</strong> is locked to IHSAAN members. Sign up or sign in to the

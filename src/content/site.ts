@@ -37,16 +37,32 @@ export const ABOUT_PAGES: readonly (NavLink & { summary: string; photo: { src: s
     photo: { src: "/media/gallery/networking-hall.webp", alt: "Students networking in the hall at an IHSAAN career conference" },
   },
   {
-    href: "/impact",
-    label: "Impact",
-    summary: "Our reach, our results, how we measure success and where the work is headed.",
-    photo: { src: "/media/impact-hd.webp", alt: "Students networking at an IHSAAN event" },
-  },
-  {
     href: "/gallery",
     label: "Gallery",
     summary: "Moments from our career conferences, hackathons, internships and mentoring programmes.",
     photo: { src: "/media/gallery/hackathon-team.webp", alt: "A hackathon team smiling beside their project on a laptop" },
+  },
+];
+
+/** Pages in the Support us dropdown, each also a card on the `/support` overview. */
+export const SUPPORT_PAGES: readonly (NavLink & { summary: string; photo: { src: string; alt: string } })[] = [
+  {
+    href: "/support/volunteer",
+    label: "Volunteer",
+    summary: "Give your time to the team and help run programmes for Muslim students.",
+    photo: { src: "/media/gallery/workshop-tables.webp", alt: "Volunteers and students working together at tables" },
+  },
+  {
+    href: "/support/professionals",
+    label: "Professionals and organisations",
+    summary: "Mentor students, join our networks, or partner with us as an organisation.",
+    photo: { src: "/media/gallery/hackathon-mentor.webp", alt: "A mentor advising two students at a laptop during an IHSAAN hackathon" },
+  },
+  {
+    href: "/support/donate",
+    label: "Donate",
+    summary: "Give sadaqah to help Muslim students move from the classroom to a career.",
+    photo: { src: "/media/impact-hd.webp", alt: "Students networking at an IHSAAN event" },
   },
 ];
 
@@ -57,14 +73,15 @@ export const NAV_LINKS: readonly NavItem[] = [
     label: "Programmes",
     children: PROGRAMME_NAV_LINKS,
   },
+  { href: "/impact", label: "Impact" },
   { href: "/resources", label: "Resources" },
-  { href: "/support", label: "Support us" },
+  { href: "/support", label: "Support us", children: SUPPORT_PAGES },
   { href: "/contact", label: "Contact" },
 ];
 
 export const GET_INVOLVED: NavLink = { href: "/start", label: "Get started" };
 
-export const PROFESSIONALS_LINK: NavLink = { href: "/support#professionals", label: "Professionals" };
+export const PROFESSIONALS_LINK: NavLink = { href: "/support/professionals", label: "Professionals" };
 
 export const MEMBER_PORTAL: NavLink = { href: "https://portal.ihsaan.network/sign-in", label: "Member portal" };
 
@@ -207,7 +224,7 @@ export const INVOLVEMENT_ROUTES: readonly InvolvementRoute[] = [
     points: [],
     links: [
       { href: PUBLIC_DESTINATIONS.myMuslimMentorSignup.href, label: "Become a mentor on MMM", external: true },
-      { href: "/support#alumni", label: "Join the alumni network" },
+      { href: "/support/professionals#alumni", label: "Join the alumni network" },
       { href: PUBLIC_DESTINATIONS.whatsappCommunityForm.href, label: "Join the WhatsApp community", external: true },
     ],
     cta: { href: PROFESSIONALS_LINK.href, label: "Offer your time" },
@@ -217,7 +234,7 @@ export const INVOLVEMENT_ROUTES: readonly InvolvementRoute[] = [
     title: "Organisations",
     body: "Host or sponsor a programme and meet Muslim students and graduates.",
     points: ["Employer access", "Faith-aligned roles", "Mentorship network", "Dedicated programme support"],
-    cta: { href: "/support#organisations", label: "Host or sponsor" },
+    cta: { href: "/support/professionals#organisations", label: "Host or sponsor" },
     photo: { src: "/media/gallery/employer-stand-redwood.webp", alt: "A Redwood Founders stand at a Midlands careers conference", width: 1920, height: 2560 },
   },
   {
@@ -231,7 +248,7 @@ export const INVOLVEMENT_ROUTES: readonly InvolvementRoute[] = [
     title: "Funders",
     body: "Donate to help Muslim students go from classroom to career.",
     points: [],
-    cta: { href: "/support#donate", label: "Support our work" },
+    cta: { href: "/support/donate", label: "Support our work" },
     photo: { src: "/media/impact-hd.webp", alt: "Students networking at an IHSAAN event", width: 3840, height: 2145 },
   },
   {

@@ -32,7 +32,7 @@ export function homeMarkdown(): string {
       .map((item) => `- ${item}`)
       .join("\n"),
     section("Events", link("All events in the member portal", MEMBER_PORTAL_EVENTS_URL)),
-    section("Volunteer", VOLUNTEER_INTRO.unpaidNote, link("Open volunteer roles", "/support#volunteer")),
+    section("Volunteer", VOLUNTEER_INTRO.unpaidNote, link("Open volunteer roles", "/support/volunteer")),
     section("Articles and blogs", link("All writing", "/resources")),
     section(
       "Frequently asked questions",
