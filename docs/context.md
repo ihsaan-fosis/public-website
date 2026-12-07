@@ -36,7 +36,9 @@ reads one event with `events:getPublic`. Both return public events and public
 fields only, with hidden locations masked. The sign-up button on an event page
 opens portal sign-in, which returns the visitor to the same event in the portal,
 where registration happens. If `CONVEX_URL` is unset or the call fails, the page
-says events could not be loaded. There is no checked-in fallback. `/` also shows the open
+says events could not be loaded. There is no checked-in fallback. `/` also links
+students, professionals, organisations, corporates, funders, networks and ISocs
+to the pages that serve them, and shows the open
 volunteer roles, then up to three articles and three blogs, and omits either block
 when it has nothing to show.
 
