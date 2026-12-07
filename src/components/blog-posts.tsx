@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { CoverImage } from "@/components/blog-cover";
 import { MembersOnlyGate } from "@/components/members-only";
+import { PostCarousel } from "@/components/post-carousel";
 import { ButtonLink, Container, revealDelay, SectionFooterAction, SectionHeading } from "@/components/ui";
 import type { BlogPostSummary } from "@/lib/blog-catalog";
 import { cn } from "@/lib/utils";
@@ -93,41 +94,65 @@ function ArticleSpotlight({ post }: { post: BlogPostSummary }) {
   );
 }
 
-/** Large covers with the title, byline and summary beneath. Articles and blogs share it. */
-function CardGrid({ label, posts }: { label: string; posts: readonly BlogPostSummary[] }) {
+function PostCard({ post }: { post: BlogPostSummary }) {
+  return (
+    <article>
+      <Cover post={post} sizes="(min-width: 1024px) 400px, (min-width: 640px) 48vw, 100vw" className="aspect-[4/3] rounded-[22px]" />
+      <h3 className="mt-5 text-2xl leading-tight font-extrabold tracking-[-0.03em] text-ink sm:text-3xl">
+        <TitleLink post={post} />
+      </h3>
+      <div className="mt-3 empty:hidden">
+        <Byline post={post} />
+      </div>
+      <p className="mt-3 line-clamp-3 text-[15px] leading-7 text-ink/75">{post.summary}</p>
+    </article>
+  );
+}
+
+/**
+ * Large covers with the title, byline and summary beneath. Articles and blogs share it.
+ * With `carousel`, phones see one card at a time instead of the whole list.
+ */
+function CardGrid({
+  label,
+  noun,
+  posts,
+  carousel,
+}: {
+  label: string;
+  noun: string;
+  posts: readonly BlogPostSummary[];
+  carousel: boolean;
+}) {
+  if (carousel) {
+    return <PostCarousel label={label} noun={noun} items={posts.map((post) => ({ key: post.slug, card: <PostCard post={post} /> }))} />;
+  }
   return (
     <ul aria-label={label} className="grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post, index) => (
         <li key={post.slug} data-reveal style={revealDelay(index % 3)} className="min-w-0">
-          <article>
-            <Cover post={post} sizes="(min-width: 1024px) 400px, (min-width: 640px) 48vw, 100vw" className="aspect-[4/3] rounded-[22px]" />
-            <h3 className="mt-5 text-2xl leading-tight font-extrabold tracking-[-0.03em] text-ink sm:text-3xl">
-              <TitleLink post={post} />
-            </h3>
-            <div className="mt-3 empty:hidden">
-              <Byline post={post} />
-            </div>
-            <p className="mt-3 line-clamp-3 text-[15px] leading-7 text-ink/75">{post.summary}</p>
-          </article>
+          <PostCard post={post} />
         </li>
       ))}
     </ul>
   );
 }
 
+type PostListProps = { posts: readonly BlogPostSummary[]; carousel?: boolean };
+
 /** A lone article is set wide as a spotlight. Any more become cards. */
-export function ArticleGrid({ posts }: { posts: readonly BlogPostSummary[] }) {
+export function ArticleGrid({ posts, carousel = false }: PostListProps) {
   if (posts.length === 1) return <ArticleSpotlight post={posts[0]} />;
-  return <CardGrid label="Articles" posts={posts} />;
+  return <CardGrid label="Articles" noun="article" posts={posts} carousel={carousel} />;
 }
 
-export function BlogGrid({ posts }: { posts: readonly BlogPostSummary[] }) {
-  return <CardGrid label="Blogs" posts={posts} />;
+export function BlogGrid({ posts, carousel = false }: PostListProps) {
+  return <CardGrid label="Blogs" noun="blog" posts={posts} carousel={carousel} />;
 }
 
 const GROUPS = [
-  { kind: "article", id: "articles", title: "Articles", more: "All articles", List: ArticleGrid },
-  { kind: "blog", id: "blogs", title: "Blogs", more: "All blogs", List: BlogGrid },
+  { kind: "article", id: "articles", title: "Articles", more: "All articles", List: ArticleGrid, carousel: true },
+  { kind: "blog", id: "blogs", title: "Blogs", more: "All blogs", List: BlogGrid, carousel: true },
 ] as const;
 
 /**
@@ -135,7 +160,7 @@ const GROUPS = [
  * With `limit`, each block shows that many and links to the rest on `/resources`.
  */
 export function PostSections({ posts, limit, className }: { posts: readonly BlogPostSummary[]; limit?: number; className?: string }) {
-  return GROUPS.map(({ kind, id, title, more, List }) => {
+  return GROUPS.map(({ kind, id, title, more, List, carousel }) => {
     const matching = posts.filter((post) => post.kind === kind);
     if (!matching.length) return null;
     const moreLink = limit ? (
@@ -153,7 +178,7 @@ export function PostSections({ posts, limit, className }: { posts: readonly Blog
             action={moreLink}
           />
           <div className="mt-10">
-            <List posts={matching.slice(0, limit)} />
+            <List posts={matching.slice(0, limit)} carousel={Boolean(limit) && carousel} />
           </div>
           {moreLink ? <SectionFooterAction>{moreLink}</SectionFooterAction> : null}
         </Container>
