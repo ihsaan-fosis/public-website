@@ -196,29 +196,57 @@ export type InvolvementRoute = {
 export const INVOLVEMENT_ROUTES: readonly InvolvementRoute[] = [
   {
     title: "Students",
-    body: "Join career conferences, hackathons and internship programmes, and use free career guides.",
+    body: "Career conferences, hackathons, internships and mentoring for Muslim students.",
     points: ["Career guides & resources", "Professional networks", "Faith-conscious support", "Skills workshops"],
-    cta: { href: "/programmes", label: "Explore programmes" },
+    cta: { href: GET_INVOLVED.href, label: "Get started" },
     photo: { src: "/media/gallery/heritage-hall-audience.webp", alt: "Students watching a partner brief in the heritage hall at an IHSAAN hackathon", width: 2560, height: 1707 },
   },
   {
     title: "Professionals",
-    body: "Join the IHSAAN professional network, mentor Muslim students on My Muslim Mentor and stay connected through the alumni network and WhatsApp community.",
+    body: "Mentor students and join our professional and alumni networks.",
     points: [],
     links: [
       { href: PUBLIC_DESTINATIONS.myMuslimMentorSignup.href, label: "Become a mentor on MMM", external: true },
       { href: "/support#alumni", label: "Join the alumni network" },
       { href: PUBLIC_DESTINATIONS.whatsappCommunityForm.href, label: "Join the WhatsApp community", external: true },
     ],
-    cta: { href: PUBLIC_DESTINATIONS.professionalNetworkForm.href, label: "Offer your time", external: true },
+    cta: { href: PROFESSIONALS_LINK.href, label: "Offer your time" },
     photo: { src: "/media/gallery/workshop-tables.webp", alt: "Professionals and students working together at tables", width: 2560, height: 1707 },
   },
   {
     title: "Organisations",
-    body: "Partner with IHSAAN to host or sponsor programmes, share opportunities and meet Muslim students and graduates.",
+    body: "Host or sponsor a programme and meet Muslim students and graduates.",
     points: ["Employer access", "Faith-aligned roles", "Mentorship network", "Dedicated programme support"],
-    cta: { href: "/contact", label: "Partner with us" },
+    cta: { href: "/support#organisations", label: "Host or sponsor" },
     photo: { src: "/media/gallery/employer-stand-redwood.webp", alt: "A Redwood Founders stand at a Midlands careers conference", width: 1920, height: 2560 },
+  },
+  {
+    title: "Corporates",
+    body: "Share internships and graduate roles, and meet Muslim talent at our events.",
+    points: [],
+    cta: { href: "/contact", label: "Talk to the team" },
+    photo: { src: "/media/gallery/careers-fair-hall.webp", alt: "A busy hall of employer stands at an IHSAAN careers fair", width: 1400, height: 1866 },
+  },
+  {
+    title: "Funders",
+    body: "Donate to help Muslim students go from classroom to career.",
+    points: [],
+    cta: { href: "/support#donate", label: "Support our work" },
+    photo: { src: "/media/impact-hd.webp", alt: "Students networking at an IHSAAN event", width: 3840, height: 2145 },
+  },
+  {
+    title: "Networks",
+    body: "Co-host workshops and panels, and connect your members with ours.",
+    points: [],
+    cta: { href: "/contact", label: "Collaborate with us" },
+    photo: { src: "/media/gallery/networking-hall.webp", alt: "Students networking in the hall at an IHSAAN career conference", width: 2560, height: 1442 },
+  },
+  {
+    title: "ISocs",
+    body: "Partner with us on careers events for your members.",
+    points: [],
+    cta: { href: "/contact", label: "Work with us" },
+    photo: { src: "/media/gallery/manchester-foyer.webp", alt: "Students gathering in a University of Manchester foyer", width: 2000, height: 1126 },
   },
 ];
 

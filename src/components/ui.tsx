@@ -167,6 +167,10 @@ export function buttonClassName({
   return cn(BUTTON_BASE, BUTTON_SIZES[size], BUTTON_TONES[tone], className);
 }
 
+/** The round previous and next buttons of the home page carousels. */
+export const STEP_BUTTON_CLASS =
+  "inline-flex size-12 items-center justify-center rounded-full text-ink ring-1 ring-ink/25 transition-transform enabled:active:scale-95 disabled:opacity-40 aria-disabled:opacity-40";
+
 export function ButtonLink({
   href,
   children,
