@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PhotoCards } from "@/components/photo-cards";
-import { ClosingCta, PartnersSection } from "@/components/sections";
+import { ClosingCta } from "@/components/sections";
 import { PhotoHero, Section, SectionHeading } from "@/components/ui";
 import { ABOUT_PAGES } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -27,8 +27,6 @@ export default function AboutPage() {
           <SectionHeading id="about-pages-title" title="Get to know us" />
           <PhotoCards cards={ABOUT_PAGES.map(({ label, ...page }) => ({ ...page, title: label }))} />
         </Section>
-
-        <PartnersSection />
       </div>
 
       <ClosingCta title="Become part of IHSAAN" />

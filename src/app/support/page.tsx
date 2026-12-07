@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PhotoCards } from "@/components/photo-cards";
-import { ClosingCta, PartnersSection } from "@/components/sections";
+import { ClosingCta } from "@/components/sections";
 import { PhotoHero, Section, SectionHeading } from "@/components/ui";
 import { SUPPORT_PAGES } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -27,8 +27,6 @@ export default function SupportPage() {
           <SectionHeading id="support-pages-title" title="Choose how to help" />
           <PhotoCards cards={SUPPORT_PAGES.map(({ label, ...page }) => ({ ...page, title: label }))} />
         </Section>
-
-        <PartnersSection />
       </div>
 
       <ClosingCta title="Help the next student get started" />

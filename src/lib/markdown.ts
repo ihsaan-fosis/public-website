@@ -12,7 +12,6 @@ import {
   SOCIAL_LINKS,
   TAGLINE,
 } from "../content/site";
-import { VOLUNTEER_INTRO } from "../content/volunteer";
 import { PRODUCTION_ORIGIN } from "./site";
 
 function link(label: string, href: string): string {
@@ -32,7 +31,6 @@ export function homeMarkdown(): string {
       .map((item) => `- ${item}`)
       .join("\n"),
     section("Events", link("All events in the member portal", MEMBER_PORTAL_EVENTS_URL)),
-    section("Volunteer", VOLUNTEER_INTRO.unpaidNote, link("Open volunteer roles", "/support/volunteer")),
     section("Articles and blogs", link("All writing", "/resources")),
     section(
       "Frequently asked questions",

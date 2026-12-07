@@ -5,8 +5,7 @@ import { LegacyHashRedirect } from "@/components/legacy-hash-redirect";
 import { InvolvementCarousel } from "@/components/involvement-carousel";
 import { ScrollWords } from "@/components/motion";
 import { ClosingCta, FaqSection, ProgrammesCarousel } from "@/components/sections";
-import { Container, displayClass, PhotoHero, ButtonLink, Section, SectionFooterAction, SectionHeading } from "@/components/ui";
-import { VolunteerOpenings } from "@/components/volunteer-openings";
+import { Container, displayClass, PhotoHero, ButtonLink } from "@/components/ui";
 import {
   GET_INVOLVED,
   MEMBER_PORTAL_SIGNUP,
@@ -19,9 +18,8 @@ import {
 import { getPublishedBlogSummaries, type BlogPostSummary } from "@/lib/blog-catalog";
 import { getPortalEvents, todayKey, toEventViews } from "@/lib/portal-events";
 import { SITE_ORIGIN } from "@/lib/site";
-import { getVolunteerOpenings } from "@/lib/volunteer-roles";
 
-// Events, roles and posts change in the member portal, so each request reads them.
+// Events and posts change in the member portal, so each request reads them.
 export const dynamic = "force-dynamic";
 
 const HOME_POSTS_LIMIT = 3;
@@ -45,14 +43,8 @@ const websiteJsonLd = {
   url: `${SITE_ORIGIN}/`,
 };
 
-const OTHER_WAYS_LINK = (
-  <ButtonLink href={PROFESSIONALS_LINK.href} tone="accent">
-    Other ways to help
-  </ButtonLink>
-);
-
 export default async function Home() {
-  const [events, openings, posts] = await Promise.all([getPortalEvents(), getVolunteerOpenings(), getHomePosts()]);
+  const [events, posts] = await Promise.all([getPortalEvents(), getHomePosts()]);
   const now = Date.now();
   return (
     <>
@@ -91,17 +83,6 @@ export default async function Home() {
         <InvolvementCarousel />
 
         <EventsSection events={events ? toEventViews(events, now) : null} today={todayKey(now)} />
-
-        <Section id="volunteer" labelledBy="volunteer-title" className="scroll-mt-24">
-          <SectionHeading
-            id="volunteer-title"
-            title="Volunteer"
-            reveal={false}
-            action={OTHER_WAYS_LINK}
-          />
-          <VolunteerOpenings openings={openings} large />
-          <SectionFooterAction>{OTHER_WAYS_LINK}</SectionFooterAction>
-        </Section>
 
         <PostSections posts={posts} limit={HOME_POSTS_LIMIT} />
 

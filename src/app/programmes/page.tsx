@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PhotoCards } from "@/components/photo-cards";
-import { ClosingCta, PartnersSection } from "@/components/sections";
+import { ClosingCta } from "@/components/sections";
 import { PhotoHero, Section, SectionHeading } from "@/components/ui";
 import { PROGRAMME_PAGES } from "@/content/programmes";
 import { pageMetadata } from "@/lib/metadata";
@@ -29,8 +29,6 @@ export default function ProgrammesPage() {
             cards={PROGRAMME_PAGES.map(({ slug, title, summary, photo }) => ({ href: `/programmes/${slug}`, title, summary, photo }))}
           />
         </Section>
-
-        <PartnersSection />
       </div>
 
       <ClosingCta title="Find your next opportunity" />
