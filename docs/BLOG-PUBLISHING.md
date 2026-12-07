@@ -6,6 +6,27 @@ time. The portal is the only source: the site serves no checked-in article. The 
 document records how that works, and the steps that must happen before a build
 without the old fallback is deployed. The steps were done on 2 November 2026.
 
+## Articles and blogs
+
+Each post has a type, chosen in the portal blog editor: Article or Blog. Posts
+without one are blogs. The home page and `/resources` list the two separately, and the
+post page names its type. Both have `/resources/<slug>` addresses, and old `/blog` addresses redirect.
+
+The portal's Resources articles also appear under Articles, after any Article
+posts, in portal order. Every Resources article with a body is public. A post
+wins over a Resources article with the same slug. They have no author or date,
+and their category shows as a tag. The portal must serve `resources:listPublic`
+before the website deploys, or the blog routes fail.
+
+## Members-only articles
+
+Staff set **Locked** on each item in the portal. Resources articles start locked
+and blog posts start open. The list queries report `locked`, and
+`blogPosts:getPublished` and `resources:getBySlug` give signed-out callers an
+empty body. Following a locked item on the site opens a dialog with portal sign-up
+and sign-in, and both return the reader to the article. Its own address shows the
+list with that dialog open, and is left out of the sitemap.
+
 ## How the public site reads posts
 
 `src/lib/blog-catalog.ts` is the only place the site talks to the portal. It is
@@ -54,7 +75,7 @@ Otherwise `/blog` is empty and that URL answers 404.
 The row was created in production by a create-only import after confirming the
 table was empty, and read back with `blogPosts:getPublished`. It has no
 `publishedAt`. A `General Application` volunteer role was created the same way,
-so `/support` kept its card when `CONVEX_URL` switched it to live data.
+so `/support/volunteer` kept its card when `CONVEX_URL` switched it to live data.
 
 Do not script this migration. Do not add a mutable migration that upserts,
 deletes, or rewrites rows. A one-off manual entry in the admin workspace is the
@@ -82,10 +103,10 @@ whole procedure, so a mistake is a visible edit rather than a silent data change
    cannot read posts that are not deployed. Afterwards check
    `/blog/civil-service-summer-internship` on the live site: title, body, author,
    date, cover, contents list and JSON-LD.
-6. **Check the neighbouring reader.** `CONVEX_URL` is shared: `/support`
+6. **Check the neighbouring reader.** `CONVEX_URL` is shared: `/support/volunteer`
    already reads `volunteerRoles:listOpen` with the same variable. Setting it for
    the blog therefore also switches volunteer openings from the checked-in
-   fallback in `src/content/volunteer.ts` to live portal data. Verify `/support`
+   fallback in `src/content/volunteer.ts` to live portal data. Verify `/support/volunteer`
    after the change, and expect that page to fall back to its checked-in roles
    only when unset or failing.
 

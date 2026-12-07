@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Fragment, useState, type ReactNode } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { buttonClassName, revealDelay } from "@/components/ui";
 import { VolunteerApplicationForm } from "@/components/volunteer-application-form";
@@ -116,37 +117,76 @@ function RoleDescription({ description }: { description: string }) {
   );
 }
 
-function OpeningRow({ opening, index }: { opening: VolunteerOpening; index: number }) {
+function OpeningRow({ opening, index, large, active }: { opening: VolunteerOpening; index: number; large: boolean; active: boolean }) {
   const [applying, setApplying] = useState(false);
   const [describing, setDescribing] = useState(false);
   const hasDescription = Boolean(opening.description?.trim());
 
   return (
-    <li data-reveal style={revealDelay(index % 3)} className="border-b border-ink/10">
-      <div className={cn("grid w-full gap-5 py-8", BOARD_ROW)}>
-        <span className="min-w-0 lg:text-center">
-          <span className="block text-2xl leading-tight font-medium tracking-[-0.03em] text-ink sm:text-3xl">{opening.title}</span>
-          <span className="mt-2 block text-sm text-ink/65">{opening.team}</span>
-        </span>
-        <RowDetail label="Commitment">{opening.availability}</RowDetail>
-        <RowDetail label="Location">{opening.location}</RowDetail>
-        <span className="flex items-center gap-3 text-[15px] leading-6 text-ink/75 lg:justify-center">
-          <span className="w-28 shrink-0 text-ink/65 lg:sr-only">Type</span>
-          <span className="rounded-full border border-ink/25 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.12em] whitespace-nowrap text-ink uppercase">
-            {ROLE_TYPE}
-          </span>
-        </span>
-        <span className="flex flex-wrap items-center gap-2 lg:justify-end">
-          {hasDescription ? (
-            <button type="button" onClick={() => setDescribing(true)} className={buttonClassName({ tone: "ghost", size: "compact" })}>
-              View description
+    // `className` must not change with `active`: React would drop the `is-visible` class that RevealObserver adds.
+    <li
+      data-reveal
+      data-active={active}
+      style={revealDelay(index % 3)}
+      className={cn("border-ink/10", large ? cn(CAROUSEL_SLIDE, "max-md:data-[active=false]:invisible") : "border-b")}
+    >
+      {large ? (
+        <div className="grid gap-6 py-6 max-md:flex max-md:h-full max-md:flex-col max-md:justify-between max-md:p-5 sm:py-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12">
+          <div className="min-w-0">
+            <h3 className="text-2xl leading-[1.1] font-extrabold tracking-[-0.035em] text-balance text-ink md:text-4xl">{opening.title}</h3>
+            <p className="mt-4 text-base leading-7 text-ink/65 max-md:text-sm max-md:leading-6">
+              <span className="font-medium text-ink max-md:block">{opening.team}</span>
+              {[opening.availability, opening.location, ROLE_TYPE].map((detail) => (
+                <Fragment key={detail}>
+                  {/* The break opportunity sits after the dot, so each detail wraps as one piece. */}
+                  <span aria-hidden className="mx-2 text-ink/30 max-md:hidden">
+                    ·
+                  </span>{" "}
+                  <span className="whitespace-nowrap max-md:block">
+                    <span className="sr-only">, </span>
+                    {detail}
+                  </span>
+                </Fragment>
+              ))}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 max-md:[&_button]:w-full">
+            {hasDescription ? (
+              <button type="button" onClick={() => setDescribing(true)} className={buttonClassName({ tone: "ghost" })}>
+                View description<span className="sr-only">: {opening.title}</span>
+              </button>
+            ) : null}
+            <button type="button" onClick={() => setApplying(true)} className={buttonClassName({ tone: "accent" })}>
+              Apply<span className="sr-only">: {opening.title}</span>
             </button>
-          ) : null}
-          <button type="button" onClick={() => setApplying(true)} className={buttonClassName({ tone: "accent", size: "compact" })}>
-            Apply
-          </button>
-        </span>
-      </div>
+          </div>
+        </div>
+      ) : (
+        <div className={cn("grid w-full gap-5 py-8", BOARD_ROW)}>
+          <span className="min-w-0 lg:text-center">
+            <span className="block text-2xl leading-tight font-medium tracking-[-0.03em] text-ink sm:text-3xl">{opening.title}</span>
+            <span className="mt-2 block text-sm text-ink/65">{opening.team}</span>
+          </span>
+          <RowDetail label="Commitment">{opening.availability}</RowDetail>
+          <RowDetail label="Location">{opening.location}</RowDetail>
+          <span className="flex items-center gap-3 text-[15px] leading-6 text-ink/75 lg:justify-center">
+            <span className="w-28 shrink-0 text-ink/65 lg:sr-only">Type</span>
+            <span className="rounded-full border border-ink/25 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.12em] whitespace-nowrap text-ink uppercase">
+              {ROLE_TYPE}
+            </span>
+          </span>
+          <span className="flex flex-wrap items-center gap-2 lg:justify-end">
+            {hasDescription ? (
+              <button type="button" onClick={() => setDescribing(true)} className={buttonClassName({ tone: "ghost", size: "compact" })}>
+                View description
+              </button>
+            ) : null}
+            <button type="button" onClick={() => setApplying(true)} className={buttonClassName({ tone: "accent", size: "compact" })}>
+              Apply
+            </button>
+          </span>
+        </div>
+      )}
 
       <Dialog open={describing} onOpenChange={setDescribing}>
         <DialogContent className="max-h-[min(44rem,calc(100dvh-2rem))] max-w-4xl">
@@ -191,7 +231,16 @@ function OpeningRow({ opening, index }: { opening: VolunteerOpening; index: numb
   );
 }
 
-export function VolunteerOpenings({ openings }: { openings: readonly VolunteerOpening[] }) {
+/** Below `md` the large rows stack in one cell, so the carousel keeps the height of the tallest role as it changes. */
+const CAROUSEL_SLIDE = "max-md:rounded-[22px] max-md:border max-md:[grid-area:1/1] md:border-b";
+const CAROUSEL_BUTTON =
+  "inline-flex size-12 items-center justify-center rounded-full text-ink ring-1 ring-ink/25 transition-transform active:scale-95";
+
+/** `large` sets each role as an oversized row for the home page; otherwise the openings are a column board. */
+export function VolunteerOpenings({ openings, large = false }: { openings: readonly VolunteerOpening[]; large?: boolean }) {
+  const [shown, setShown] = useState(0);
+  const step = (delta: number) => setShown((current) => (current + delta + openings.length) % openings.length);
+
   if (openings.length === 0) {
     return (
       <p data-reveal className="mt-10 max-w-xl border-t border-ink/10 pt-8 text-[15px] leading-7 text-ink/70">
@@ -202,25 +251,44 @@ export function VolunteerOpenings({ openings }: { openings: readonly VolunteerOp
 
   return (
     <div className="mt-10">
-      <div
-        aria-hidden
-        className={cn(
-          "hidden border-y border-ink/10 py-3 text-[11px] font-bold tracking-[0.14em] text-ink/65 uppercase",
-          BOARD_ROW,
-        )}
-      >
-        <span className="text-center">Role</span>
-        <span className="text-center">Commitment</span>
-        <span className="text-center">Location</span>
-        <span className="text-center">Type</span>
-        <span />
-      </div>
+      {large ? null : (
+        <div
+          aria-hidden
+          className={cn(
+            "hidden border-y border-ink/10 py-3 text-[11px] font-bold tracking-[0.14em] text-ink/65 uppercase",
+            BOARD_ROW,
+          )}
+        >
+          <span className="text-center">Role</span>
+          <span className="text-center">Commitment</span>
+          <span className="text-center">Location</span>
+          <span className="text-center">Type</span>
+          <span />
+        </div>
+      )}
 
-      <ul aria-label="Open volunteer roles" className="max-lg:border-t max-lg:border-ink/10">
+      <ul
+        aria-label="Open volunteer roles"
+        className={cn("border-ink/10", large ? "max-md:grid md:border-t" : "max-lg:border-t")}
+      >
         {openings.map((opening, index) => (
-          <OpeningRow key={opening.slug} opening={opening} index={index} />
+          <OpeningRow key={opening.slug} opening={opening} index={index} large={large} active={index === shown % openings.length} />
         ))}
       </ul>
+      {large && openings.length > 1 ? (
+        <div className="mt-5 flex items-center justify-between md:hidden">
+          <button type="button" aria-label="Previous role" className={CAROUSEL_BUTTON} onClick={() => step(-1)}>
+            <ChevronLeft aria-hidden className="size-6" />
+          </button>
+          <p aria-live="polite" className="text-sm font-medium text-ink/65 tabular-nums">
+            <span className="sr-only">Role </span>
+            {(shown % openings.length) + 1} of {openings.length}
+          </p>
+          <button type="button" aria-label="Next role" className={CAROUSEL_BUTTON} onClick={() => step(1)}>
+            <ChevronRight aria-hidden className="size-6" />
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

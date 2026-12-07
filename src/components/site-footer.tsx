@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { EVENTS_LINK, GET_INVOLVED, LEGAL_LINKS, NAV_LINKS, SOCIAL_LINKS, TAGLINE } from "@/content/site";
+import { ABOUT_PAGES, EVENTS_LINK, GET_INVOLVED, LEGAL_LINKS, NAV_LINKS, SOCIAL_LINKS, TAGLINE } from "@/content/site";
 import { ThemeToggle } from "./motion";
 import { Wordmark } from "./site-header";
 import { Container, Eyebrow } from "./ui";
@@ -14,10 +14,10 @@ function FooterColumn({ title, children }: { title: string; children: ReactNode 
   );
 }
 
-const FOOTER_LINKS = new Map([...NAV_LINKS, EVENTS_LINK, GET_INVOLVED].map((link) => [link.label, link]));
+const FOOTER_LINKS = new Map([...NAV_LINKS, ...ABOUT_PAGES, EVENTS_LINK, GET_INVOLVED].map((link) => [link.label, link]));
 
 const LINK_GROUPS = [
-  { title: "About", labels: ["About", "Impact", "Blog", "Gallery"] },
+  { title: "About", labels: ["About", "Our story", "Impact", "Resources", "Gallery"] },
   { title: "Students", labels: ["Programmes", "Events", "Get started"] },
   { title: "Get involved", labels: ["Support us", "Contact"] },
 ];
@@ -117,7 +117,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 text-xs text-ink/65 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 text-xs text-ink/65 max-sm:items-center max-sm:text-center sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} IHSAAN. All rights reserved.{" "}
             <span className="block max-sm:mt-1 sm:inline">
@@ -127,7 +127,7 @@ export function SiteFooter() {
               </Link>
             </span>
           </p>
-          <div className="flex items-center gap-6 max-sm:flex-wrap max-sm:gap-y-0">
+          <div className="flex items-center gap-6 max-sm:flex-wrap max-sm:justify-center max-sm:gap-y-0">
             <nav aria-label="Legal" className="flex gap-6">
               {LEGAL_LINKS.map((link) => (
                 <Link key={link.href} href={link.href} className="hover:text-ink max-sm:inline-flex max-sm:whitespace-nowrap max-sm:min-h-11 max-sm:items-center">

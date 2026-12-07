@@ -31,8 +31,10 @@ export function Wordmark({ className }: { className?: string }) {
   );
 }
 
-const navLinkClass =
-  "relative rounded-xl px-2.5 py-2 text-sm whitespace-nowrap font-semibold tracking-[0.08em] uppercase transition-colors";
+/** One type style for the desktop bar and its dropdowns. */
+const navTextClass = "text-sm font-semibold tracking-[0.08em] whitespace-nowrap uppercase";
+
+const navLinkClass = cn("relative rounded-xl px-2.5 py-2 transition-colors", navTextClass);
 
 /** `open` lives in the header so opening one dropdown closes the other instead of stacking them. */
 function DesktopNavItem({
@@ -142,7 +144,8 @@ function DesktopNavItem({
                   scroll={false}
                   aria-current={childActive ? "page" : undefined}
                   className={cn(
-                    "block rounded-xl px-3.5 py-2.5 text-sm font-semibold tracking-[-0.01em] transition-colors",
+                    "block rounded-xl px-3.5 py-2.5 transition-colors",
+                    navTextClass,
                     childActive ? "bg-ink/10 text-ink" : "text-ink/75 hover:bg-ink/5 hover:text-ink",
                   )}
                   onClick={() => setOpen(false)}
@@ -161,7 +164,8 @@ function DesktopNavItem({
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState<string | null>(null);
+  // `undefined` means "follow the current page": its section opens by default, and a tap can still close it.
+  const [expanded, setExpanded] = useState<string | null | undefined>(undefined);
   const [menu, setMenu] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const scrollTarget = useRef<string | null>(null);
@@ -175,7 +179,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     setOpen(false);
-    setExpanded(null);
+    setExpanded(undefined);
     setMenu(null);
   }, [pathname]);
 
@@ -301,11 +305,16 @@ export function SiteHeader() {
           open ? "grid-rows-[1fr] border-b border-ink/10" : "grid-rows-[0fr]",
         )}
       >
-        <nav id="mobile-nav" aria-label="Mobile primary" className="overflow-hidden" inert={!open}>
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile primary"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain sm:max-h-[calc(100dvh-4.75rem)]"
+          inert={!open}
+        >
           <div className="w-full px-5 pt-2 pb-5 sm:px-10">
             {NAV_LINKS.map((item) => {
               const children = item.children;
-              const showChildren = Boolean(children?.length) && (expanded === item.href || itemIsActive(pathname, item));
+              const showChildren = Boolean(children?.length) && (expanded === undefined ? itemIsActive(pathname, item) : expanded === item.href);
 
               if (!children?.length) {
                 return (
@@ -338,7 +347,7 @@ export function SiteHeader() {
                       aria-expanded={showChildren}
                       aria-controls={`mobile-sub-${item.href.slice(1)}`}
                       aria-label={`${showChildren ? "Hide" : "Show"} ${item.label} links`}
-                      onClick={() => setExpanded((value) => (value === item.href ? null : item.href))}
+                      onClick={() => setExpanded(showChildren ? null : item.href)}
                     >
                       <svg
                         width="12"
@@ -358,24 +367,31 @@ export function SiteHeader() {
                       </svg>
                     </button>
                   </div>
-                  <ul
-                    id={`mobile-sub-${item.href.slice(1)}`}
-                    hidden={!showChildren}
-                    className="space-y-1 pb-3 pl-3"
+                  <div
+                    className={cn(
+                      "grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                      showChildren ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                    )}
                   >
-                    {children.map((child) => (
-                      <li key={`${child.href}-${child.label}`}>
-                        <Link
-                          href={child.href}
-                          scroll={false}
-                          onClick={() => setOpen(false)}
-                          className="block rounded-xl px-3 py-2 text-base font-medium text-ink/75 hover:bg-ink/5 hover:text-ink"
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                    <ul
+                      id={`mobile-sub-${item.href.slice(1)}`}
+                      inert={!showChildren}
+                      className="min-h-0 space-y-1 overflow-hidden pl-3"
+                    >
+                      {children.map((child, index) => (
+                        <li key={`${child.href}-${child.label}`} className={index === children.length - 1 ? "pb-3" : undefined}>
+                          <Link
+                            href={child.href}
+                            scroll={false}
+                            onClick={() => setOpen(false)}
+                            className="block rounded-xl px-3 py-2 text-base font-medium text-ink/75 hover:bg-ink/5 hover:text-ink"
+                          >
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               );
             })}

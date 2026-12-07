@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { GET_INVOLVED, MISSION } from "@/content/site";
 import {
   ENGAGEMENT,
   FLYWHEEL,
@@ -15,9 +14,8 @@ import {
 import { getProgrammePage } from "@/content/programmes";
 import { cn } from "@/lib/utils";
 import { CountUp, ScrollWords } from "./motion";
-import { BAND_ACTIONS, BAND_INTRO, BAND_ROW, BAND_TITLE, PhotoBand } from "./sections";
+import { ClosingCta } from "./sections";
 import {
-  ButtonLink,
   displayClass,
   PhotoFrame,
   revealDelay,
@@ -29,7 +27,7 @@ import {
 /** Why the work exists, as one scroll-lit statement. The figures behind it are on the About page. */
 export function GapChapter() {
   return (
-    <Section labelledBy="gap-title" className="py-16 sm:py-36">
+    <Section labelledBy="gap-title">
       <h2
         id="gap-title"
         className={cn("max-w-5xl text-3xl leading-[1.15] sm:text-5xl sm:leading-[1.1] lg:text-[3.5rem]", displayClass)}
@@ -43,7 +41,7 @@ export function GapChapter() {
 /** The mission, then the seven steps from a first question to a first offer beside one photograph. */
 export function PathwayChapter() {
   return (
-    <Section labelledBy="pathway-title" className="pt-0 sm:pt-0">
+    <Section labelledBy="pathway-title">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1fr] lg:gap-16">
         <PhotoFrame src={IMPACT_PHOTOS.pathway.src} alt={IMPACT_PHOTOS.pathway.alt} sticky />
         <div>
@@ -51,9 +49,6 @@ export function PathwayChapter() {
             <SectionTitle id="pathway-title">
               One pathway from first question to first offer
             </SectionTitle>
-            <p className="mt-6 max-w-xl text-[15px] leading-7 text-ink/70">
-              IHSAAN works exactly in the gap between education and employment. {MISSION}
-            </p>
           </div>
           <ol className="mt-10 border-t border-ink/10">
             {PATHWAY.map((step, index) => (
@@ -84,13 +79,9 @@ export function PathwayChapter() {
 /** Reach, equip, return as three photo cards, built like the home page's involvement panels. */
 export function FlywheelChapter() {
   return (
-    <Section labelledBy="flywheel-title" className="pt-0 sm:pt-0">
-      <SectionHeading
-        id="flywheel-title"
-        title="Reach. Equip. Return."
-        aside="Rooted in faith, excellence and service. Each student we equip opens doors for the next."
-      />
-      <ul className="mt-12 grid gap-4 lg:grid-cols-3">
+    <Section labelledBy="flywheel-title">
+      <SectionHeading id="flywheel-title" title="Reach. Equip. Return." />
+      <ul className="mt-10 grid gap-4 lg:grid-cols-3">
         {FLYWHEEL.map((stage, index) => (
           <li key={stage.title} data-reveal style={revealDelay(index)}>
             <article className="group relative isolate flex h-full min-h-[28rem] flex-col justify-end overflow-hidden rounded-[28px] bg-night-2 p-6 sm:p-8 lg:min-h-[36rem]">
@@ -131,7 +122,7 @@ export function TractionChapter() {
   return (
     <Section labelledBy="traction-title">
       <SectionHeading id="traction-title" title="Student engagement tripled in a year" />
-      <div className="mt-12 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+      <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div data-reveal className="flex flex-col">
           <ul className="flex flex-1 flex-col border-t border-ink/10">
             {ENGAGEMENT.map((year) => (
@@ -174,13 +165,9 @@ export function TractionChapter() {
 /** Four outcomes as an editorial list beside one photograph. Each links to the programme page that shows the student's words. */
 export function StoriesChapter() {
   return (
-    <Section labelledBy="stories-title" className="pt-0 sm:pt-0">
-      <SectionHeading
-        id="stories-title"
-        title="From programmes to offers"
-        aside="Students are turning IHSAAN programmes into offers, from trainee solicitor roles to Spring Weeks."
-      />
-      <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:gap-16">
+    <Section labelledBy="stories-title">
+      <SectionHeading id="stories-title" title="From programmes to offers" />
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:gap-16">
         <div>
           <ol className="border-t border-ink/10">
             {STORIES.map((story, index) => {
@@ -211,38 +198,7 @@ export function StoriesChapter() {
   );
 }
 
-const CLOSING_LINES = ["Let's close", "the gap", "together."] as const;
-
-/** The close, built like the home closing call to action, with the proposal's contact. */
+/** The close, built like the home closing call to action. */
 export function ImpactClosing() {
-  return (
-    <PhotoBand image={IMPACT_PHOTOS.closing.src} labelledBy="impact-cta-title">
-      <h2 id="impact-cta-title" className={BAND_TITLE}>
-        {CLOSING_LINES.map((line, index) => (
-          <span key={line} className="block">
-            {line}
-            {index < CLOSING_LINES.length - 1 ? " " : null}
-          </span>
-        ))}
-      </h2>
-      <div className={BAND_ROW}>
-        <p className={BAND_INTRO}>
-          Partner with IHSAAN, mentor a student or bring your organisation to the next conference. Samir Sidat, Chief
-          Executive Officer:{" "}
-          <a href="mailto:ceo.ihsaan@fosis.org.uk" className="font-medium text-cream underline underline-offset-4">
-            ceo.ihsaan@fosis.org.uk
-          </a>
-          .
-        </p>
-        <div className={BAND_ACTIONS}>
-          <ButtonLink href="/contact" tone="white">
-            Partner with us
-          </ButtonLink>
-          <ButtonLink href={GET_INVOLVED.href} tone="light-outline">
-            Get started
-          </ButtonLink>
-        </div>
-      </div>
-    </PhotoBand>
-  );
+  return <ClosingCta title="Let's close the gap together" />;
 }

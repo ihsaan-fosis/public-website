@@ -7,7 +7,7 @@
  */
 export const LEGACY_PAGES = [
   { page: "home", destination: "/", permanent: true },
-  { page: "who-we-are", destination: "/about", permanent: true },
+  { page: "who-we-are", destination: "/our-story", permanent: true },
   { page: "get-involved", destination: "/start", permanent: true },
   { page: "career-conferences", destination: "/programmes/career-conferences", permanent: true },
   { page: "faithful-talent", destination: "/programmes/summer-internships", permanent: true },

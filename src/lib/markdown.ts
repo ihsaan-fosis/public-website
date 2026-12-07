@@ -1,18 +1,16 @@
 import {
+  ABOUT_PAGES,
   CONTACT_EMAIL,
   FAQS,
   GET_INVOLVED,
-  INVOLVEMENT_ROUTES,
   MEMBER_PORTAL,
+  MEMBER_PORTAL_EVENTS_URL,
   MEMBER_PORTAL_SIGNUP,
   MISSION,
   NAV_LINKS,
-  OFFERS,
-  PARTNER_TIERS,
   PROFESSIONALS_LINK,
   SOCIAL_LINKS,
   TAGLINE,
-  VISION,
 } from "../content/site";
 import { PRODUCTION_ORIGIN } from "./site";
 
@@ -29,37 +27,24 @@ export function homeMarkdown(): string {
   return [
     `# ${TAGLINE}`,
     MISSION,
-    [link(MEMBER_PORTAL_SIGNUP.label, GET_INVOLVED.href), link("Are you a professional?", PROFESSIONALS_LINK.href)]
+    [link("Are you a professional?", PROFESSIONALS_LINK.href), link(MEMBER_PORTAL_SIGNUP.label, GET_INVOLVED.href)]
       .map((item) => `- ${item}`)
       .join("\n"),
-    section("Our vision", VISION),
-    section(
-      "Explore what we offer",
-      OFFERS.map((offer) => `- ${link(offer.title, offer.href)}`).join("\n"),
-      link("All programmes", "/programmes"),
-    ),
-    section(
-      "Find your place at IHSAAN",
-      "Students, professionals and organisations all have a part to play in IHSAAN's work.",
-      ...INVOLVEMENT_ROUTES.map((route) => `### ${route.title}\n\n${route.body}\n\n${link(route.cta.label, route.cta.href)}`),
-    ),
-    section(
-      "Professional Backgrounds Across Our Events",
-      ...PARTNER_TIERS.map((tier) => `### ${tier.name}\n\n${tier.partners.map(({ name }) => `- ${name}`).join("\n")}`),
-    ),
-    section("Moments from our programmes", link("View the gallery", "/gallery")),
+    section("Events", link("All events in the member portal", MEMBER_PORTAL_EVENTS_URL)),
+    section("Articles and blogs", link("All writing", "/resources")),
     section(
       "Frequently asked questions",
       ...FAQS.map((faq) => [`### ${faq.question}`, faq.answer, ...(faq.cta ? [link(faq.cta.label, faq.cta.href)] : [])].join("\n\n")),
     ),
+    section("Still have questions?", link("Contact the team", "/contact")),
     section(
-      "Start your career journey with IHSAAN.",
+      "Start your career journey",
       "Programmes, mentors and opportunities for Muslim students across the UK and Ireland.",
-      `- ${link("Apply now", GET_INVOLVED.href)}\n- ${link("Contact us", "/contact")}`,
+      `- ${link("Contact us", "/contact")}\n- ${link("Apply now", GET_INVOLVED.href)}`,
     ),
     section(
       "Site",
-      [...NAV_LINKS, MEMBER_PORTAL].map(({ label, href }) => `- ${link(label, href)}`).join("\n"),
+      [...NAV_LINKS, ...ABOUT_PAGES, MEMBER_PORTAL].map(({ label, href }) => `- ${link(label, href)}`).join("\n"),
       `Email: ${CONTACT_EMAIL}`,
       SOCIAL_LINKS.map(({ label, href }) => `- ${link(label, href)}`).join("\n"),
     ),

@@ -1,37 +1,35 @@
 import type { Metadata } from "next";
-import { ChallengeAnswer } from "@/components/challenge-answer";
-import {
-  PurposeChapter,
-  StoryContinues,
-  TeamChapter,
-  ValuesChapter,
-  WhoChapter,
-} from "@/components/story";
-import { PhotoHero } from "@/components/ui";
+import { PhotoCards } from "@/components/photo-cards";
+import { ClosingCta } from "@/components/sections";
+import { PhotoHero, Section, SectionHeading } from "@/components/ui";
+import { ABOUT_PAGES } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Story",
+  title: "About",
   description:
-    "Discover how IHSAAN helps Muslim students across the UK and Ireland access mentorship, networks and faith-conscious career opportunities.",
+    "Get to know IHSAAN: our story and moments from our programmes for Muslim students across the UK and Ireland.",
   path: "/about",
-  socialDescription: "IHSAAN unlocks Muslim student talent through mentorship, networks and career opportunities.",
+  socialDescription: "IHSAAN's story and gallery.",
 });
 
 export default function AboutPage() {
   return (
     <>
       <PhotoHero
-        image="/media/gallery/networking-hall.webp"
-        title="Our story."
-        intro="Talent is everywhere. Opportunity should be too. Here is who stands behind IHSAAN, and what we stand for."
+        image="/media/gallery/conference-lecture-panel.webp"
+        title="About IHSAAN"
+        intro="Who we are and moments from our programmes."
       />
-      <ChallengeAnswer />
-      <WhoChapter />
-      <PurposeChapter />
-      <ValuesChapter />
-      <TeamChapter />
-      <StoryContinues />
+
+      <div className="page-flow">
+        <Section labelledBy="about-pages-title">
+          <SectionHeading id="about-pages-title" title="Get to know us" />
+          <PhotoCards cards={ABOUT_PAGES.map(({ label, ...page }) => ({ ...page, title: label }))} />
+        </Section>
+      </div>
+
+      <ClosingCta title="Become part of IHSAAN" />
     </>
   );
 }

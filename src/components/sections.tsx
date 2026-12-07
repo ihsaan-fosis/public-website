@@ -5,7 +5,6 @@ import {
   FAQS,
   GALLERY_PREVIEW,
   GET_INVOLVED,
-  INVOLVEMENT_ROUTES,
   OFFERS,
   PARTNER_TIERS,
   type CarouselPartner,
@@ -13,7 +12,7 @@ import {
 } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { MarqueeGroup } from "./motion";
-import { Container, ButtonLink, revealDelay, Section, SectionHeading, SectionTitle } from "./ui";
+import { Container, ButtonLink, displayClass, revealDelay, Section, SectionFooterAction, SectionHeading, SectionTitle } from "./ui";
 
 /** One list, two layouts: a scannable row list on phones, and from tablet width the tall cards of the pinned rail (globals.css `.hscroll`). */
 function OfferSlide({ offer, index }: { offer: Offer; index: number }) {
@@ -60,11 +59,19 @@ function OfferSlide({ offer, index }: { offer: Offer; index: number }) {
 }
 
 export function ProgrammesCarousel({ action }: { action?: ReactNode }) {
+  const actions = (
+    <>
+      {action}
+      <ButtonLink href="/programmes" tone="accent">
+        All programmes
+      </ButtonLink>
+    </>
+  );
   return (
     <section
       id="programmes"
       aria-labelledby="programmes-title"
-      className="hscroll relative py-14 sm:py-28 md:[--hscroll-length:360svh] lg:[--hscroll-length:300svh]"
+      className="hscroll relative md:[--hscroll-length:360svh] lg:[--hscroll-length:300svh]"
     >
       <div className="hscroll-sticky">
         <Container className="shrink-0">
@@ -72,14 +79,7 @@ export function ProgrammesCarousel({ action }: { action?: ReactNode }) {
             id="programmes-title"
             title="Explore what we offer"
             reveal={false}
-            action={
-              <div className="flex flex-wrap gap-3">
-                {action}
-                <ButtonLink href="/programmes" tone="ghost">
-                  All programmes
-                </ButtonLink>
-              </div>
-            }
+            action={actions}
           />
           <div aria-hidden className="mt-8 h-px w-full bg-ink/10 max-md:hidden">
             <div className="hscroll-progress h-full bg-ink/60" />
@@ -94,6 +94,9 @@ export function ProgrammesCarousel({ action }: { action?: ReactNode }) {
             </ul>
           </div>
         </div>
+        <Container className="shrink-0 md:hidden">
+          <SectionFooterAction>{actions}</SectionFooterAction>
+        </Container>
       </div>
     </section>
   );
@@ -127,14 +130,14 @@ export function GalleryParallax({ action, showHeading = true }: { action?: React
   return (
     <section
       {...(showHeading ? { "aria-labelledby": "gallery-title" } : { "aria-label": "Moments from our programmes" })}
-      className="relative overflow-clip py-14 sm:py-28"
+      className="relative overflow-clip"
     >
       {showHeading ? (
         <Container className="relative z-10">
           <SectionHeading id="gallery-title" title="Moments from our programmes" action={action} />
         </Container>
       ) : null}
-      <div className={cn("grid grid-cols-2 gap-3 px-2 sm:grid-cols-3 sm:gap-4 sm:px-3", showHeading && "mt-14")}>
+      <div className={cn("grid grid-cols-2 gap-3 px-2 sm:grid-cols-3 sm:gap-4 sm:px-3", showHeading && "mt-10")}>
         {columns.map((photos, column) => (
           <ul
             key={GALLERY_DRIFT[column].from}
@@ -160,41 +163,12 @@ export function GalleryParallax({ action, showHeading = true }: { action?: React
           </ul>
         ))}
       </div>
+      {action ? (
+        <Container className="relative z-10">
+          <SectionFooterAction>{action}</SectionFooterAction>
+        </Container>
+      ) : null}
     </section>
-  );
-}
-
-export function InvolvementPanels() {
-  return (
-    <ul className="grid gap-4 lg:grid-cols-3">
-      {INVOLVEMENT_ROUTES.map((route, index) => (
-        <li key={route.title} data-reveal style={revealDelay(index)}>
-          <article className="group relative isolate flex h-full min-h-[28rem] flex-col justify-end overflow-hidden rounded-[28px] bg-night-2 p-6 pt-44 sm:min-h-[34rem] sm:p-8 lg:min-h-[40rem]">
-            <Image
-              src={route.photo.src}
-              alt={route.photo.alt}
-              fill
-              sizes="(min-width: 1280px) 416px, (min-width: 1024px) 31vw, 100vw"
-              className="-z-20 object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
-            />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/95 via-night/70 to-night/10" />
-            <span
-              aria-hidden
-              className="absolute top-4 right-6 text-[5.5rem] leading-none font-extrabold tracking-[-0.06em] text-cream/20 transition-colors duration-700 group-hover:text-cream/40"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h3 className="text-3xl font-extrabold tracking-[-0.035em] text-cream sm:text-4xl">{route.title}</h3>
-            <p className="mt-3 max-w-sm text-sm leading-6 text-cream/80 lg:min-h-36 xl:min-h-24">{route.body}</p>
-            <div className="mt-7">
-              <ButtonLink href={route.cta.href} external={route.cta.external} tone="white">
-                {route.cta.label}
-              </ButtonLink>
-            </div>
-          </article>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -213,9 +187,19 @@ function PartnerTile({ partner, duplicate }: { partner: CarouselPartner; duplica
         width={partner.width}
         height={partner.height}
         loading="lazy"
-        className="partner-logo"
+        className={cn("partner-logo", partner.darkSrc && "dark:hidden")}
         data-opaque={partner.opaque}
       />
+      {partner.darkSrc ? (
+        <img
+          src={partner.darkSrc}
+          alt={partner.name}
+          width={partner.width}
+          height={partner.height}
+          loading="lazy"
+          className="partner-logo hidden dark:block"
+        />
+      ) : null}
     </a>
   );
 }
@@ -251,7 +235,7 @@ export function MarqueeRow({ partners, reverse = false }: { partners: readonly C
 
 export function PartnersSection() {
   return (
-    <section aria-labelledby="partners-title" className="relative py-14 sm:py-28">
+    <section aria-labelledby="partners-title" className="relative">
       <MarqueeGroup
         title={
           <div data-reveal>
@@ -261,7 +245,7 @@ export function PartnersSection() {
           </div>
         }
       >
-        <div data-reveal className="space-y-3">
+        <div data-reveal className="partner-colour space-y-3">
           {PARTNER_TIERS.map((tier, index) => (
             <div key={tier.name}>
               <h3 className="sr-only">{tier.name}</h3>
@@ -282,21 +266,15 @@ export function FaqSection() {
           <SectionTitle id="faq-title" className="[&>h2]:text-black dark:[&>h2]:text-ink">
             Frequently asked questions
           </SectionTitle>
-          <p className="mt-5 max-w-sm text-base leading-7 text-black/80 dark:text-ink/80">
-            Straight answers to the questions students and partners ask us most. Can&apos;t find yours? Use Contact us below and the team will get back to you.
-          </p>
-          <ButtonLink href="/contact" tone="accent" className="mt-8">
-            Contact us
-          </ButtonLink>
         </div>
         <div data-reveal style={revealDelay(1)} className="border-t border-ihsaan-blue/15">
           {FAQS.map((faq, index) => (
             <details key={faq.question} name="faq" open={index === 0} className="group border-b border-ihsaan-blue/15">
-              <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-lg font-medium text-black sm:text-xl dark:text-ink transition-colors hover:text-ihsaan-light-blue">
+              <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-lg font-medium text-black sm:text-xl dark:text-ink">
                 {faq.question}
                 <span
                   aria-hidden
-                  className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-ihsaan-blue/10 text-ihsaan-blue transition-all duration-300 group-open:rotate-180 group-open:bg-ihsaan-blue group-open:text-white dark:bg-ihsaan-light-blue/20 dark:text-ihsaan-light-blue dark:group-open:bg-ihsaan-light-blue dark:group-open:text-black before:absolute before:h-px before:w-3 before:bg-current after:absolute after:h-3 after:w-px after:bg-current after:transition-transform after:duration-300 group-open:after:scale-y-0"
+                  className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-ihsaan-blue/10 text-ihsaan-blue transition-all duration-300 group-open:rotate-180 group-open:bg-ihsaan-blue group-open:text-white dark:bg-white dark:text-night dark:group-open:bg-white dark:group-open:text-night before:absolute before:h-px before:w-3 before:bg-current after:absolute after:h-3 after:w-px after:bg-current after:transition-transform after:duration-300 group-open:after:scale-y-0"
                 />
               </summary>
               <div className="max-w-2xl pr-12 pb-7">
@@ -315,16 +293,7 @@ export function FaqSection() {
   );
 }
 
-/** PhotoBand copy follows the photo hero: a large stacked headline bottom-left, then the intro and actions on one row beneath it. */
-export const BAND_TITLE =
-  "hero-title-editorial hero-title-photo max-sm:text-[9.5vw]! leading-[1.08] font-extrabold tracking-[-0.03em] text-cream lg:max-w-6xl lg:text-balance";
-export const BAND_ROW =
-  "mt-6 flex flex-col items-start gap-6 sm:mt-8 lg:mt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:[&>*:not(p)]:shrink-0";
-/** Closing-card buttons share one width (the widest label) on larger screens and stack at the full card width on phones. */
-export const BAND_ACTIONS = "grid w-full auto-cols-fr gap-3 sm:w-auto sm:grid-flow-col";
-export const BAND_INTRO = "max-w-sm text-[15px] leading-6 text-cream/70 sm:text-sm lg:max-w-xl lg:text-[17px] lg:leading-7";
-
-/** Inset full-bleed photo band for the closing call to action. */
+/** Inset full-bleed photo band within a page. Closing calls to action use `ClosingCta`. */
 export function PhotoBand({
   image,
   children,
@@ -361,36 +330,37 @@ export function PhotoBand({
   );
 }
 
-const CTA_LINES = ["Start your", "career journey", "with IHSAAN."] as const;
-
-/** Each page closes on its own photograph, so the same photo does not end every route. */
-export function ClosingCta({ image }: { image: string }) {
+/** The closing call to action: a big title with the same two actions on every page, on the page background. The section above sets the top gap. */
+export function ClosingCta({
+  title,
+  getStarted = GET_INVOLVED,
+}: {
+  /** Written for the page, so each close follows from what the visitor just read. */
+  title: string;
+  /** Override only where the default would link a page to itself. */
+  getStarted?: { href: string; external?: boolean };
+}) {
   return (
-    <PhotoBand image={image} labelledBy="cta-title">
-      <h2
-        id="cta-title"
-        className={BAND_TITLE}
-      >
-        {CTA_LINES.map((line, index) => (
-          <span key={line} className="block">
-            {line}
-            {index < CTA_LINES.length - 1 ? " " : null}
-          </span>
-        ))}
-      </h2>
-      <div className={BAND_ROW}>
-        <p className={BAND_INTRO}>
-          Programmes, mentors and opportunities for Muslim students across the UK and Ireland.
-        </p>
-        <div className={BAND_ACTIONS}>
-          <ButtonLink href={GET_INVOLVED.href} tone="white">
-            Apply now
-          </ButtonLink>
-          <ButtonLink href="/contact" tone="light-outline">
-            Contact us
-          </ButtonLink>
+    <section aria-labelledby="cta-title">
+      <Container>
+        <div data-reveal className="pb-section text-center">
+          <h2
+            id="cta-title"
+            className={cn("mx-auto max-w-4xl text-[2.4rem] leading-[1.05] text-balance sm:text-6xl lg:text-[4.5rem]", displayClass)}
+          >
+            {title}
+          </h2>
+          <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10">
+            <ButtonLink href="/programmes" tone="ghost">
+              Explore programmes
+            </ButtonLink>
+            <ButtonLink href={getStarted.href} external={getStarted.external} tone="accent">
+              Get started
+            </ButtonLink>
+          </div>
         </div>
-      </div>
-    </PhotoBand>
+      </Container>
+    </section>
   );
 }
+

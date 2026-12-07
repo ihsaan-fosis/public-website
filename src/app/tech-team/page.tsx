@@ -51,22 +51,24 @@ export default function TechTeamPage() {
     <>
       <PhotoHero
         image="/media/gallery/hackathon-laptop.webp"
-        title="IHSAAN Tech Team."
+        title="IHSAAN Tech Team"
         intro="The people who design, build and look after IHSAAN's websites and digital tools."
       />
 
-      <Section labelledBy="tech-team-title">
-        <SectionHeading id="tech-team-title" title="The builders" />
-        <ul className="mt-12 flex flex-wrap gap-x-12 gap-y-4 sm:gap-y-6">
-          {TECH_TEAM.map((member, index) => (
-            <li key={member.name} data-reveal style={revealDelay(index % 5)}>
-              <MemberName member={member} />
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <div className="page-flow">
+        <Section labelledBy="tech-team-title">
+          <SectionHeading id="tech-team-title" title="The builders" />
+          <ul className="mt-10 flex flex-wrap gap-x-12 gap-y-4 sm:gap-y-6">
+            {TECH_TEAM.map((member, index) => (
+              <li key={member.name} data-reveal style={revealDelay(index % 5)}>
+                <MemberName member={member} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </div>
 
-      <ClosingCta image="/media/gallery/hackathon-three.webp" />
+      <ClosingCta title="Built for students like you" />
     </>
   );
 }

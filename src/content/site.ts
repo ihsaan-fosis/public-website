@@ -20,33 +20,85 @@ export type NavItem = NavLink & { children?: readonly NavLink[] };
 
 /** Programme detail pages in the Programmes dropdown. Overview stays on the parent link. */
 export const PROGRAMME_NAV_LINKS: readonly NavLink[] = [
+  { href: "/programmes/summer-internships", label: "Summer Internship Programme" },
   { href: "/programmes/career-conferences", label: "Career Conferences" },
   { href: "/programmes/hackathons", label: "Hackathons" },
-  { href: "/programmes/insight-events", label: "Insight Events" },
   { href: "/programmes/mentorship", label: "Mentorship" },
-  { href: "/programmes/summer-internships", label: "Summer Internship Programme" },
+  { href: "/programmes/insight-events", label: "Insight Events" },
   { href: "/programmes/webinars-workshops", label: "Webinars & Workshops" },
 ];
 
+/** Pages in the About dropdown, each also a card on the `/about` overview. */
+export const ABOUT_PAGES: readonly (NavLink & { summary: string; photo: { src: string; alt: string } })[] = [
+  {
+    href: "/our-story",
+    label: "Our story",
+    summary: "Why IHSAAN exists, what we stand for and the people behind it.",
+    photo: { src: "/media/gallery/networking-hall.webp", alt: "Students networking in the hall at an IHSAAN career conference" },
+  },
+  {
+    href: "/gallery",
+    label: "Gallery",
+    summary: "Moments from our career conferences, hackathons, internships and mentoring programmes.",
+    photo: { src: "/media/gallery/hackathon-team.webp", alt: "A hackathon team smiling beside their project on a laptop" },
+  },
+];
+
+/** Pages in the Support us dropdown, each also a card on the `/support` overview. */
+export const SUPPORT_PAGES: readonly (NavLink & { summary: string; photo: { src: string; alt: string } })[] = [
+  {
+    href: "/support/volunteer",
+    label: "Volunteer",
+    summary: "Give your time to the team and help run programmes for Muslim students.",
+    photo: { src: "/media/gallery/workshop-tables.webp", alt: "Volunteers and students working together at tables" },
+  },
+  {
+    href: "/support/professionals",
+    label: "Professionals and organisations",
+    summary: "Mentor students, join our networks, or partner with us as an organisation.",
+    photo: { src: "/media/gallery/hackathon-mentor.webp", alt: "A mentor advising two students at a laptop during an IHSAAN hackathon" },
+  },
+  {
+    href: "/support/donate",
+    label: "Donate",
+    summary: "Give sadaqah to help Muslim students move from the classroom to a career.",
+    photo: { src: "/media/impact-hd.webp", alt: "Students networking at an IHSAAN event" },
+  },
+];
+
 export const NAV_LINKS: readonly NavItem[] = [
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About", children: ABOUT_PAGES },
   {
     href: "/programmes",
     label: "Programmes",
     children: PROGRAMME_NAV_LINKS,
   },
   { href: "/impact", label: "Impact" },
-  { href: "/blog", label: "Blog" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/support", label: "Support us" },
+  { href: "/resources", label: "Resources" },
+  { href: "/support", label: "Support us", children: SUPPORT_PAGES },
   { href: "/contact", label: "Contact" },
 ];
 
 export const GET_INVOLVED: NavLink = { href: "/start", label: "Get started" };
 
-export const PROFESSIONALS_LINK: NavLink = { href: "/support#professionals", label: "Professionals" };
+export const PROFESSIONALS_LINK: NavLink = { href: "/support/professionals", label: "Professionals" };
 
 export const MEMBER_PORTAL: NavLink = { href: "https://portal.ihsaan.network/sign-in", label: "Member portal" };
+
+export const MEMBER_PORTAL_EVENTS_URL = "https://portal.ihsaan.network/events";
+
+/** Portal sign-in that returns the visitor to this event, where they can register. */
+export const memberPortalEventSignInUrl = (key: string) =>
+  `https://portal.ihsaan.network/sign-in?${new URLSearchParams({ redirect_url: `/events/${encodeURIComponent(key)}` })}`;
+
+/** Portal sign-up and sign-in that both return the visitor to the article they were reading. */
+export const memberPortalArticleUrls = (path: string) => {
+  const query = new URLSearchParams({ redirect_url: path });
+  return {
+    signUp: `https://portal.ihsaan.network/sign-up?${query}`,
+    signIn: `https://portal.ihsaan.network/sign-in?${query}`,
+  };
+};
 
 /** Events live in the member portal. Kept out of `NAV_LINKS` so the primary row stays readable. */
 export const EVENTS_LINK: NavLink = { href: MEMBER_PORTAL.href, label: "Events" };
@@ -82,7 +134,7 @@ export const PROGRAMMES: readonly Programme[] = [
   {
     slug: "summer-internships",
     title: "Summer Internship Programme",
-    photo: { src: "/media/gallery/students-collaborating.webp", alt: "Two students working together on laptops at an IHSAAN programme session", width: 2560, height: 1707 },
+    photo: { src: "/media/gallery/conference-workshop-brief.webp", alt: "A speaker leading a workshop for students at an IHSAAN career conference", width: 1500, height: 2000 },
   },
   {
     slug: "insight-events",
@@ -102,22 +154,29 @@ export const PROGRAMMES: readonly Programme[] = [
   {
     slug: "mentorship",
     title: "Mentorship",
-    photo: { src: "/media/gallery/employer-pitch.webp", alt: "A Redwood Founders representative talking one to one with a student", width: 2000, height: 1500 },
+    // Card filled with the My Muslim Mentor mark from the member portal (`public/partners/mmm-mark.png`).
+    photo: { src: "/media/mmm-mark-card-v3.webp", alt: "My Muslim Mentor mark", width: 1500, height: 2000 },
   },
 ];
 
 export type Offer = { href: string; title: string; photo: Photo };
 
-export const OFFERS: readonly Offer[] = [
-  ...PROGRAMMES.map(({ slug, title, photo }) => ({ href: `/programmes/${slug}`, title, photo })),
-  {
-    href: MEMBER_PORTAL.href,
-    title: "Member Portal",
-    photo: { src: "/media/opp-tracker-hd.webp", alt: "Students working together on a laptop", width: 2741, height: 3713 },
-  },
+/** Home carousel order: the most exciting for a student first. */
+const OFFER_ORDER: readonly Programme["slug"][] = [
+  "summer-internships",
+  "career-conferences",
+  "hackathons",
+  "mentorship",
+  "insight-events",
+  "webinars-workshops",
 ];
 
-export type CarouselPartner = { name: string; href: string; src: string; width: number; height: number; opaque?: boolean };
+export const OFFERS: readonly Offer[] = OFFER_ORDER.map((slug) => {
+  const { title, photo } = PROGRAMMES.find((programme) => programme.slug === slug)!;
+  return { href: `/programmes/${slug}`, title, photo };
+});
+
+export type CarouselPartner = { name: string; href: string; src: string; width: number; height: number; opaque?: boolean; darkSrc?: string };
 
 export type PartnerTier = { name: string; partners: readonly CarouselPartner[] };
 
@@ -125,24 +184,24 @@ export const PARTNER_TIERS: readonly PartnerTier[] = [
   {
     name: "Diamond partners",
     partners: [
-      { name: "Accenture", href: "https://www.accenture.com/", src: "/partners/accenture.png", width: 960, height: 253 },
-      { name: "PwC", href: "https://www.pwc.com/", src: "/partners/pwc.png", width: 500, height: 245 },
+      { name: "Accenture", href: "https://www.accenture.com/", src: "/partners/accenture.png", darkSrc: "/partners/dark/accenture.png", width: 960, height: 253 },
+      { name: "PwC", href: "https://www.pwc.com/", src: "/partners/pwc.png", darkSrc: "/partners/dark/pwc.png", width: 500, height: 245 },
       { name: "Cube Network", href: "https://bio.site/cubenetwork", src: "/partners/cube_network.png", width: 173, height: 168 },
       { name: "Wahed", href: "https://www.wahed.com/", src: "/partners/wahed.png", width: 770, height: 133 },
-      { name: "Deen Developers", href: "https://www.deendevelopers.com/", src: "/partners/deen_developers.png", width: 683, height: 340 },
-      { name: "My Fridays", href: "https://myfridays.com/", src: "/partners/my_fridays.png", width: 552, height: 64 },
-      { name: "Greentech", href: "https://gtaf.org/", src: "/partners/greentech.png", width: 842, height: 209 },
+      { name: "Deen Developers", href: "https://www.deendevelopers.com/", src: "/partners/deen_developers.png", darkSrc: "/partners/dark/deen_developers.png", width: 683, height: 340 },
+      { name: "My Fridays", href: "https://myfridays.com/", src: "/partners/my_fridays.png", darkSrc: "/partners/dark/my_fridays.png", width: 552, height: 64 },
+      { name: "Greentech", href: "https://gtaf.org/", src: "/partners/greentech.png", darkSrc: "/partners/dark/greentech.png", width: 842, height: 209 },
     ],
   },
   {
     name: "Gold partners",
     partners: [
-      { name: "SMBF", href: "https://smbf.global/", src: "/partners/smbf.png", width: 552, height: 154 },
-      { name: "MIPP", href: "https://www.muslimsinpp.org/", src: "/partners/mipp.png", width: 395, height: 168 },
-      { name: "MIRE", href: "https://muslimsinrealestate.co.uk/", src: "/partners/mire.png", width: 1524, height: 398 },
-      { name: "Muslims at Amazon", href: "https://www.aboutamazon.co.uk/", src: "/partners/muslims_at_amazon.png", width: 418, height: 361 },
-      { name: "MTF Finance", href: "https://www.mtf.co.nz/", src: "/partners/mtf_finance.png", width: 738, height: 312 },
-      { name: "National Rail", href: "https://www.nationalrail.co.uk/", src: "/partners/national_rail.png", width: 450, height: 85 },
+      { name: "SMBF", href: "https://smbf.global/", src: "/partners/smbf.png", darkSrc: "/partners/dark/smbf.png", width: 552, height: 154 },
+      { name: "MIPP", href: "https://www.muslimsinpp.org/", src: "/partners/mipp.png", darkSrc: "/partners/dark/mipp.png", width: 395, height: 168 },
+      { name: "MIRE", href: "https://muslimsinrealestate.co.uk/", src: "/partners/mire.png", darkSrc: "/partners/dark/mire.png", width: 1524, height: 398 },
+      { name: "Muslims at Amazon", href: "https://www.aboutamazon.co.uk/", src: "/partners/muslims_at_amazon.png", darkSrc: "/partners/dark/muslims_at_amazon.png", width: 418, height: 361 },
+      { name: "MTF Finance", href: "https://www.mtf.co.nz/", src: "/partners/mtf_finance.png", darkSrc: "/partners/dark/mtf_finance.png", width: 738, height: 312 },
+      { name: "National Rail", href: "https://www.nationalrail.co.uk/", src: "/partners/national_rail.png", darkSrc: "/partners/dark/national_rail.png", width: 450, height: 85 },
       { name: "Wharf Sisters", href: "https://www.instagram.com/wharfsistersnetwork/", src: "/partners/wharf_sisters_network.png", width: 459, height: 138 },
     ],
   },
@@ -161,29 +220,57 @@ export type InvolvementRoute = {
 export const INVOLVEMENT_ROUTES: readonly InvolvementRoute[] = [
   {
     title: "Students",
-    body: "Join career conferences, hackathons and internship programmes, and use free career guides.",
+    body: "Career conferences, hackathons, internships and mentoring for Muslim students.",
     points: ["Career guides & resources", "Professional networks", "Faith-conscious support", "Skills workshops"],
-    cta: { href: "/programmes", label: "Explore programmes" },
+    cta: { href: GET_INVOLVED.href, label: "Get started" },
     photo: { src: "/media/gallery/heritage-hall-audience.webp", alt: "Students watching a partner brief in the heritage hall at an IHSAAN hackathon", width: 2560, height: 1707 },
   },
   {
     title: "Professionals",
-    body: "Join the IHSAAN professional network, mentor Muslim students on My Muslim Mentor and stay connected through the alumni network and WhatsApp community.",
+    body: "Mentor students and join our professional and alumni networks.",
     points: [],
     links: [
       { href: PUBLIC_DESTINATIONS.myMuslimMentorSignup.href, label: "Become a mentor on MMM", external: true },
-      { href: "/support#alumni", label: "Join the alumni network" },
+      { href: "/support/professionals#alumni", label: "Join the alumni network" },
       { href: PUBLIC_DESTINATIONS.whatsappCommunityForm.href, label: "Join the WhatsApp community", external: true },
     ],
-    cta: { href: PUBLIC_DESTINATIONS.professionalNetworkForm.href, label: "Offer your time", external: true },
+    cta: { href: PROFESSIONALS_LINK.href, label: "Offer your time" },
     photo: { src: "/media/gallery/workshop-tables.webp", alt: "Professionals and students working together at tables", width: 2560, height: 1707 },
   },
   {
     title: "Organisations",
-    body: "Partner with IHSAAN to host or sponsor programmes, share opportunities and meet Muslim students and graduates.",
+    body: "Host or sponsor a programme and meet Muslim students and graduates.",
     points: ["Employer access", "Faith-aligned roles", "Mentorship network", "Dedicated programme support"],
-    cta: { href: "/contact", label: "Partner with us" },
+    cta: { href: "/support/professionals#organisations", label: "Host or sponsor" },
     photo: { src: "/media/gallery/employer-stand-redwood.webp", alt: "A Redwood Founders stand at a Midlands careers conference", width: 1920, height: 2560 },
+  },
+  {
+    title: "Corporates",
+    body: "Share internships and graduate roles, and meet Muslim talent at our events.",
+    points: [],
+    cta: { href: "/contact", label: "Talk to the team" },
+    photo: { src: "/media/gallery/careers-fair-hall.webp", alt: "A busy hall of employer stands at an IHSAAN careers fair", width: 1400, height: 1866 },
+  },
+  {
+    title: "Funders",
+    body: "Donate to help Muslim students go from classroom to career.",
+    points: [],
+    cta: { href: "/support/donate", label: "Support our work" },
+    photo: { src: "/media/impact-hd.webp", alt: "Students networking at an IHSAAN event", width: 3840, height: 2145 },
+  },
+  {
+    title: "Networks",
+    body: "Co-host workshops and panels, and connect your members with ours.",
+    points: [],
+    cta: { href: "/contact", label: "Collaborate with us" },
+    photo: { src: "/media/gallery/networking-hall.webp", alt: "Students networking in the hall at an IHSAAN career conference", width: 2560, height: 1442 },
+  },
+  {
+    title: "ISocs",
+    body: "Partner with us on careers events for your members.",
+    points: [],
+    cta: { href: "/contact", label: "Work with us" },
+    photo: { src: "/media/gallery/manchester-foyer.webp", alt: "Students gathering in a University of Manchester foyer", width: 2000, height: 1126 },
   },
 ];
 

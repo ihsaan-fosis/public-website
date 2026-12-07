@@ -16,6 +16,8 @@ type Block =
   | { kind: "paragraph"; text: string }
   | { kind: "list"; ordered: boolean; items: readonly string[] }
   | { kind: "quote"; blocks: readonly Block[] }
+  | { kind: "table"; header: readonly string[]; rows: readonly (readonly string[])[] }
+  | { kind: "rule" }
   | { kind: "code"; text: string };
 
 const ALLOWED_ABSOLUTE = /^(?:https?:\/\/|mailto:|tel:)/i;
@@ -40,10 +42,21 @@ function slugify(text: string): string {
     .replace(/\s+/g, "-");
 }
 
+/** The words of an inline run without its Markdown markers, for anchors and the contents list. */
+function plainText(text: string): string {
+  return text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/\*+|`/g, "").replace(/\b_|_\b/g, "").trim();
+}
+
+function tableCells(row: string): string[] {
+  return row.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
+}
+
+const TABLE_DIVIDER = /^\|(?:\s*:?-+:?\s*\|)+$/;
+
 /** Inline spans: links, bold, italic, and code. Input is never interpreted as HTML. */
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const nodes: ReactNode[] = [];
-  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|__([^_]+)__|\*([^*]+)\*|_([^_]+)_|`([^`]+)`/g;
+  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*\*([^*]+)\*\*\*|\*\*([^*]+)\*\*|__([^_]+)__|\*([^*]+)\*|_([^_]+)_|`([^`]+)`/g;
   let last = 0;
   let index = 0;
   let match: RegExpExecArray | null;
@@ -51,7 +64,9 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   while ((match = pattern.exec(text)) !== null) {
     if (match.index > last) nodes.push(text.slice(last, match.index));
     const key = `${keyPrefix}-${index++}`;
-    const [, linkLabel, linkHref, bold, boldAlt, italic, italicAlt, code] = match;
+    const [, linkLabel, linkHref, boldItalic, bold, boldAlt, italic, italicAlt, code] = match;
+    // Spans nest, such as a bold link label. Each match is shorter than its source, so this ends.
+    const inner = (value: string) => renderInline(value, key);
 
     if (linkLabel !== undefined && linkHref !== undefined) {
       const href = safeHref(linkHref);
@@ -64,22 +79,28 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
             className="font-medium text-ink underline underline-offset-4"
             {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
-            {linkLabel}
+            {inner(linkLabel)}
           </a>
         ) : (
           linkLabel
         ),
       );
+    } else if (boldItalic !== undefined) {
+      nodes.push(
+        <strong key={key} className="font-semibold text-ink italic">
+          {inner(boldItalic)}
+        </strong>,
+      );
     } else if (bold !== undefined || boldAlt !== undefined) {
       nodes.push(
         <strong key={key} className="font-semibold text-ink">
-          {bold ?? boldAlt}
+          {inner(bold ?? boldAlt ?? "")}
         </strong>,
       );
     } else if (italic !== undefined || italicAlt !== undefined) {
       nodes.push(
         <em key={key} className="italic">
-          {italic ?? italicAlt}
+          {inner(italic ?? italicAlt ?? "")}
         </em>,
       );
     } else if (code !== undefined) {
@@ -125,7 +146,7 @@ function parseBlocks(lines: readonly string[]): Block[] {
     const heading = /^(#{1,4})\s+(.*)$/.exec(trimmed);
     if (heading) {
       const text = (heading[2] ?? "").trim();
-      if (text) blocks.push({ kind: "heading", level: heading[1]?.length ?? 2, text, id: slugify(text) });
+      if (plainText(text)) blocks.push({ kind: "heading", level: heading[1]?.length ?? 2, text, id: slugify(plainText(text)) });
       i += 1;
       continue;
     }
@@ -137,6 +158,23 @@ function parseBlocks(lines: readonly string[]): Block[] {
         i += 1;
       }
       blocks.push({ kind: "quote", blocks: parseBlocks(quoted) });
+      continue;
+    }
+
+    if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+      blocks.push({ kind: "rule" });
+      i += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith("|") && TABLE_DIVIDER.test((lines[i + 1] ?? "").trim())) {
+      const rows: string[][] = [];
+      i += 2;
+      while (i < lines.length && (lines[i] ?? "").trim().startsWith("|")) {
+        rows.push(tableCells(lines[i] ?? ""));
+        i += 1;
+      }
+      blocks.push({ kind: "table", header: tableCells(trimmed), rows });
       continue;
     }
 
@@ -155,7 +193,10 @@ function parseBlocks(lines: readonly string[]): Block[] {
     const paragraph: string[] = [];
     while (i < lines.length) {
       const current = (lines[i] ?? "").trim();
-      if (!current || /^(#{1,4})\s|^>\s?|^[-*+]\s|^\d+[.)]\s|^```/.test(current)) break;
+      if (!current || /^(#{1,4})\s|^>\s?|^[-*+]\s|^\d+[.)]\s|^```|^\||^-{3,}$/.test(current)) {
+        // A pipe line that opens no table is ordinary text, and must still be consumed.
+        if (paragraph.length > 0 || !current.startsWith("|")) break;
+      }
       paragraph.push(current);
       i += 1;
     }
@@ -214,6 +255,35 @@ function blockNodes(blocks: readonly Block[], inQuote = false): ReactNode[] {
             {blockNodes(block.blocks, true)}
           </blockquote>
         );
+      case "rule":
+        return <hr key={key} className="mt-10 border-ink/10" />;
+      case "table":
+        return (
+          <div key={key} className="mt-5 overflow-x-auto">
+            <table className="w-full border-collapse text-left text-[15px] leading-7 text-ink/75">
+              <thead>
+                <tr className="border-b border-ink/20">
+                  {block.header.map((cell, column) => (
+                    <th key={column} scope="col" className="py-2 pr-4 align-top font-semibold text-ink">
+                      {renderInline(cell, `${key}-h${column}`)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row, rowIndex) => (
+                  <tr key={rowIndex} className="border-b border-ink/10">
+                    {row.map((cell, column) => (
+                      <td key={column} className="py-2 pr-4 align-top">
+                        {renderInline(cell, `${key}-${rowIndex}-${column}`)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
       case "code":
         return (
           <pre key={key} className="mt-5 overflow-x-auto rounded-2xl bg-ink/5 p-4 text-[13px] leading-6 text-ink">
@@ -227,7 +297,7 @@ function blockNodes(blocks: readonly Block[], inQuote = false): ReactNode[] {
 /** Heading anchors for the article's contents list, in document order. */
 export function markdownHeadings(source: string): readonly { id: string; text: string }[] {
   return parseBlocks(source.split(/\r?\n/))
-    .flatMap((block) => (block.kind === "heading" && block.level <= 2 ? [{ id: block.id, text: block.text }] : []))
+    .flatMap((block) => (block.kind === "heading" && block.level <= 2 ? [{ id: block.id, text: plainText(block.text) }] : []))
     .filter((heading, index, all) => all.findIndex((candidate) => candidate.id === heading.id) === index);
 }
 
