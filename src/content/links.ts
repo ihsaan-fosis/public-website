@@ -7,7 +7,6 @@ type Destination = { readonly href: string; readonly label: string };
  * and the hidden opportunities tracker.
  */
 export const PUBLIC_DESTINATIONS = {
-  eventsCalendar: { href: "https://luma.com/calendar/cal-8amaiM2VigRIqjq", label: "IHSAAN events calendar on Luma" },
   myMuslimMentor: { href: "https://mymuslimmentor.com/", label: "My Muslim Mentor" },
   myMuslimMentorSignup: { href: "https://mymuslimmentor.com/signup", label: "My Muslim Mentor sign-up" },
   careerGuides: { href: "https://ihsaannetwork.notion.site/careers-essentials", label: "IHSAAN Careers Essentials guides" },

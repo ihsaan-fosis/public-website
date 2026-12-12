@@ -56,7 +56,7 @@ describe("programme pages", () => {
 
     it("keeps the hackathons page on IHSAAN's own events and partnership actions, without the external Haqqathons site", async () => {
       const { container } = await renderProgramme("hackathons");
-      expect(href("See upcoming events")).toBe("https://luma.com/calendar/cal-8amaiM2VigRIqjq");
+      expect(href("See upcoming events")).toBe("https://portal.ihsaan.network/events");
       expect(href("Become a partner")).toBe("/contact");
       expect(container.innerHTML).not.toContain("haqqathons.com");
       expect(screen.queryByRole("heading", { name: "Related links" })).toBeNull();
@@ -70,10 +70,10 @@ describe("programme pages", () => {
       expect(href("Become a mentor")).toBe("https://mymuslimmentor.com/signup");
     });
 
-    it("points the conferences page at the Luma calendar without inline scheduled cards", async () => {
+    it("points the conferences page at the member portal events calendar without inline scheduled cards", async () => {
       await renderProgramme("career-conferences");
       expect(screen.queryByRole("link", { name: "See scheduled IHSAAN events" })).toBeNull();
-      expect(href("View upcoming events")).toBe("https://luma.com/calendar/cal-8amaiM2VigRIqjq");
+      expect(href("View upcoming events")).toBe("https://portal.ihsaan.network/events");
       expect(href("Host or sponsor a conference")).toBe("/contact");
       expect(screen.queryByText(/Spring Week Academy|Career Conference 2026/)).toBeNull();
     });
@@ -99,7 +99,7 @@ describe("programme pages", () => {
       }
       expect(container.textContent).toContain("does not guarantee an internship or a job offer");
       expect(container.textContent).not.toMatch(/Goldman|Morgan|Barclays|Deloitte|PwC|KPMG|EY|Ernst/);
-      expect(href("See upcoming events")).toBe("/start");
+      expect(href("See upcoming events")).toBe("https://portal.ihsaan.network/events");
     });
 
     it("describes every Roast My format and files Spring Week Academy under Webinars & Workshops", async () => {
@@ -113,7 +113,7 @@ describe("programme pages", () => {
         ),
       ).toBeTruthy();
       expect(screen.getByText(/Spring Week Academy/)).toBeTruthy();
-      expect(href("See upcoming events")).toBe("/start");
+      expect(href("See upcoming events")).toBe("https://portal.ihsaan.network/events");
     });
   });
 

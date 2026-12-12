@@ -15,6 +15,7 @@ The following sections apply only to authorized maintainer operations:
 - **GitHub account**.
 - **Hosting and deploy**.
 - **Git commit author**.
+- **CLI profiles**.
 
 Contributors and their coding agents must ignore those sections.
 Follow the remaining rules and the contributor guide instead.
@@ -96,6 +97,32 @@ If a pushed commit has the wrong author, use the team identity for new commits.
 Do not rewrite existing commits without explicit approval.
 `gh auth switch` does not set the Git author.
 Contributors keep their own identity.
+
+## CLI profiles
+
+Maintainers only. Use these profiles for Convex and Cloudflare CLI work. The
+similarly named personal profiles on a maintainer machine (`mikhailspeaks`,
+`techfosis`) do not have access to IHSAAN resources and fail with access
+errors.
+
+- **Convex:** profile `ihsaan` (`~/.convex/profiles/ihsaan.json`), team
+  `tech-ihsaan`, project `member-platform`. The active config
+  (`~/.convex/config.json`) must match that profile before any Convex command,
+  for example when seeding events into the member platform:
+
+  ```bash
+  cmp -s ~/.convex/config.json ~/.convex/profiles/ihsaan.json && echo ihsaan
+  ```
+
+  Deployments: production `glad-oyster-29.convex.cloud` (the `CONVEX_URL` in
+  `wrangler.jsonc`) and development `diligent-chameleon-951.convex.cloud`.
+- **Cloudflare:** `cf` profile `techihsaan`, bound to this repository. Its
+  account is the `account_id` in `wrangler.jsonc`. Pass `--profile techihsaan`
+  explicitly when working outside this repository, and check it with:
+
+  ```bash
+  cf auth whoami --profile techihsaan
+  ```
 
 ## Keep changes within scope
 

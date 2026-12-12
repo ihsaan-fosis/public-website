@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ButtonLink, Container, SectionFooterAction, SectionHeading } from "@/components/ui";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { MEMBER_PORTAL, MEMBER_PORTAL_EVENTS_URL } from "@/content/site";
+import { MEMBER_PORTAL_EVENTS_URL } from "@/content/site";
 import type { EventView } from "@/lib/portal-events";
 import { cn } from "@/lib/utils";
 
@@ -303,7 +303,7 @@ export function EventsSection({ events, today }: { events: readonly EventView[] 
           <Container className="mt-10">
             <div className="border-t border-ink/10 pt-8">
               <p className="mb-5 text-[15px] leading-7 text-ink/70">Events could not be loaded right now.</p>
-              <ButtonLink href={MEMBER_PORTAL.href} external tone="accent">
+              <ButtonLink href={MEMBER_PORTAL_EVENTS_URL} external tone="accent">
                 Open the member portal
               </ButtonLink>
             </div>
