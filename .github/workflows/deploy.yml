@@ -73,3 +73,12 @@ jobs:
         run: bun run deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      # Best-effort: the just-deployed key file (public/<key>.txt) must be live
+      # before IndexNow can verify it, so a submission failure warns here and
+      # must never fail the deploy. continue-on-error also covers failures the
+      # script cannot catch (e.g. the Bun runtime failing to start). Manual
+      # runs use `bun run indexnow`.
+      - name: Notify IndexNow
+        run: bun scripts/indexnow-submit.mjs --tolerate-failure
+        continue-on-error: true

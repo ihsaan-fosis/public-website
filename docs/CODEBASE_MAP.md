@@ -177,6 +177,7 @@ and the E2E-first policy for new coverage.
 | `bun run lint`, `bun run lint:oxlint` | Runs Oxlint with the repository rules. |
 | `bun run preview` | Builds and previews the OpenNext Worker locally. |
 | `bun run deploy` | Builds and deploys the Worker. Runs automatically on pushes to `main` after the checks in `.github/workflows/deploy.yml` pass. |
+| `bun run indexnow` | Submits the production sitemap URLs to IndexNow (`scripts/indexnow-submit.mjs`, key file in `public/`). Add `-- --dry-run` to preview the payload. The deploy workflow also runs it best-effort after a production deploy. |
 
 ## Known limits
 
