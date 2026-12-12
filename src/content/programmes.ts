@@ -1,5 +1,5 @@
 import { PUBLIC_DESTINATIONS } from "./links";
-import { GET_INVOLVED, type CarouselPartner, type Photo, type Stat } from "./site";
+import { GET_INVOLVED, MEMBER_PORTAL_EVENTS_URL, type CarouselPartner, type Photo, type Stat } from "./site";
 import { TESTIMONIALS, type Testimonial } from "./testimonials";
 
 export type ProgrammeAction = { label: string; href: string; external?: boolean };
@@ -117,7 +117,7 @@ export const PROGRAMME_PAGES: readonly ProgrammePage[] = [
       { date: "3 Feb 2026", place: "Leeds", detail: "143 signups" },
       { date: "26 Mar 2026", place: "Manchester", detail: "172 signups" },
     ],
-    primary: { label: "View upcoming events", href: PUBLIC_DESTINATIONS.eventsCalendar.href, external: true },
+    primary: { label: "View upcoming events", href: MEMBER_PORTAL_EVENTS_URL, external: true },
     secondary: { label: "Host or sponsor a conference", href: "/contact" },
   },
   {
@@ -209,7 +209,7 @@ export const PROGRAMME_PAGES: readonly ProgrammePage[] = [
       },
     ],
     quotes: [TESTIMONIALS.benjamin],
-    primary: { label: "See upcoming events", href: GET_INVOLVED.href },
+    primary: { label: "See upcoming events", href: MEMBER_PORTAL_EVENTS_URL, external: true },
     secondary: { label: "Partner with us", href: "/contact" },
   },
   {
@@ -256,7 +256,7 @@ export const PROGRAMME_PAGES: readonly ProgrammePage[] = [
       },
     ],
     quotes: [TESTIMONIALS.civilService, TESTIMONIALS.daniyaal, TESTIMONIALS.mahe],
-    primary: { label: "See upcoming events", href: GET_INVOLVED.href },
+    primary: { label: "See upcoming events", href: MEMBER_PORTAL_EVENTS_URL, external: true },
     secondary: { label: "Get started", href: GET_INVOLVED.href },
   },
   {
@@ -320,7 +320,7 @@ export const PROGRAMME_PAGES: readonly ProgrammePage[] = [
         role: "Attendee, Dublin Hackathon, 2026",
       },
     ],
-    primary: { label: "See upcoming events", href: PUBLIC_DESTINATIONS.eventsCalendar.href, external: true },
+    primary: { label: "See upcoming events", href: MEMBER_PORTAL_EVENTS_URL, external: true },
     secondary: { label: "Become a partner", href: "/contact" },
   },
   {

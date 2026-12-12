@@ -101,7 +101,7 @@ export const memberPortalArticleUrls = (path: string) => {
 };
 
 /** Events live in the member portal. Kept out of `NAV_LINKS` so the primary row stays readable. */
-export const EVENTS_LINK: NavLink = { href: MEMBER_PORTAL.href, label: "Events" };
+export const EVENTS_LINK: NavLink = { href: MEMBER_PORTAL_EVENTS_URL, label: "Events" };
 
 export const MEMBER_PORTAL_SIGNUP: NavLink = {
   href: "https://portal.ihsaan.network/sign-up",
